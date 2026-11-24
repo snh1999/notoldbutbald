@@ -1,0 +1,180 @@
+---
+import ClassicLayout from '@classic/ClassicLayout.astro';
+import PageHero from '@classic/common/PageHero.astro';
+import { profile } from '@/data/profile.ts';
+
+const WEB3FORMS_KEY = '9c0b25a7-d8fb-4964-9314-7312b6237b0d';
+
+const fieldClass =
+  'w-full border border-ink/20 bg-paper px-3 py-2.5 text-base text-ink placeholder:text-muted-2/70 focus:border-purple';
+---
+
+<ClassicLayout
+  title={`Contact — ${profile.name}`}
+  description={`Email ${profile.email}. GitHub and LinkedIn links for ${profile.name}.`}
+>
+  <PageHero
+    eyebrow="Contact"
+    title="Say hi"
+    lede="The fastest way to reach me is email. I read everything, even the short ones."
+  />
+
+  <section class="container-page pb-20 sm:pb-28">
+    <div class="border-y border-ink/15 py-8 sm:py-10">
+      <p class="meta-label">Email</p>
+      <a
+        href={`mailto:${profile.email}`}
+        class="group mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-2 font-display text-[clamp(1.5rem,5vw,4rem)] font-bold break-all text-ink transition-colors hover:text-purple"
+      >
+        {profile.email}
+        <span aria-hidden="true" class="text-[0.55em]">
+          ↗
+        </span>
+      </a>
+    </div>
+
+    <div class="mt-4 flex flex-wrap items-center gap-4">
+      <button
+        type="button"
+        data-copy-email
+        data-email={profile.email}
+        class="btn btn-ghost text-sm"
+      >
+        <span data-copy-label>Copy email</span>
+      </button>
+      <span class="text-xs text-muted-2">No account needed either way.</span>
+    </div>
+
+    <form
+      class="mt-16 border-t border-ink/15 pt-8"
+      action="https://api.web3forms.com/submit"
+      method="POST"
+      data-contact-form
+      data-key={WEB3FORMS_KEY}
+    >
+      <p class="meta-label">Send a message</p>
+      <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
+      <input type="hidden" name="subject" value="New message from notoldbutbald.com" />
+      <input type="hidden" name="from_name" value="notoldbutbald.com" />
+
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        <label class="flex flex-col gap-1.5">
+          <span class="text-xs tracking-wide text-muted-2 uppercase">Your email</span>
+          <input
+            class={fieldClass}
+            type="email"
+            name="email"
+            required
+            autocomplete="email"
+            placeholder="you@somewhere.dev"
+          />
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class="text-xs tracking-wide text-muted-2 uppercase">Your name (optional)</span>
+          <input class={fieldClass} type="text" name="name" autocomplete="name" />
+        </label>
+        <label class="flex flex-col gap-1.5 sm:col-span-2">
+          <span class="text-xs tracking-wide text-muted-2 uppercase">Message</span>
+          <textarea
+            class={fieldClass}
+            name="message"
+            rows="5"
+            maxlength="2000"
+            placeholder="What should I know?"
+          ></textarea>
+        </label>
+      </div>
+
+      <div class="hidden" aria-hidden="true">
+        <label>
+          Leave this empty{' '}
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" />
+        </label>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center gap-4">
+        <button type="submit" class="btn btn-primary">
+          Send message
+        </button>
+        <p data-form-status role="status" aria-live="polite" class="text-sm text-ink-2"></p>
+      </div>
+    </form>
+
+    <div class="mt-16">
+      <p class="meta-label">Elsewhere</p>
+      <ul class="mt-3 flex flex-wrap gap-x-8 gap-y-2 text-sm">
+        <li>
+          <a href={profile.links.github} target="_blank" rel="noreferrer" class="link">
+            GitHub ↗
+          </a>
+        </li>
+        <li>
+          <a href={profile.links.linkedin} target="_blank" rel="noreferrer" class="link">
+            LinkedIn ↗
+          </a>
+        </li>
+        {profile.links.leetcode && (
+          <li>
+            <a href={profile.links.leetcode} target="_blank" rel="noreferrer" class="link">
+              LeetCode ↗
+            </a>
+          </li>
+        )}
+      </ul>
+    </div>
+  </section>
+
+  <script>
+    const button = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+
+    button?.addEventListener('click', async () => {
+      const email = button.dataset.email ?? '';
+      const label = button.querySelector<HTMLElement>('[data-copy-label]');
+      const original = label?.textContent ?? 'Copy email';
+
+      try {
+        await navigator.clipboard.writeText(email);
+        if (label) label.textContent = 'Copied';
+      } catch {
+        if (label) label.textContent = 'Copy failed';
+      }
+
+      window.setTimeout(() => {
+        if (label) label.textContent = original;
+      }, 2000);
+    });
+
+    const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+    const status = document.querySelector<HTMLElement>('[data-form-status]');
+
+    form?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!status) return;
+
+      if (!form.dataset.key) {
+        status.textContent = 'The form is not wired up yet — email me with the link above.';
+        return;
+      }
+
+      const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      if (submitButton) submitButton.disabled = true;
+      status.textContent = 'Sending…';
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error();
+        form.reset();
+        status.textContent = "Sent — I'll reply to your email soon.";
+      } catch {
+        status.textContent = 'That did not send. Try again, or email me with the link above.';
+      } finally {
+        if (submitButton) submitButton.disabled = false;
+      }
+    });
+  </script>
+</ClassicLayout>

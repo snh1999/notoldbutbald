@@ -1,0 +1,23 @@
+---
+import type { ProjectStatus } from '@/data/types';
+
+interface Props {
+  status: ProjectStatus;
+}
+
+const { status } = Astro.props;
+
+const labels: Record<ProjectStatus, { label: string; dot: string }> = {
+  live: { label: 'Live', dot: 'bg-live' },
+  'in-progress': { label: 'In progress', dot: 'bg-purple' },
+  moved: { label: 'Moved', dot: 'bg-ink/20' },
+  archived: { label: 'Archived', dot: 'bg-ink/35' },
+};
+
+const current = labels[status];
+---
+
+<span class="inline-flex items-center gap-2 font-sans text-xs tracking-normal text-ink-2 normal-case">
+  <span class:list={['size-1.5 rounded-full', current.dot]} aria-hidden="true"></span>
+  {current.label}
+</span>

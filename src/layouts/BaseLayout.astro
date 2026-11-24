@@ -1,0 +1,61 @@
+---
+import { profile } from '@/data/profile';
+import { themes } from '../themes/registry';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+}
+const { title, description = '' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const redirectMap = Object.fromEntries(
+  themes.filter((t) => t.available).map((t) => [t.id, t.basePath]),
+);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta name="author" content={profile.name} />
+
+    <!-- <meta name="theme-color" content="#f4f9fc" /> -->
+    <!-- <meta name="color-scheme" content="light" /> -->
+    <!-- <link rel="canonical" href={canonical.href} /> -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:site_name" content={profile.siteName} />
+
+    <script is:inline define:vars={{ redirectMap }}>
+      try {
+        if (location.pathname === '/') {
+          const p = redirectMap[localStorage.getItem('theme')];
+          if (p && p !== '/') location.replace(p);
+        }
+      } catch {
+        // storage can throw in private mode; staying on '/' is fine
+      }
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-page"
+    >
+      Skip to content
+    </a>
+    <slot />
+  </body>
+</html>

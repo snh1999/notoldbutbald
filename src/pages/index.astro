@@ -1,16 +1,108 @@
 ---
+import SectionHeading from '@classic/common/SectionHeading.astro';
+import PrinciplesList from '@classic/common/PrinciplesList.astro';
+import WorkRow from '@classic/home/WorkRow.astro';
+import ExperienceList from '@classic/common/ExperienceList.astro';
+import { profile } from '@/data/profile.ts';
+import { projects } from '@/data/projects.ts';
+import { experience } from '@/data/experience.ts';
+import { papers } from '@/data/papers.ts';
+import { skillCategoryLabels, skillsByCategory } from '@/data/skills.ts';
+import type { SkillCategory } from '@/data/types.ts';
+import ClassicLayout from '@classic/ClassicLayout.astro';
+import HeroSection from '@classic/home/HeroSection.astro';
+import ThemePicker from '@classic/home/ThemePicker.astro';
+import QuickNav from '@classic/home/QuickNav.astro';
+
+const featured = projects
+  .filter((project) => project.featured)
+  .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+
+const groupedSkills = skillsByCategory();
+const categories = Object.keys(skillCategoryLabels) as SkillCategory[];
+const publishedPapers = papers.filter((paper) => paper.isPublished).length;
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<ClassicLayout
+  title={`${profile.name} - ${profile.role}`}
+  description={`${profile.role} in ${profile.location}. ${profile.tagline}`}
+  cta
+>
+  <HeroSection />
+  <ThemePicker />
+  <QuickNav />
+
+  <section class="container-page section" id="work">
+    <SectionHeading line="01" title="Things I've built" href="/work" linkLabel="All work" />
+
+    <div class="work-list">
+      {featured.map((project) => (
+        <WorkRow project={project} />
+      ))}
+    </div>
+
+    <p class="mt-8 flex flex-wrap items-baseline gap-x-2 border-t border-ink/15 pt-5 text-sm text-ink-2">
+      <span>{publishedPapers} published papers.</span>
+      <a href="/work#papers" class="link">
+        Read the research ↗
+      </a>
+    </p>
+  </section>
+
+  <section class="border-y border-ink/10 bg-paper/50" id="experience">
+    <div class="container-page section">
+      <SectionHeading
+        line="02"
+        title="Where I've worked"
+        href="/about#experience"
+        linkLabel="Full experience"
+      />
+
+      <ExperienceList jobs={experience} limit={3} clamp />
+    </div>
+  </section>
+
+  <section class="container-page section" id="about">
+    <div class="grid gap-10 lg:grid-cols-4 lg:gap-x-0">
+      <div class="lg:col-span-2">
+        <SectionHeading line="03" title="The Short version" href="/about#experience" />
+        <p class="max-w-sm leading-relaxed text-ink-2">{profile.bio}</p>
+        <a href="/about" class="section-link hover:text-purple">
+          More about me
+          <span aria-hidden="true" class="arrow">
+            ↗
+          </span>
+        </a>
+      </div>
+
+      <PrinciplesList principles={profile.principles ?? []} limit={2} class="lg:col-span-2" />
+    </div>
+  </section>
+
+  <section class="border-t border-ink/10 bg-wash/60" id="skills">
+    <div class="container-page section">
+      <SectionHeading
+        line="04"
+        title="What I build with"
+        href="/work#skills"
+        linkLabel="All skills"
+      />
+
+      <div class="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-0">
+        {categories.map(
+          (category) =>
+            (groupedSkills[category]?.length ?? 0) > 0 && (
+              <div class="border-t border-ink/15 pt-4">
+                <h3 class="eyebrow">{skillCategoryLabels[category]}</h3>
+                <ul class="mt-3 space-y-1.5">
+                  {groupedSkills[category]?.map((name) => (
+                    <li class="text-sm text-ink-2">{name}</li>
+                  ))}
+                </ul>
+              </div>
+            ),
+        )}
+      </div>
+    </div>
+  </section>
+</ClassicLayout>

@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import './classic.css';
+import Footer from '@classic/common/Footer.astro';
+import Header from '@classic/common/Header.astro';
+
+const { title, description, cta = false } = Astro.props;
+---
+
+<BaseLayout {title} {description}>
+  <div class="grid-guide container-page" aria-hidden="true">
+    <span />
+    <span />
+    <span />
+    <span />
+  </div>
+
+  <Header />
+  <main id="main" class="relative z-10">
+    <slot />
+  </main>
+  <Footer cta={cta} />
+</BaseLayout>

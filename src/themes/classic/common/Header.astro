@@ -1,0 +1,48 @@
+---
+import { profile } from '@/data/profile';
+
+const path = Astro.url.pathname;
+const links = [
+  { href: '/work', label: 'Work' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+];
+
+const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+
+<header class="sticky top-0 z-40 border-b border-ink/10 bg-page/85 backdrop-blur-md">
+  <div class="container-page flex h-16 items-center justify-between gap-5">
+    <a
+      href="/"
+      class="font-display text-lg font-bold tracking-tight text-ink sm:text-xl"
+      aria-label={`${profile.name} — home`}
+    >
+      {profile.name}
+      <span class="text-purple">.</span>
+    </a>
+
+    <nav aria-label="Primary" class="flex items-center gap-4 text-[0.82rem] sm:gap-6 sm:text-sm">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          aria-current={isActive(link.href) ? 'page' : undefined}
+          class:list={[
+            'border-b-2 py-1 transition-colors hover:text-purple',
+            isActive(link.href)
+              ? 'border-purple font-medium text-ink'
+              : 'border-transparent text-ink-2',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="hidden sm:block">
+      <a href={`mailto:${profile.email}`} class="btn btn-primary text-[0.82rem]">
+        Say hi <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</header>

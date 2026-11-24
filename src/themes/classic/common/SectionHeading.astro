@@ -1,0 +1,29 @@
+---
+interface Props {
+  line?: string;
+  title: string;
+  href?: string;
+  linkLabel?: string;
+}
+
+const { line, title, href, linkLabel } = Astro.props;
+---
+
+<div class="section-head flex flex-wrap items-end justify-between gap-x-6 gap-y-4 pb-5">
+  <div class="flex">
+    {line && (
+      <p class="eyebrow" aria-hidden="true">
+        {line}
+      </p>
+    )}
+    <h2 class="big-display section-title">{title}</h2>
+  </div>
+  {href && linkLabel && (
+    <a href={href} class="section-link">
+      {linkLabel}
+      <span class="arrow" aria-hidden="true">
+        ↗
+      </span>
+    </a>
+  )}
+</div>

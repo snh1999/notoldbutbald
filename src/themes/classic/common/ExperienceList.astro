@@ -1,0 +1,72 @@
+---
+import type { Experience } from '@/data/types';
+
+interface Props {
+  jobs: Experience[];
+  /** Cap highlights per job (home shows a summary, /about shows everything). */
+  limit?: number;
+  clamp?: boolean;
+  /** About shows the narrative above the highlights; home skips it. */
+  showStory?: boolean;
+}
+
+const { jobs, limit, clamp = false, showStory = false } = Astro.props;
+---
+
+{jobs.map((job) => (
+  <div
+    data-filter-item
+    data-skills={job.highlights.flatMap((item) => item.skills ?? []).join(' ')}
+    class="mt-8 grid gap-y-8 lg:grid-cols-4 lg:gap-y-0"
+  >
+    <div class="lg:pr-6">
+      <p class="eyebrow">{job.period}</p>
+      <h3 class="mt-2 font-display text-3xl font-bold tracking-tight">{job.company}</h3>
+      <p class="mt-1 text-sm text-ink-2">{job.role}</p>
+      <p class="mt-1 text-sm text-ink-2">{job.location}</p>
+      {job.url && (
+        <a
+          href={job.url}
+          target="_blank"
+          rel="noreferrer"
+          class="section-link text-sm hover:text-purple"
+        >
+          Company site <span aria-hidden="true">↗</span>
+        </a>
+      )}
+    </div>
+
+    <div class="lg:col-span-3">
+      {showStory && job.story && <p class="pb-5 text-sm leading-relaxed text-ink-2">{job.story}</p>}
+      <ol class="border-t border-ink/10">
+        {(limit ? job.highlights.slice(0, limit) : job.highlights).map((item, index) => (
+          <li class="grid grid-cols-[auto_1fr] gap-4 border-b border-ink/12 py-5">
+            <span class="eyebrow text-purple">0{index + 1}</span>
+            <div>
+              {item.href ? (
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  class="font-medium text-ink underline decoration-purple/30 underline-offset-4 transition-colors hover:text-purple"
+                >
+                  {item.title} <span aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                <h4 class="font-medium text-ink">{item.title}</h4>
+              )}
+              <p class:list={['mt-2 text-sm leading-relaxed text-ink-2', clamp && 'line-clamp-2']}>
+                {item.description}
+              </p>
+              {item.stack && (
+                <p class="mt-3 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-muted">
+                  {item.stack.join(' / ')}
+                </p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+))}

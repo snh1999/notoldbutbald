@@ -1,0 +1,279 @@
+---
+import PageHero from '@classic/common/PageHero.astro';
+import SectionHeading from '@classic/common/SectionHeading.astro';
+import ExperienceList from '@classic/common/ExperienceList.astro';
+import WorkCard from '@classic/work/WorkCard.astro';
+import { profile } from '@/data/profile.ts';
+import { projects } from '@/data/projects.ts';
+import { papers } from '@/data/papers.ts';
+import { experience } from '@/data/experience.ts';
+import { skillCategoryLabels, skills } from '@/data/skills.ts';
+import type { SkillCategory, SkillStatus } from '@/data/types.ts';
+import ClassicLayout from '@classic/ClassicLayout.astro';
+
+const sorted = [...projects].sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+const publishedPapers = papers.filter((paper) => paper.isPublished).length;
+const filters = [
+  { value: 'all', label: 'All' },
+  ...Array.from(new Set(sorted.map((project) => project.category))).map((category) => ({
+    value: category.toLowerCase(),
+    label: category,
+  })),
+];
+
+const categories = Object.keys(skillCategoryLabels) as SkillCategory[];
+const groups = categories.map((category) => ({
+  category,
+  label: skillCategoryLabels[category],
+  items: skills.filter((skill) => skill.category === category),
+}));
+
+const statusLabels: Record<SkillStatus, string> = {
+  active: 'Active',
+  comfortable: 'Comfortable',
+  rusty: 'Rusty',
+  learning: 'Learning',
+};
+
+const statusDots: Record<SkillStatus, string> = {
+  active: 'bg-live',
+  comfortable: 'bg-[#0e7490]',
+  rusty: 'bg-[#9a6b00]',
+  learning: 'bg-purple',
+};
+
+const statusLabel = (status?: SkillStatus) => (status ? statusLabels[status] : '');
+const statusDot = (status?: SkillStatus) => (status ? statusDots[status] : '');
+---
+
+<ClassicLayout
+  title={`Work — ${profile.name}`}
+  description="Selected projects: a blog platform, a portfolio with motion, a service landing page and a booking platform. Each with a full case study."
+  cta
+>
+  <PageHero
+    eyebrow="Index"
+    title="Work"
+    lede="Projects, papers and the work that produced them. Filter by category or type a skill and the whole page narrows: projects, research, experience and the toolkit."
+  />
+
+  <section class="container-page pb-20">
+    <div class="flex flex-wrap items-center gap-2 border-y border-ink/15 py-3">
+      <span class="meta-label mr-2">Filter</span>
+      {filters.map((filter, index) => (
+        <button
+          type="button"
+          data-filter={filter.value}
+          aria-pressed={index === 0 ? 'true' : 'false'}
+          class="filter-chip"
+        >
+          {filter.label}
+        </button>
+      ))}
+      <label class="ml-auto flex items-center gap-2">
+        <span class="sr-only">Filter by skill, text or name</span>
+        <input
+          type="search"
+          data-work-search
+          placeholder="react, tauri, auth"
+          class="w-44 rounded-full border border-ink/20 bg-paper px-3 py-1.5 text-xs text-ink placeholder:text-muted-2 focus:border-purple focus:outline-none"
+        />
+      </label>
+      <span class="meta-label" data-work-count>
+        {sorted.length} projects
+      </span>
+    </div>
+
+    <p data-work-empty hidden class="mt-6 text-sm text-ink-2">
+      Nothing on this page matches that filter.
+    </p>
+
+    <div class="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-0">
+      {sorted.map((project) => (
+        <WorkCard project={project} />
+      ))}
+    </div>
+  </section>
+
+  <section id="papers" class="scroll-mt-20 border-t border-ink/10 bg-paper/50" data-filter-section>
+    <div class="container-page section">
+      <div class="flex flex-wrap items-end justify-between gap-6 border-b border-ink/15 pb-5">
+        <div>
+          <p class="eyebrow">Papers</p>
+          <h2 class="big-display section-title">
+            Research<span class="text-purple">.</span>
+          </h2>
+        </div>
+        <span class="meta-label">
+          {publishedPapers} published
+          {papers.length - publishedPapers > 0 &&
+            ` · ${papers.length - publishedPapers} unpublished`}
+        </span>
+      </div>
+
+      <ol class="mt-8">
+        {papers.map((paper) => (
+          <li
+            data-filter-item
+            data-skills={(paper.skills ?? []).join(' ')}
+            class="grid gap-y-3 border-b border-ink/10 py-6 lg:grid-cols-4 lg:items-baseline"
+          >
+            <p class="eyebrow">{paper.year}</p>
+            <div class="lg:col-span-3">
+              <h3 class="font-display text-xl leading-snug font-bold">
+                {paper.url ? (
+                  <a
+                    href={paper.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    class="underline decoration-purple/30 underline-offset-4 transition-colors hover:text-purple"
+                  >
+                    {paper.title} <span aria-hidden="true">↗</span>
+                  </a>
+                ) : (
+                  paper.title
+                )}
+              </h3>
+              {paper.venue && <p class="mt-1 text-sm text-ink-2">{paper.venue}</p>}
+              {paper.authors && <p class="mt-1 text-xs text-muted-2">{paper.authors.join(', ')}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="experience" class="scroll-mt-20 container-page section" data-filter-section>
+    <SectionHeading title="Where I've worked" />
+
+    <ExperienceList jobs={experience} showStory />
+  </section>
+
+  <section id="skills" class="scroll-mt-20 border-t border-ink/10 bg-wash/60">
+    <div class="container-page section">
+      <div class="flex flex-wrap items-end justify-between gap-6 border-b border-ink/15 pb-5">
+        <div>
+          <p class="eyebrow">Toolkit</p>
+          <h2 class="big-display section-title">
+            Skills, with context<span class="text-purple">.</span>
+          </h2>
+        </div>
+        <p class="max-w-xs text-sm text-ink-2">
+          The filter above narrows this list, the projects, the papers and the experience together.
+        </p>
+      </div>
+
+      <div>
+        {groups.map((group) => (
+          <div data-filter-group class="mt-10 first:mt-8">
+            <h3 class="eyebrow flex items-center gap-3">
+              {group.label}
+              <span class="h-px flex-1 bg-ink/10" aria-hidden="true" />
+              <span class="text-muted-2" data-filter-count>
+                {group.items.length}
+              </span>
+            </h3>
+            <ul class="mt-3 grid gap-x-10 sm:grid-cols-2 lg:gap-x-0">
+              {group.items.map((skill) => (
+                <li
+                  data-filter-item
+                  data-skills={skill.slug}
+                  class="border-b border-ink/10 py-4 lg:pr-8"
+                >
+                  <div class="flex items-baseline justify-between gap-3">
+                    <h4 class="font-display text-lg font-bold">{skill.name}</h4>
+                    {skill.status && (
+                      <span class="inline-flex items-center gap-1.5 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-muted-2">
+                        <span
+                          class:list={['size-1.5 rounded-full', statusDot(skill.status)]}
+                          aria-hidden="true"
+                        />
+                        {statusLabel(skill.status)}
+                      </span>
+                    )}
+                  </div>
+                  <p class="mt-1 text-sm leading-relaxed text-ink-2">{skill.short}</p>
+                  {skill.detail && (
+                    <p class="mt-2 text-xs leading-relaxed text-muted-2">{skill.detail}</p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const search = document.querySelector<HTMLInputElement>('[data-work-search]');
+    const rows = document.querySelectorAll<HTMLElement>('[data-work-row]');
+    const sections = document.querySelectorAll<HTMLElement>('[data-filter-section]');
+    const groups = document.querySelectorAll<HTMLElement>('[data-filter-group]');
+    const projectCount = document.querySelector<HTMLElement>('[data-work-count]');
+    const empty = document.querySelector<HTMLElement>('[data-work-empty]');
+
+    let category = 'all';
+
+    const matches = (el: HTMLElement, query: string) =>
+      !query || `${el.dataset.skills ?? ''} ${el.textContent ?? ''}`.toLowerCase().includes(query);
+
+    function apply() {
+      const query = (search?.value ?? '').trim().toLowerCase();
+      let total = 0;
+
+      let projects = 0;
+      rows.forEach((row) => {
+        const match =
+          (category === 'all' || row.dataset.category === category) && matches(row, query);
+        row.hidden = !match;
+        if (match) projects += 1;
+      });
+      total += projects;
+      if (projectCount) {
+        projectCount.textContent = `${projects} ${projects === 1 ? 'project' : 'projects'}`;
+      }
+
+      sections.forEach((section) => {
+        const items = section.querySelectorAll<HTMLElement>('[data-filter-item]');
+        let visible = 0;
+        items.forEach((item) => {
+          const match = matches(item, query);
+          item.hidden = !match;
+          if (match) visible += 1;
+        });
+        section.hidden = items.length > 0 && visible === 0;
+        total += visible;
+        const count = section.querySelector<HTMLElement>('[data-filter-count]');
+        if (count) count.textContent = String(visible);
+      });
+
+      groups.forEach((group) => {
+        const items = group.querySelectorAll<HTMLElement>('[data-filter-item]');
+        let visible = 0;
+        items.forEach((item) => {
+          const match = matches(item, query);
+          item.hidden = !match;
+          if (match) visible += 1;
+        });
+        group.hidden = visible === 0;
+        total += visible;
+        const count = group.querySelector<HTMLElement>('[data-filter-count]');
+        if (count) count.textContent = String(visible);
+      });
+
+      if (empty) empty.hidden = total > 0;
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        category = button.dataset.filter ?? 'all';
+        buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+        apply();
+      });
+    });
+
+    search?.addEventListener('input', apply);
+  </script>
+</ClassicLayout>

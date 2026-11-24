@@ -1,0 +1,59 @@
+---
+import { profile } from '@/data/profile';
+
+interface Props {
+  /** Big pre-footer CTA. Home and work opt in; about and contact skip it. */
+  cta?: boolean;
+}
+
+const { cta = false } = Astro.props;
+const year = new Date().getFullYear();
+const socials = [
+  { label: 'GitHub', href: profile.links.github },
+  { label: 'LinkedIn', href: profile.links.linkedin },
+  { label: 'Email', href: `mailto:${profile.email}` },
+];
+---
+
+<footer class="relative z-10 border-t border-ink/10">
+  {cta && (
+    <section class="container-page py-20 sm:py-28">
+      <p class="eyebrow">Next</p>
+      <h2 class="big-display text-h2">
+        Let's build <span class="text-outline">something</span>
+        <span class="text-purple">.</span>
+      </h2>
+      <p class="mt-6 text-ink-2">
+        I'm {profile.availability ? 'open to work' : 'always happy to talk'} and based in{' '}
+        {profile.location}. The fastest way to reach me is email.
+      </p>
+      <a href={`mailto:${profile.email}`} class="section-link text-xl font-bold">
+        {profile.email}
+        <span aria-hidden="true">↗</span>
+      </a>
+    </section>
+  )}
+
+  <div
+    class:list={[
+      'container-page flex flex-col gap-6 py-8 sm:flex-row sm:items-center sm:justify-between',
+      cta && 'border-t border-ink/10',
+    ]}
+  >
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+      {socials.map((social) => (
+        <a
+          href={social.href}
+          target={social.href.startsWith('http') ? '_blank' : undefined}
+          rel={social.href.startsWith('http') ? 'noreferrer' : undefined}
+          class="text-ink-2 transition-colors hover:text-purple"
+        >
+          {social.label}
+        </a>
+      ))}
+    </div>
+    <p class="text-xs text-muted-2">
+      © {year} {profile.name}. {profile.siteName}. Built with Astro and Tailwind.
+    </p>
+  </div>
+</footer>

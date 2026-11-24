@@ -1,0 +1,128 @@
+---
+import ClassicLayout from '@classic/ClassicLayout.astro';
+import ExperienceList from '@classic/common/ExperienceList.astro';
+import PrinciplesList from '@classic/common/PrinciplesList.astro';
+import PageHero from '@classic/common/PageHero.astro';
+import SectionHeading from '@classic/common/SectionHeading.astro';
+import { profile } from '@/data/profile.ts';
+import { experience } from '@/data/experience.ts';
+---
+
+<ClassicLayout
+  title={`About — ${profile.name}`}
+  description={`${profile.name}: ${profile.tagline} Background, skills and experience.`}
+>
+  <PageHero title="About" lede={profile.tagline} />
+
+  <section class="container-page pb-16 sm:pb-20">
+    <div class="grid gap-12 lg:grid-cols-4 lg:gap-x-0">
+      <div class="max-w-xl lg:col-span-3">
+        <p class="eyebrow">Background</p>
+        <div class="mt-5 space-y-5 text-base leading-relaxed text-ink-2 sm:text-lg">
+          {profile.about?.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={`mailto:${profile.email}`} class="btn btn-primary">
+            Email me <span aria-hidden="true">↗</span>
+          </a>
+          <a href="/work" class="btn btn-ghost">
+            See the work <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <aside class="self-start border-t border-ink/15 pt-5 lg:col-span-1 lg:sticky lg:top-24">
+        <dl class="space-y-5 text-sm">
+          <div>
+            <dt class="eyebrow">Based in</dt>
+            <dd class="mt-1 text-ink-2">{profile.location}</dd>
+          </div>
+          <div>
+            <dt class="eyebrow">Currently</dt>
+            <dd class="mt-1 text-ink-2">{profile.currently}</dd>
+          </div>
+          <div>
+            <dt class="eyebrow">Availability</dt>
+            <dd class="mt-1 inline-flex items-center gap-2 text-ink-2">
+              <span
+                class:list={[
+                  'size-1.5 rounded-full',
+                  profile.availability ? 'bg-live' : 'bg-ink/35',
+                ]}
+                aria-hidden="true"
+              ></span>
+              {profile.availability ? 'Open to work' : 'Not currently looking'}
+            </dd>
+          </div>
+          <div>
+            <dt class="eyebrow">Focus</dt>
+            <dd class="mt-1 text-ink-2">{profile.focus.join(', ')}</dd>
+          </div>
+          <div>
+            <dt class="eyebrow">Elsewhere</dt>
+            <dd class="mt-2 flex flex-col gap-1.5">
+              <a href={profile.links.github} target="_blank" rel="noreferrer" class="link">
+                GitHub ↗
+              </a>
+              <a href={profile.links.linkedin} target="_blank" rel="noreferrer" class="link">
+                LinkedIn ↗
+              </a>
+              <a href={`mailto:${profile.email}`} class="link">
+                Email ↗
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="border-y border-ink/10 bg-paper">
+    <dl class="container-page grid grid-cols-2 gap-6 py-8 sm:grid-cols-4 lg:gap-x-0">
+      {profile.stats?.map((stat) => (
+        <div>
+          <dt class="eyebrow">{stat.label}</dt>
+          <dd class="mt-2 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+            {stat.value}
+          </dd>
+          <p class="mt-1 text-sm text-ink-2">{stat.word}</p>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="container-page py-16 sm:py-20">
+    <p class="eyebrow">How I work</p>
+    <h2 class="big-display section-title">
+      Four rules I keep coming back to<span class="text-purple">.</span>
+    </h2>
+    <PrinciplesList principles={profile.principles ?? []} class="mt-8" />
+  </section>
+
+  <section id="experience" class="scroll-mt-20 container-page section">
+    <SectionHeading title="Where I've worked" />
+
+    <ExperienceList jobs={experience} showStory />
+  </section>
+
+  <section class="border-t border-ink/10 bg-paper">
+    <div class="container-page section">
+      <SectionHeading title="Where I studied" />
+      {profile.education?.map((entry) => (
+        <div class="mt-8 grid gap-4 border-t border-ink/12 pt-6 sm:grid-cols-[180px_1fr] sm:gap-10 lg:grid-cols-4 lg:gap-x-0">
+          <p class="eyebrow">{entry.period}</p>
+          <div class="lg:col-span-3">
+            <h3 class="font-display text-2xl font-bold">{entry.school}</h3>
+            <p class="mt-1 text-ink-2">{entry.credential}</p>
+            {entry.location && <p class="mt-1 text-sm text-muted-2">{entry.location}</p>}
+            {entry.note && (
+              <p class="mt-3 max-w-xl text-sm leading-relaxed text-ink-2">{entry.note}</p>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</ClassicLayout>

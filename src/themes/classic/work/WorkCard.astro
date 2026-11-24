@@ -1,0 +1,49 @@
+---
+import type { Project } from '@/data/types.ts';
+import StatusBadge from '@classic/common/StatusBadge.astro';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const shown = project.stack.slice(0, 4);
+const extra = project.stack.length - shown.length;
+---
+
+<article
+  data-work-row
+  data-category={project.category.toLowerCase()}
+  data-skills={project.skills.join(' ')}
+  class="lg:col-span-2"
+>
+  <a
+    href={`/work/${project.slug}`}
+    class="group flex h-full flex-col border-t border-ink/15 pt-4 lg:pr-8"
+  >
+    <p class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+      <span class="font-display text-lg font-bold">{project.startedAt}</span>
+      <span class="meta-label">{project.category}</span>
+      <span class="ml-auto">
+        <StatusBadge status={project.status} />
+      </span>
+    </p>
+
+    <h3 class="mt-3 font-display text-2xl font-bold tracking-tight transition-colors group-hover:text-purple">
+      {project.title}
+    </h3>
+
+    <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-2">{project.summary}</p>
+
+    <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Stack">
+      {shown.map((tech) => (
+        <li class="chip">{tech}</li>
+      ))}
+      {extra > 0 && <li class="chip">+{extra}</li>}
+    </ul>
+
+    <span class="section-link mt-auto pt-6 text-sm">
+      Read case study <span aria-hidden="true">↗</span>
+    </span>
+  </a>
+</article>

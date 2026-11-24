@@ -41,6 +41,7 @@ export const papers: Paper[] = [
     isPublished: false,
     venue: 'Undergraduate Thesis, Islamic University of Technology',
     authors: ['Sahriar Nur Nahin', 'Kazi Fahim Imam', 'Nabil Rahman', 'Anika Tasnim'],
+    skills: ['python'],
   },
 ];
 

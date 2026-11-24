@@ -1,0 +1,45 @@
+---
+import type { Project } from '@/data/types.ts';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const shown = project.stack.length > 6 ? 5 : project.stack.length;
+const extraStack = project.stack.length - shown;
+---
+
+<article data-work-row data-category={project.category.toLowerCase()} data-skills={project.skills.join(' ')}>
+  <a
+    href={`/work/${project.slug}`}
+    class="work-row group grid gap-6 border-t border-ink/12 py-8 sm:grid-cols-[minmax(0,1fr)_minmax(220px,300px)] sm:items-start sm:gap-10 sm:py-10"
+  >
+    <div class="flex h-full flex-col">
+      <p class="flex items-baseline gap-3">
+        <span class="font-display text-lg font-bold">{project.startedAt}</span>
+        <span class="meta-label">{project.category}</span>
+      </p>
+
+      <h3 class="work-title big-display mt-3 text-h3">{project.title}</h3>
+
+      <p class="mt-2 max-w-xl text-sm leading-relaxed text-ink-2 sm:text-base">{project.summary}</p>
+
+      <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Stack">
+        {project.stack.slice(0, shown).map((tech) => (
+          <li class="chip">{tech}</li>
+        ))}
+        {extraStack > 0 && <li class="chip">+{extraStack}</li>}
+      </ul>
+
+      <span class="section-link mt-5 self-start sm:mt-auto  pt-6">
+        Read the case study
+        <span class="arrow" aria-hidden="true">
+          →
+        </span>
+      </span>
+    </div>
+
+    <!-- image goes here -->
+  </a>
+</article>
