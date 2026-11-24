@@ -1,0 +1,4 @@
+# Crawl only the homepage; every other path is off-limits to bots.
+User-agent: *
+Allow: /$
+Disallow: /
