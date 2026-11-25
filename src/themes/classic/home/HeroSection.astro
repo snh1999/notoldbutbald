@@ -10,19 +10,19 @@ import { profile } from '@/data/profile';
     <div class="grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-12">
       <div class="@container">
         <h1 class="big-display">
-          <span class="hero-rise block text-lg font-semibold tracking-[-0.02em] text-ink-2 [animation-delay:100ms] sm:text-2xl">
+          <span class="hero-rise block text-lg font-semibold tracking-[-0.02em] text-ink-2 sm:text-2xl">
             Hi, my name is
           </span>
-          <span class="hero-rise my-1 block text-display [animation-delay:200ms]">
+          <span class="hero-rise my-1 block text-display [animation-delay:100ms]">
             <span class="text-outline">{profile.name}</span>
           </span>
-          <span class="hero-rise block text-xl font-medium tracking-[0.04em] [animation-delay:100ms]">
+          <span class="hero-rise block text-xl font-medium tracking-[0.04em] [animation-delay:200ms]">
             a <span class="font-extrabold">{profile.role}</span> from {profile.location}.
           </span>
         </h1>
       </div>
 
-      <div class="hero-rise relative hidden w-40 [animation-delay:100ms] md:block md:justify-self-end">
+      <div class="hero-rise relative hidden w-44 [animation-delay:100ms] md:block md:justify-self-end lg:w-52">
         <div class="group/portrait relative aspect-4/5">
           <!-- The photo's own paper-grey is only a few steps off the hero wash,
                so it is feathered at the edges and multiplied into the gradient instead of sitting in a frame. -->
@@ -36,17 +36,15 @@ import { profile } from '@/data/profile';
         </div>
       </div>
     </div>
-    <div class="hero-rise [animation-delay:200ms] ">
-      <p class="mt-4 leading-relaxed text-ink sm:text-xl">{profile.tagline}</p>
-      <div class="pt-4 flex flex-col gap-5 md:flex-row md:items-center md:justify-between md:gap-8">
-        <div class="flex shrink-0 gap-3 justify-end">
-          <a href="/src/pages/work" class="btn btn-primary">
-            See the work <span aria-hidden="true">→</span>
-          </a>
-          <a href={`mailto:${profile.email}`} class="btn btn-ghost">
-            Say hi <span aria-hidden="true">↗</span>
-          </a>
-        </div>
+    <div class="hero-rise mt-10 flex flex-col gap-6 border-t border-ink/10 pt-6 [animation-delay:300ms] md:flex-row md:items-center md:justify-between md:gap-10">
+      <p class="max-w-xl leading-relaxed text-ink sm:text-xl">{profile.tagline}</p>
+      <div class="flex shrink-0 gap-3">
+        <a href="/work" class="btn btn-primary">
+          See the work <span aria-hidden="true">→</span>
+        </a>
+        <a href={`mailto:${profile.email}`} class="btn btn-ghost">
+          Say hi <span aria-hidden="true">↗</span>
+        </a>
       </div>
     </div>
   </div>

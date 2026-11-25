@@ -36,13 +36,43 @@
     scroll-behavior: smooth;
   }
 
+  html {
+    scrollbar-color: color-mix(in srgb, var(--color-ink) 32%, transparent) var(--color-page);
+  }
+
   body {
     background-color: var(--color-page);
     color: var(--color-ink);
     font-family: var(--font-sans);
     line-height: 1.55;
+    caret-color: var(--color-purple);
+    accent-color: var(--color-purple);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+
+  /* Sticky header is 4rem tall; keep in-page targets clear of it. */
+  :where([id]) {
+    scroll-margin-top: 5rem;
+  }
+
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-page);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid var(--color-page);
+    border-radius: 0;
+    background: color-mix(in srgb, var(--color-ink) 32%, transparent);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-ink-2);
   }
 
   p {
@@ -57,7 +87,7 @@
   :where(a, button, input, summary):focus-visible {
     outline: 2px solid var(--color-purple);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 0;
   }
 }
 
@@ -111,6 +141,35 @@
     }
   }
 
+  /* The page's own grid draws itself once on arrival, then stays put. */
+  @keyframes guide-draw {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .grid-guide span {
+      transform-origin: top center;
+      animation: guide-draw 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .grid-guide span:nth-child(2) {
+      animation-delay: 0.07s;
+    }
+
+    .grid-guide span:nth-child(3) {
+      animation-delay: 0.14s;
+    }
+
+    .grid-guide span:nth-child(4) {
+      animation-delay: 0.21s;
+    }
+  }
+
   /* Structural labels: numbered sections, project type. Muted by default;
      `text-purple` or another color utility can override it. */
   .eyebrow {
@@ -160,7 +219,6 @@
   .section-head:hover .section-link,
   .section-head:focus-within .section-link {
     transform: scale(1.07);
-    font-weight: 600;
     color: var(--color-purple);
   }
 
@@ -174,7 +232,6 @@
   .work-row:hover .section-link,
   .work-row:focus-within .section-link {
     color: var(--color-purple);
-    font-weight: 600;
   }
 
   /* Inline text link with the purple rule. */
@@ -193,7 +250,7 @@
   /* Stack tags. Tinted rather than outlined, so they read as one object with
      the row instead of a row of tiny boxes. */
   .chip {
-    border-radius: 999px;
+    border-radius: 2px;
     background-color: color-mix(in srgb, var(--color-cyan) 34%, transparent);
     padding: 0.3rem 0.7rem;
     font-size: 0.75rem;
@@ -278,7 +335,7 @@
     align-items: center;
     gap: 0.5rem;
     border: 1px solid var(--color-ink);
-    border-radius: 999px;
+    border-radius: 2px;
     padding: 0.7rem 1.15rem;
     font-size: 0.88rem;
     font-weight: 500;
@@ -292,6 +349,10 @@
 
   .btn:hover {
     transform: translateY(-1px);
+  }
+
+  .btn:active {
+    transform: translateY(0);
   }
 
   .btn-primary {
@@ -320,7 +381,7 @@
      sense to a screen reader and to anyone reading the markup. */
   .filter-chip {
     border: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
-    border-radius: 999px;
+    border-radius: 2px;
     padding: 0.32rem 0.8rem;
     font-size: 0.78rem;
     line-height: 1.3;
@@ -359,11 +420,56 @@
     color: var(--color-purple);
   }
 
-  /* The CTA pill follows the row hover, not just its own. */
+  /* The CTA follows the row hover, not just its own. */
   .work-row:hover .btn,
   .work-row:focus-within .btn {
     border-color: var(--color-purple);
     color: var(--color-purple);
+  }
+
+  /* Header links: the rule draws in from the left instead of blinking on. */
+  .nav-link {
+    position: relative;
+    color: var(--color-ink-2);
+    transition: color 0.2s ease;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: -2px;
+    height: 2px;
+    background: var(--color-purple);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-link:hover,
+  .nav-link.is-active {
+    color: var(--color-ink);
+  }
+
+  .nav-link:hover::after,
+  .nav-link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  /* Project sketches lift off the row on hover. */
+  .work-mockup,
+  .work-card-mockup {
+    transition:
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.45s ease;
+  }
+
+  .work-row:hover .work-mockup,
+  .work-row:focus-within .work-mockup,
+  .group:hover .work-card-mockup,
+  .group:focus-visible .work-card-mockup {
+    transform: translateY(-4px);
+    box-shadow: 0 28px 60px -32px rgba(15, 27, 97, 0.5);
   }
 
   /* Hero entrance. */

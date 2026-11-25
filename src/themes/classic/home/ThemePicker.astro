@@ -4,59 +4,55 @@ import { themes } from '@/themes/registry';
 const available = themes.filter((t) => t.available);
 ---
 
-<section
-  data-theme-picker
-  aria-labelledby="theme-picker-heading"
-  class="border-b border-ink/10 bg-paper/40"
->
-  <div class="container-page py-10">
-    <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
-      <h2 id="theme-picker-heading" class="font-display text-xl font-bold sm:text-2xl">
-        Pick a look.
-      </h2>
-      <p class="text-sm text-ink-2">Same portfolio, different theme wrapper.</p>
-    </div>
+{available.length >= 2 && (
+  <section
+    data-theme-picker
+    aria-labelledby="theme-picker-heading"
+    class="border-b border-ink/10 bg-paper/40"
+  >
+    <div class="container-page py-10">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+        <h2 id="theme-picker-heading" class="font-display text-xl font-bold sm:text-2xl">
+          Pick a look.
+        </h2>
+        <p class="text-sm text-ink-2">Same portfolio, different theme wrapper.</p>
+      </div>
 
-    <div
-      class:list={[
-        'mt-2 grid grid-cols-1 gap-px border border-ink/10 bg-paper/20 ',
-        available.length >= 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-4',
-      ]}
-    >
-      {available.map((t) => (
-        <button
-          type="button"
-          data-theme-id={t.id}
-          data-path={t.basePath}
-          class="group flex flex-col items-start gap-1 px-5 py-5 text-left transition-colors hover:bg-wash/60"
-        >
-          <span class="flex w-full items-baseline justify-between gap-3">
-            <span class="font-display text-lg font-bold">{t.label}</span>
-            <span
-              aria-hidden="true"
-              class="text-ink-2 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-purple"
-            >
-              ↗
+      <div class="mt-2 grid grid-cols-1 gap-px border border-ink/10 bg-paper/20 sm:grid-cols-2">
+        {available.map((t) => (
+          <a
+            href={t.basePath}
+            data-theme-id={t.id}
+            data-astro-prefetch
+            class="group flex flex-col items-start gap-1 px-5 py-5 transition-colors hover:bg-wash/60"
+          >
+            <span class="flex w-full items-baseline justify-between gap-3">
+              <span class="font-display text-lg font-bold">{t.label}</span>
+              <span
+                aria-hidden="true"
+                class="text-ink-2 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-purple"
+              >
+                ↗
+              </span>
             </span>
-          </span>
-          <span class="text-sm leading-relaxed text-ink-2">{t.blurb}</span>
-        </button>
-      ))}
+            <span class="text-sm leading-relaxed text-ink-2">{t.blurb}</span>
+          </a>
+        ))}
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+)}
 
 <script>
   document
-    .querySelectorAll<HTMLButtonElement>('[data-theme-picker] [data-theme-id]')
-    .forEach((btn) => {
-      btn.addEventListener('click', () => {
+    .querySelectorAll<HTMLAnchorElement>('[data-theme-picker] [data-theme-id]')
+    .forEach((link) => {
+      link.addEventListener('click', () => {
         try {
-          localStorage.setItem('theme', btn.dataset.themeId!);
+          localStorage.setItem('theme', link.dataset.themeId!);
         } catch {
-          // storage can throw in private mode; the page still navigates
+          // storage can throw in private mode; the link still navigates
         }
-        location.href = btn.dataset.path!;
       });
     });
 </script>
