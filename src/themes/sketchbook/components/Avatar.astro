@@ -1,0 +1,88 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 240 310"
+  width="240"
+  height="310"
+  class:list={['avatar', className]}
+>
+  <g
+    transform="translate(-16, 0)"
+    stroke="#292929"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+  >
+    <path d="M 110 198 C 110 218, 92 224, 72 226" />
+    <path d="M 162 198 C 162 218, 180 224, 200 226" />
+
+    <path d="M 85 135 C 71 135, 71 157, 86 157" />
+    <path d="M 187 135 C 201 135, 201 157, 186 157" />
+
+    <path
+      d="M 85 142 L 85 124 C 85 65, 187 65, 187 124 L 187 142 C 187 182, 164 197, 136 197 C 108 197, 85 182, 85 142 Z"
+      fill="#F6F2E6"
+    />
+
+    <circle cx="116" cy="147.5" r="2.2" fill="#292929" stroke="none" />
+    <circle cx="156" cy="147.5" r="2.2" fill="#292929" stroke="none" />
+
+    <rect
+      x="97"
+      y="130"
+      width="34"
+      height="24.2"
+      rx="3"
+      fill="#6E261E"
+      fill-opacity="0.46"
+      stroke="#292929"
+    />
+    <rect
+      x="141"
+      y="130"
+      width="34"
+      height="24.2"
+      rx="3"
+      fill="#6E261E"
+      fill-opacity="0.46"
+      stroke="#292929"
+    />
+    <path d="M 131 141 Q 136 138 141 141" stroke="#292929" />
+
+    <path d="M 118 168 Q 136 179 154 168" />
+
+    <g>
+      <rect x="74" y="216" width="124" height="72" rx="6" fill="#E8E2D2" stroke="#292929" />
+
+      <g transform="translate(136, 252)" fill="#292929" stroke="none">
+        <polygon points="-2.2,-1.5 -14,-11 -11.5,-13.5 -0.8,-4.5" />
+        <polygon points="2.2,-1.5 14,-11 11.5,-13.5 0.8,-4.5" />
+        <polygon points="-1.8,1.5 1.8,1.5 1.4,15 -1.4,15" />
+      </g>
+
+      <path d="M 64 288 L 208 288" stroke-width="3.6" />
+    </g>
+  </g>
+</svg>
+
+<style>
+  .avatar {
+    display: block;
+    width: 148px;
+    height: auto;
+  }
+
+  @media (max-width: 860px) {
+    .avatar {
+      width: 124px;
+    }
+  }
+</style>

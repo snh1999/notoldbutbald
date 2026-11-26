@@ -1,0 +1,1202 @@
+@import 'tailwindcss';
+@import '@fontsource/gaegu/400.css';
+@import '@fontsource/gaegu/700.css';
+@import '@fontsource/space-mono/400.css';
+@import '@fontsource/space-mono/700.css';
+
+/* Shared notebook chrome and the classes two or more pages use.
+   One-off layout stays in the page that owns it. */
+:root {
+  --coral: #ef7556;
+  --coral-2: #e35f3f;
+  --coral-d: #c9654b;
+  --paper: #f5eedd;
+  --paper-2: #f0e7d2;
+  --ink: #222222;
+  --ring: #d6ccb5;
+  --yellow: #ffe14f;
+  --mint: #98e3c7;
+  --lilac: #c8b6ff;
+  --blue: #a9c7ff;
+  --red: #d9422f;
+  --hand: 'Gaegu', 'Segoe Print', 'Comic Sans MS', cursive;
+  --mono: 'Space Mono', ui-monospace, Menlo, monospace;
+  --dot: rgba(0, 0, 0, 0.12);
+  --book-radius: 16px;
+  --page-pad: clamp(28px, 3vw, 48px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+}
+
+/* Cross-document page turn. The old right page is the leaf; the new spread
+   is already rendered underneath, so the turn reveals content instead of
+   covering a blank sheet. */
+@view-transition {
+  navigation: auto;
+}
+
+@media (min-width: 861px) {
+  .spread[data-vt] .page--left {
+    view-transition-name: page-left;
+  }
+
+  .spread[data-vt] .page--right {
+    view-transition-name: page-right;
+  }
+}
+
+@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(root) {
+    z-index: 0;
+  }
+
+  ::view-transition-group(page-left) {
+    z-index: 1;
+  }
+
+  ::view-transition-group(page-right) {
+    z-index: 2;
+  }
+
+  html[data-turn='back']::view-transition-group(page-left) {
+    z-index: 2;
+  }
+
+  html[data-turn='back']::view-transition-group(page-right) {
+    z-index: 1;
+  }
+
+  ::view-transition-group(page-left),
+  ::view-transition-group(page-right),
+  ::view-transition-old(page-left),
+  ::view-transition-old(page-right),
+  ::view-transition-new(page-left),
+  ::view-transition-new(page-right) {
+    animation-duration: 720ms;
+    animation-timing-function: cubic-bezier(0.42, 0.01, 0.18, 1);
+    animation-fill-mode: both;
+  }
+
+  ::view-transition-old(page-right) {
+    z-index: 3;
+    transform-origin: left center;
+    backface-visibility: hidden;
+    background: var(--paper);
+    animation-name: page-turn-out;
+  }
+
+  ::view-transition-new(page-right) {
+    z-index: 1;
+    animation-name: page-right-in;
+  }
+
+  ::view-transition-old(page-left) {
+    z-index: 2;
+    animation-name: page-left-out;
+  }
+
+  ::view-transition-new(page-left) {
+    z-index: 1;
+    animation-name: page-left-in;
+  }
+
+  /* Backwards: the leaf swings from the left page instead. */
+  html[data-turn='back']::view-transition-old(page-left) {
+    z-index: 3;
+    transform-origin: right center;
+    backface-visibility: hidden;
+    background: var(--paper);
+    animation-name: page-turn-back-out;
+  }
+
+  html[data-turn='back']::view-transition-new(page-left) {
+    z-index: 1;
+    animation-name: page-left-in;
+  }
+
+  html[data-turn='back']::view-transition-old(page-right) {
+    z-index: 2;
+    animation-name: page-right-out;
+  }
+
+  html[data-turn='back']::view-transition-new(page-right) {
+    z-index: 1;
+    animation-name: page-right-in;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 220ms;
+  }
+}
+
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 180ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*) {
+    display: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@keyframes page-turn-out {
+  from {
+    transform: perspective(2200px) rotateY(0deg);
+  }
+  to {
+    transform: perspective(2200px) rotateY(-177deg);
+  }
+}
+
+@keyframes page-turn-back-out {
+  from {
+    transform: perspective(2200px) rotateY(0deg);
+  }
+  to {
+    transform: perspective(2200px) rotateY(177deg);
+  }
+}
+
+@keyframes page-left-out {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes page-left-in {
+  0%,
+  49% {
+    opacity: 0;
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes page-right-out {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes page-right-in {
+  0%,
+  49% {
+    opacity: 0;
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--coral);
+  color: var(--ink);
+  font: 15px/1.55 var(--mono);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+:where(a, button, input, textarea, select, label):focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ---------- desk + book ---------- */
+
+.desk {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 24px 118px 24px 24px;
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.13) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+  background-color: var(--coral);
+}
+
+.desk::before {
+  content: '';
+  position: fixed;
+  top: -90px;
+  left: -90px;
+  width: 220px;
+  height: 220px;
+  border: 16px solid rgba(0, 0, 0, 0.06);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.book {
+  position: relative;
+  z-index: 1;
+  width: min(1400px, 100%);
+  height: min(900px, calc(100dvh - 48px));
+  perspective: 2600px;
+}
+
+.book-main {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- two page spread ---------- */
+
+.spread {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  border-radius: var(--book-radius);
+  background-color: var(--paper);
+  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+  box-shadow:
+    0 16px 0 var(--coral-d),
+    0 42px 60px -34px rgba(0, 0, 0, 0.45);
+}
+
+.page {
+  position: relative;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: var(--page-pad);
+}
+
+.page::-webkit-scrollbar {
+  display: none;
+}
+
+.page--left {
+  box-shadow: inset -22px 0 28px -26px rgba(0, 0, 0, 0.4);
+}
+
+.page--right {
+  box-shadow: inset 22px 0 28px -26px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- flowing pages ----------
+   One authored flow per page, split into pages by the Flow component. The paper
+   and shadow live on the wrapper so every generated page shares the same sheet. */
+
+.flow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: var(--book-radius);
+  background-color: var(--paper);
+  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+  box-shadow:
+    0 16px 0 var(--coral-d),
+    0 42px 60px -34px rgba(0, 0, 0, 0.45);
+}
+
+[data-flow] .flow-source {
+  height: 100%;
+  overflow-y: auto;
+  padding: var(--page-pad);
+}
+
+[data-enhanced] .flow-source {
+  display: none;
+}
+
+.flow-pages {
+  height: 100%;
+}
+
+.flow-spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100%;
+}
+
+.flow-spread[hidden] {
+  display: none;
+}
+
+.flow-spread:not([hidden]) {
+  animation: flow-in 160ms ease-out;
+}
+
+@keyframes flow-in {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.flow-page {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--page-pad);
+}
+
+.flow-page--left {
+  box-shadow: inset -22px 0 28px -26px rgba(0, 0, 0, 0.4);
+}
+
+.flow-page--right {
+  box-shadow: inset 22px 0 28px -26px rgba(0, 0, 0, 0.4);
+}
+
+.flow-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 22px;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px dashed var(--ring);
+  font: 9.5px/1.4 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.flow-body {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Only set when one block is taller than a page on its own. */
+.flow-body[data-overflow] {
+  overflow-y: auto;
+}
+
+/* A pinned note reserves a strip at the foot of its page. The pseudo-element
+   counts as content, so the flow keeps rows out of that strip. */
+[data-flow][data-note='left'] .flow-page--left .flow-body::after {
+  content: '';
+  display: block;
+  height: 160px;
+}
+
+[data-flow][data-note='right'] .flow-page--right .flow-body::after {
+  content: '';
+  display: block;
+  height: 90px;
+}
+
+@media (max-width: 860px) {
+  [data-flow][data-note='left'] .flow-page--left .flow-body::after {
+    height: 170px;
+  }
+
+  [data-flow][data-note='right'] .flow-page--left .flow-body::after {
+    height: 90px;
+  }
+}
+
+.flow-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 30px;
+  padding-top: 6px;
+}
+
+.flow-page--left .flow-foot {
+  justify-content: flex-start;
+}
+
+.flow-page--right .flow-foot {
+  justify-content: flex-end;
+}
+
+.flow-page .flow-foot--pair {
+  justify-content: space-between;
+}
+
+.flow-turn {
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: 700 16px/1.2 var(--hand);
+  cursor: pointer;
+}
+
+.flow-turn:hover {
+  background: var(--yellow);
+}
+
+.flow-turn[disabled] {
+  visibility: hidden;
+}
+
+.flow-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* No-JS fallback: the authored lists read as prose, not bullets. */
+[data-flow] .flow-source ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Filtered-out rows must stay hidden even where a class sets `display`. */
+[hidden] {
+  display: none !important;
+}
+
+/* Shared section heading for the flowing pages. */
+.flow-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 16px 0 4px;
+  padding-bottom: 3px;
+  border-bottom: 2px solid var(--ink);
+  font: 700 26px/1 var(--hand);
+}
+
+.flow-h span {
+  font: 9px/1.4 var(--mono);
+  letter-spacing: 0.1em;
+  opacity: 0.5;
+}
+
+/* ---------- spine ---------- */
+
+.spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  width: 34px;
+  padding: 20px 0;
+  background: linear-gradient(90deg, #c8bda5, #e6dfcd 48%, #c8bda5);
+  box-shadow: 0 0 14px rgba(0, 0, 0, 0.16);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.spine i {
+  width: 44px;
+  height: 12px;
+  border: 4px solid #4d4d4d;
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- edge tabs ---------- */
+
+.tabs {
+  position: absolute;
+  top: 64px;
+  left: calc(100% - 22px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tab {
+  position: relative;
+  z-index: 0;
+  font: 700 21px/1 var(--hand);
+  color: var(--ink);
+  text-decoration: none;
+  writing-mode: vertical-rl;
+  padding: 12px 12px 12px 22px;
+  border-radius: 0 14px 14px 0;
+  background: var(--paper);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.18);
+  transition: transform 0.15s ease;
+}
+
+.tab[data-tone='paper'] {
+  background: var(--paper);
+}
+
+.tab[data-tone='mint'] {
+  background: var(--mint);
+}
+
+.tab[data-tone='yellow'] {
+  background: var(--yellow);
+}
+
+.tab[data-tone='blue'] {
+  background: var(--blue);
+}
+
+.tab[data-tone='lilac'] {
+  background: var(--lilac);
+}
+
+.tab:hover {
+  transform: translateX(6px);
+}
+
+.tab[aria-current='page'] {
+  z-index: 2;
+  transform: translateX(14px);
+  cursor: default;
+  box-shadow: none;
+}
+
+/* ---------- floating "scroll to see more" ---------- */
+
+.scroll-cue {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 5;
+  padding: 8px 12px;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 16px/1 var(--hand);
+  rotate: -2deg;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+}
+
+.scroll-cue[hidden] {
+  display: none;
+}
+
+/* ---------- furniture ---------- */
+
+.deco {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.pencil {
+  left: 3%;
+  bottom: 14px;
+  width: 260px;
+  rotate: -4deg;
+}
+
+.sticker-deco {
+  right: 2.5%;
+  bottom: 16px;
+  width: 150px;
+  height: 150px;
+  padding: 26px 18px;
+  box-shadow: 10px 10px 0 var(--ink);
+  rotate: 4deg;
+}
+
+/* ---------- mobile single page ---------- */
+
+.book-rings {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .desk {
+    padding: 10px 10px 48px;
+  }
+
+  .book {
+    width: 100%;
+    height: calc(100dvh - 58px);
+  }
+
+  .spread {
+    display: block;
+    overflow-y: auto;
+    padding-top: 48px;
+  }
+
+  .page {
+    overflow: visible;
+    padding: 26px 22px 34px;
+  }
+
+  .page--left,
+  .page--right {
+    box-shadow: none;
+  }
+
+  .spine {
+    display: none;
+  }
+
+  .flow-spread {
+    grid-template-columns: 1fr;
+  }
+
+  .flow-page {
+    padding: 26px 22px 34px;
+  }
+
+  .flow-page--left,
+  .flow-page--right {
+    box-shadow: none;
+  }
+
+  .tabs {
+    top: auto;
+    right: 4px;
+    bottom: -38px;
+    left: 4px;
+    flex-direction: row;
+    gap: 0;
+  }
+
+  .tab {
+    flex: 1;
+    padding: 9px 1px 10px;
+    border-radius: 0 0 8px 8px;
+    font-size: 14px;
+    line-height: 1.1;
+    text-align: center;
+    white-space: nowrap;
+    writing-mode: horizontal-tb;
+  }
+
+  .tab:hover {
+    transform: translateY(3px);
+  }
+
+  .tab[aria-current='page'] {
+    transform: translateY(6px);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .book-rings {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 7;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    height: 48px;
+    padding: 6px 8px 0;
+    border-radius: var(--book-radius) var(--book-radius) 0 0;
+    background: var(--ring);
+    border-bottom: 2px solid rgba(34, 34, 34, 0.35);
+  }
+
+  .book-rings i {
+    width: 15px;
+    height: 30px;
+    border: 3px solid #4d4d4d;
+    border-radius: 8px;
+    background: var(--paper);
+  }
+
+  .desk > .deco {
+    display: none;
+  }
+
+  .case-book {
+    scroll-snap-type: none;
+  }
+
+  .case-book .spread {
+    overflow: visible;
+  }
+
+  .scroll-cue--list {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .write {
+    animation: none;
+    clip-path: none;
+  }
+
+  .flow-spread:not([hidden]) {
+    animation: none;
+  }
+
+  .case-book {
+    scroll-behavior: auto;
+  }
+
+  .tab,
+  .btn {
+    transition: none;
+  }
+}
+
+/* ---------- type + shared bits ---------- */
+
+.hand {
+  font-family: var(--hand);
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.13em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.faint {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.page-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--ink);
+  font: 700 clamp(38px, 3.2vw, 52px)/1 var(--hand);
+}
+
+.page-title small {
+  font: 11px/1.4 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+mark {
+  padding: 0 0.16em;
+  background: var(--yellow);
+  color: inherit;
+}
+
+.hint {
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 19px;
+  rotate: -5deg;
+}
+
+/* Page-corner turn controls. The corners are buttons, not decoration. */
+.case-corner {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 10px;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 16px/1 var(--hand);
+  text-decoration: none;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.18);
+  rotate: -1deg;
+}
+
+.case-corner--back {
+  right: auto;
+  left: 14px;
+  rotate: 1deg;
+}
+
+.case-corner small {
+  font: 10px/1 var(--mono);
+  letter-spacing: 0.1em;
+  opacity: 0.65;
+}
+
+.write {
+  display: inline-block;
+  clip-path: inset(0 100% 0 0);
+  animation: write 1.15s steps(18) 0.35s forwards;
+}
+
+@keyframes write {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 50;
+  padding: 10px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 16px/1 var(--hand);
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 700 18px/1 var(--hand);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--ring);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--ring);
+}
+
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ring);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--yellow);
+}
+
+.btn--ghost:hover {
+  box-shadow: 5px 5px 0 var(--yellow);
+}
+
+.btn--small {
+  padding: 9px 14px;
+  font-size: 15px;
+}
+
+/* ---------- chips, notes, checklist ---------- */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-block;
+  padding: 5px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--ink);
+  font: 12px/1 var(--mono);
+  white-space: nowrap;
+}
+
+.chip--on {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.note {
+  display: inline-block;
+  padding: 16px 20px;
+  background: var(--yellow);
+  color: var(--ink);
+  font: 700 21px/1.15 var(--hand);
+  box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.18);
+  transform: rotate(var(--rotate, -2deg));
+}
+
+.note--mint {
+  background: var(--mint);
+}
+
+.note--lilac {
+  background: var(--lilac);
+}
+
+.note small {
+  display: block;
+  margin-top: 6px;
+  font: 10px/1.3 var(--mono);
+  letter-spacing: 0.04em;
+  opacity: 0.65;
+}
+
+.tape {
+  position: absolute;
+  width: 92px;
+  height: 26px;
+  background: rgba(255, 225, 79, 0.85);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  transform: rotate(var(--rotate, -2deg));
+  z-index: 2;
+}
+
+.tape--mint {
+  background: rgba(152, 227, 199, 0.85);
+}
+
+.tape--lilac {
+  background: rgba(200, 182, 255, 0.9);
+}
+
+.tape--top {
+  top: -12px;
+  left: 50%;
+  margin-left: -46px;
+}
+
+/* ---------- case study: scroll turns the spreads ---------- */
+
+.case-book {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  border-radius: var(--book-radius);
+  background: var(--paper);
+  box-shadow:
+    0 16px 0 var(--coral-d),
+    0 42px 60px -34px rgba(0, 0, 0, 0.45);
+}
+
+.case-book::-webkit-scrollbar {
+  display: none;
+}
+
+.case-book .spread {
+  position: relative;
+  inset: auto;
+  min-height: 100%;
+  height: auto;
+  border-radius: 0;
+  box-shadow: none;
+  scroll-snap-align: start;
+}
+
+.case-book .spread::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 4;
+  height: 22px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.14), transparent);
+  pointer-events: none;
+}
+
+.case-book .page {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Desktop: one spread at a time, turned by wheel, keys or the hint. */
+@media (min-width: 861px) {
+  .case-book[data-enhanced] {
+    overflow: hidden;
+    scroll-snap-type: none;
+  }
+
+  .case-book[data-enhanced] .spread {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    min-height: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .case-book[data-enhanced] .spread.is-current {
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .case-book[data-enhanced] .page {
+    overflow: hidden;
+  }
+}
+
+.case-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+
+.checklist {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checklist li {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 8px;
+  align-items: start;
+  padding: 7px 0;
+  border-bottom: 2px dashed var(--ring);
+}
+
+.checklist li:last-child {
+  border-bottom: 0;
+}
+
+.box {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border: 2.5px solid var(--ink);
+  border-radius: 5px;
+}
+
+.box--checked::after {
+  content: '✓';
+  color: var(--red);
+  font: 700 15px/1 var(--mono);
+}
+
+/* ---------- form (handwritten) ---------- */
+
+.field {
+  display: grid;
+  gap: 4px;
+}
+
+.field__label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font: 700 20px/1.1 var(--hand);
+}
+
+.field__req {
+  color: var(--red);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.4);
+  color: var(--ink);
+  font: 13px/1.5 var(--mono);
+  box-shadow: 3px 3px 0 var(--ring);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: rgba(34, 34, 34, 0.45);
+}
+
+.field textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.field:nth-of-type(2) input {
+  transform: rotate(-0.4deg);
+}
+
+.field:nth-of-type(3) textarea {
+  transform: rotate(0.3deg);
+}

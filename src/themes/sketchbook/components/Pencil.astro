@@ -1,0 +1,24 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg
+  class:list={['block h-auto', className]}
+  viewBox="0 0 300 50"
+  fill="none"
+  stroke="#222"
+  stroke-width="3"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  <path d="M4 26l36-16v32z" fill="#f1d3a2" />
+  <path d="M4 26l10-4v8z" fill="#222" stroke="none" />
+  <rect x="40" y="10" width="212" height="32" fill="#ffe14f" />
+  <path d="M40 21h212M40 31h212" stroke="#a38a1a" stroke-width="2" />
+  <rect x="252" y="10" width="16" height="32" fill="#c8c0a8" />
+  <rect x="268" y="10" width="26" height="32" rx="6" fill="#f2a1b4" />
+</svg>

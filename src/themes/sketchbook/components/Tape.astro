@@ -1,0 +1,15 @@
+---
+interface Props {
+  tone?: 'yellow' | 'mint' | 'lilac';
+  rotate?: number;
+  class?: string;
+}
+
+const { tone = 'yellow', rotate = -2, class: className } = Astro.props;
+---
+
+<span
+  class:list={['tape', `tape--${tone}`, className]}
+  style={`--rotate:${rotate}deg`}
+  aria-hidden="true"
+></span>

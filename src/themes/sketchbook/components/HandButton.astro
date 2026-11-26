@@ -1,0 +1,22 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'dark' | 'ghost';
+  type?: 'submit' | 'button';
+  small?: boolean;
+  class?: string;
+}
+
+const { href, variant = 'dark', type = 'button', small = false, class: className } = Astro.props;
+const classes = ['btn', `btn--${variant}`, small && 'btn--small', className];
+---
+
+{href ? (
+  <a href={href} class:list={classes}>
+    <slot />
+  </a>
+) : (
+  <button type={type} class:list={classes}>
+    <slot />
+  </button>
+)}

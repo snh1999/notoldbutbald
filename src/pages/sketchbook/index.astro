@@ -1,0 +1,213 @@
+---
+import BookLayout from '@sketchbook/BookLayout.astro';
+import Spread from '@sketchbook/components/Spread.astro';
+import Meta from '@sketchbook/components/Meta.astro';
+import Avatar from '@sketchbook/components/Avatar.astro';
+import Doodles from '@sketchbook/components/Doodles.astro';
+import StickyNote from '@sketchbook/components/StickyNote.astro';
+import HandButton from '@sketchbook/components/HandButton.astro';
+import SocialLinks from '@sketchbook/components/SocialLinks.astro';
+import ThemeSwitch from '@sketchbook/components/ThemeSwitch.astro';
+import { profile } from '@/data/profile';
+import { projects } from '@/data/projects';
+
+const [lead, ...rest] = profile.tagline.split(' ');
+const taglineRest = rest.join(' ');
+---
+
+<BookLayout
+  title={`${profile.name} — ${profile.role}`}
+  description={`${profile.name}, ${profile.role} in ${profile.location}. ${profile.tagline}`}
+>
+  <Spread>
+    <div slot="left" class="cover-left">
+      <Meta left={profile.role} right={profile.location.toUpperCase()} />
+
+      <div class="cover-hero">
+        <Avatar class="cover-avatar" />
+
+        <div class="cover-intro">
+          <div class="cover-name">
+            <h1 class="cover-title hand">
+              <span class="write">{profile.name}</span>
+            </h1>
+          </div>
+
+          <p class="cover-lede">
+            <mark>{lead}</mark> {taglineRest}
+          </p>
+        </div>
+      </div>
+
+      <div class="cover-foot">
+        <div class="cover-links">
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          <SocialLinks />
+        </div>
+
+        <div class="cover-sticky">
+          <StickyNote tone="mint" rotate={-3}>
+            {profile.availability ? 'open to work' : 'not looking right now'}
+            <small>say hi →</small>
+          </StickyNote>
+        </div>
+      </div>
+    </div>
+
+    <div slot="right" class="cover-right">
+      <Doodles />
+      <p class="cover-count hand">
+        {projects.length} projects live
+        <br />
+        in this sketchbook
+      </p>
+      <HandButton href="/sketchbook/projects">Open the projects →</HandButton>
+      <p class="faint cover-hint">click a tab to turn the page</p>
+      <p class="faint cover-hint">or press ← → on your keyboard</p>
+
+      <div class="cover-themes">
+        <ThemeSwitch />
+      </div>
+    </div>
+  </Spread>
+</BookLayout>
+
+<style>
+  .cover-left {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: 100%;
+    padding-top: 10px;
+  }
+
+  .cover-hero {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(18px, 2.4vw, 34px);
+    align-items: center;
+    margin: auto 0;
+  }
+
+  @media (min-width: 861px) {
+    :global(svg.cover-avatar) {
+      width: clamp(132px, 12vw, 168px);
+    }
+  }
+
+  .cover-intro {
+    display: grid;
+    gap: 12px;
+  }
+
+  .cover-name {
+    display: grid;
+    gap: 4px;
+  }
+
+  .cover-note {
+    font-size: 20px;
+    rotate: -2deg;
+  }
+
+  .cover-title {
+    margin: 0;
+    font-size: clamp(54px, 6vw, 86px);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+  }
+
+  .cover-lede {
+    max-width: 40ch;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .cover-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    margin-top: auto;
+    padding-top: 18px;
+  }
+
+  .cover-links {
+    display: grid;
+    gap: 4px;
+  }
+
+  .cover-links > a {
+    color: inherit;
+    font-size: 14px;
+    text-decoration: underline;
+    text-decoration-color: rgba(34, 34, 34, 0.35);
+    text-underline-offset: 3px;
+  }
+
+  .cover-links > a:hover {
+    background: var(--yellow);
+    text-decoration: none;
+  }
+
+  .cover-sticky {
+    margin-left: auto;
+  }
+
+  .cover-right {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    height: 100%;
+    text-align: center;
+  }
+
+  .cover-themes {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+  }
+
+  .cover-count {
+    margin: 4px 0 0;
+    font-size: clamp(26px, 2.6vw, 36px);
+    line-height: 1.05;
+  }
+
+  .cover-hint {
+    margin: 0;
+    font-size: 12px;
+  }
+
+  .cover-hint + .cover-hint {
+    margin-top: -10px;
+  }
+
+  @media (max-width: 860px) {
+    .cover-hero {
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 0;
+    }
+
+    .cover-left {
+      min-height: 76vh;
+      padding-top: 0;
+    }
+
+    .cover-right {
+      padding-top: 30px;
+      text-align: center;
+    }
+
+    .cover-themes {
+      position: static;
+      margin-top: 8px;
+    }
+  }
+</style>

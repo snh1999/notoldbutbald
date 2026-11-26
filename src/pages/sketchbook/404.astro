@@ -1,0 +1,79 @@
+---
+import BookLayout from '@sketchbook/BookLayout.astro';
+import Spread from '@sketchbook/components/Spread.astro';
+import Doodles from '@sketchbook/components/Doodles.astro';
+import HandButton from '@sketchbook/components/HandButton.astro';
+import { profile } from '@/data/profile';
+---
+
+<BookLayout
+  title={`Page not found — ${profile.name}`}
+  description="This page is not in the sketchbook."
+>
+  <Spread>
+    <div slot="left" class="lost-left">
+      <p class="eyebrow">Error 404</p>
+      <h1 class="lost-title hand">
+        This page fell out
+        <br />
+        of the sketchbook.
+      </h1>
+      <p class="lost-copy">It happens. The binding is old and the desk is messy.</p>
+      <div class="lost-links">
+        <HandButton href="/sketchbook">Back to the cover</HandButton>
+        <HandButton href="/sketchbook/work" variant="ghost">
+          See the work →
+        </HandButton>
+      </div>
+    </div>
+
+    <div slot="right" class="lost-right">
+      <Doodles />
+      <p class="hand lost-note">nothing taped on this page</p>
+    </div>
+  </Spread>
+</BookLayout>
+
+<style>
+  .lost-left {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: 100%;
+  }
+
+  .lost-title {
+    margin: 4px 0 0;
+    font-size: clamp(40px, 4.4vw, 60px);
+    line-height: 1;
+  }
+
+  .lost-copy {
+    max-width: 34ch;
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .lost-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+  }
+
+  .lost-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    height: 100%;
+    text-align: center;
+  }
+
+  .lost-note {
+    margin: 0;
+    font-size: 22px;
+    rotate: -2deg;
+  }
+</style>

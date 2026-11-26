@@ -1,0 +1,13 @@
+---
+interface Props {
+  tone?: 'yellow' | 'mint' | 'lilac' | 'brick' | 'blue';
+  rotate?: number;
+  class?: string;
+}
+
+const { tone = 'yellow', rotate = -2, class: className } = Astro.props;
+---
+
+<div class:list={['note', `note--${tone}`, className]} style={`--rotate:${rotate}deg`}>
+  <slot />
+</div>

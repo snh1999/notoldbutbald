@@ -1,0 +1,52 @@
+---
+import type { Experience } from '@/data/types';
+
+interface Props {
+  jobs: Experience[];
+}
+
+const { jobs } = Astro.props;
+---
+
+{jobs.map((job) => (
+  <article class="rule-top mt-3.5 pt-2.5">
+    <header class="flex items-baseline justify-between gap-3">
+      <h4 class="hand text-work-title leading-none">{job.company}</h4>
+      <span class="eyebrow">{job.period}</span>
+    </header>
+
+    <p class="mt-1 mb-2 text-small leading-meta">
+      <strong>{job.role}</strong>
+      {job.location && <span class="opacity-70"> · {job.location}</span>}
+    </p>
+
+    {job.story && <p class="mb-2 text-body leading-lede">{job.story}</p>}
+
+    {job.highlights.length > 0 && (
+      <ul class="grid gap-2">
+        {job.highlights.map((highlight) => (
+          <li class="grid gap-px border-l-2 border-rule pl-3">
+            <span class="hand w-fit text-hand leading-heading">{highlight.title}</span>
+            <span class="text-small leading-lede">{highlight.description}</span>
+            {highlight.stack && highlight.stack.length > 0 && (
+              <span class="text-meta leading-meta tracking-stack opacity-70">
+                {highlight.stack.join(' · ')}
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    )}
+
+    {job.url && (
+      <a
+        class="marker mt-1.5 inline-block font-hand text-hand leading-link font-bold"
+        href={job.url}
+        target="_blank"
+        rel="noreferrer"
+      >
+        Company site ↗
+      </a>
+    )}
+  </article>
+))}

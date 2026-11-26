@@ -1,0 +1,13 @@
+---
+interface Props {
+  left: string;
+  right: string;
+}
+
+const { left, right } = Astro.props;
+---
+
+<div class="flex justify-between gap-3 font-mono text-meta leading-meta tracking-meta uppercase">
+  <span>{left}</span>
+  <span>{right}</span>
+</div>

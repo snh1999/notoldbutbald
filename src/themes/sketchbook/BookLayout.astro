@@ -1,0 +1,154 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Pencil from './components/Pencil.astro';
+import StickyNote from './components/StickyNote.astro';
+import TabRail from './components/TabRail.astro';
+import Spiral from './components/Spiral.astro';
+import './book.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Arrow-key page turning. Off on the long case-study pages. */
+  arrows?: boolean;
+}
+const { title, description, arrows = true } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="desk">
+    <Pencil class="deco pencil" />
+    <StickyNote tone="yellow" rotate={4} class="deco sticker-deco">
+      <svg
+        viewBox="0 0 100 70"
+        fill="none"
+        stroke="#6b5a1c"
+        stroke-width="4"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M4 12q12-10 24 0t24 0t24 0M4 36q12-10 24 0t24 0t24 0M4 60q12-10 24 0t24 0" />
+      </svg>
+    </StickyNote>
+
+    <div class="book" data-book data-arrows={arrows ? '' : undefined}>
+      <TabRail />
+      <Spiral variant="rings" />
+      <main id="main" class="book-main">
+        <slot />
+      </main>
+      <button class="scroll-cue" type="button" data-scroll-cue hidden>
+        scroll to see more
+      </button>
+    </div>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const tabs = Array.from(document.querySelectorAll('.tab[data-nav]'));
+      const book = document.querySelector('[data-book]');
+      if (!tabs.length) return;
+
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      const current = Math.max(
+        0,
+        tabs.findIndex((tab) => tab.getAttribute('aria-current') === 'page'),
+      );
+
+      const pathOf = (href) => {
+        const url = new URL(href, location.origin);
+        return url.pathname.replace(/\/+$/, '') || '/';
+      };
+
+      const tabIndexFor = (path) =>
+        tabs.findIndex((tab) => {
+          const href = pathOf(tab.getAttribute('href'));
+          return href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
+        });
+
+      const remember = (turn) => {
+        try {
+          sessionStorage.setItem('turn', turn);
+        } catch {
+          // could throw error
+        }
+      };
+
+      // The next document reads `turn` and points its page-turn animation.
+      document.addEventListener('click', (event) => {
+        if (
+          event.defaultPrevented ||
+          event.button !== 0 ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey
+        ) {
+          return;
+        }
+
+        const link = event.target.closest('a[href^="/"]');
+        if (!link) return;
+
+        const here = location.pathname.replace(/\/+$/, '') || '/';
+        const path = pathOf(link.getAttribute('href'));
+
+        // Already on this page: no navigation, so no page turn.
+        if (path === here) {
+          event.preventDefault();
+          return;
+        }
+
+        const target = tabIndexFor(path);
+        remember(target >= 0 && target < current ? 'back' : 'fwd');
+      });
+
+      if (book && book.hasAttribute('data-arrows')) {
+        window.addEventListener('keydown', (event) => {
+          if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+
+          const active = document.activeElement;
+          if (active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName)) return;
+          if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+
+          const step = event.key === 'ArrowRight' ? 1 : -1;
+          const next = tabs[current + step];
+          if (!next) return;
+
+          event.preventDefault();
+          remember(step > 0 ? 'fwd' : 'back');
+          location.assign(next.getAttribute('href'));
+        });
+      }
+
+      // ---------- floating "scroll to see more" ----------
+
+      const cues = Array.from(document.querySelectorAll('[data-scroll-cue]'));
+
+      cues.forEach((cue) => {
+        const target = cue.dataset.target
+          ? document.querySelector(cue.dataset.target)
+          : document.querySelector('.case-book') || document.querySelector('.spread');
+        if (!target) return;
+
+        const refresh = () => {
+          const more = target.scrollHeight - target.scrollTop - target.clientHeight > 24;
+          cue.hidden = !more;
+        };
+
+        cue.addEventListener('click', () => {
+          target.scrollBy({
+            top: Math.round(target.clientHeight * 0.8),
+            behavior: reduce.matches ? 'auto' : 'smooth',
+          });
+        });
+
+        target.addEventListener('scroll', refresh, { passive: true });
+        window.addEventListener('resize', refresh);
+        window.addEventListener('load', refresh);
+        refresh();
+      });
+    })();
+  </script>
+</BaseLayout>

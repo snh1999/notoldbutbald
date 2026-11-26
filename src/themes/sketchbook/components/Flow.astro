@@ -1,0 +1,364 @@
+---
+import Spiral from './Spiral.astro';
+
+interface Props {
+  /** Running head printed on every page. */
+  label: string;
+  /** Reserve a bottom band for a pinned note on this side. */
+  note?: 'left' | 'right';
+  class?: string;
+}
+
+const { label, note, class: className } = Astro.props;
+---
+
+<div class:list={['flow', className]} data-flow data-label={label} data-note={note}>
+  <div class="flow-source" data-flow-source>
+    <slot />
+  </div>
+  <div class="flow-pages" data-flow-pages></div>
+  <Spiral variant="spine" />
+</div>
+
+<script>
+  type List = { tag: 'ul' | 'ol'; className: string };
+  type Unit = { node: HTMLElement; list: List | null };
+  type Page = {
+    el: HTMLElement;
+    body: HTMLElement;
+    headPage: HTMLElement;
+    foot: HTMLElement;
+  };
+
+  const KEYS: Record<string, number> = {
+    ArrowRight: 1,
+    ArrowDown: 1,
+    PageDown: 1,
+    ArrowLeft: -1,
+    ArrowUp: -1,
+    PageUp: -1,
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-flow]').forEach(setup);
+
+  function setup(root: HTMLElement) {
+    const source = root.querySelector<HTMLElement>('[data-flow-source]');
+    const host = root.querySelector<HTMLElement>('[data-flow-pages]');
+    if (!source || !host) return;
+
+    const label = root.dataset.label ?? '';
+    const wide = window.matchMedia('(min-width: 861px)');
+
+    // Snapshot the authored flow once. Lists break between items; everything
+    // else moves as one block.
+    const units: Unit[] = [];
+    const children = (Array.from(source.children) as HTMLElement[]).flatMap((el) =>
+      el.matches('section[data-section]') ? (Array.from(el.children) as HTMLElement[]) : [el],
+    );
+    for (const child of children) {
+      if (child.matches('ul, ol')) {
+        const list = {
+          tag: child.tagName.toLowerCase() as 'ul' | 'ol',
+          className: child.className,
+        };
+        for (const item of Array.from(child.children) as HTMLElement[]) {
+          units.push({ node: item, list });
+        }
+      } else {
+        units.push({ node: child, list: null });
+      }
+    }
+
+    let spreads: HTMLElement[] = [];
+    let index = 0;
+    let locked = 0;
+    let wheelDelta = 0;
+    let resizeTimer = 0;
+
+    const show = (next: number) => {
+      index = Math.max(0, Math.min(spreads.length - 1, next));
+      spreads.forEach((spread, i) => {
+        spread.hidden = i !== index;
+      });
+      root.dataset.spread = String(index);
+    };
+
+    const go = (next: number) => {
+      if (next < 0 || next >= spreads.length || next === index) return;
+      show(next);
+      locked = performance.now() + 480;
+    };
+
+    const turn = (step: -1 | 1, enabled: boolean) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'flow-turn';
+      button.textContent = step < 0 ? '← back' : 'next →';
+      button.setAttribute('aria-label', step < 0 ? 'Previous page' : 'Next page');
+      button.disabled = !enabled;
+      button.addEventListener('click', () => go(index + step));
+      return button;
+    };
+
+    const build = () => {
+      // The search box lives in the flow, so keep the caret across rebuilds.
+      const active = document.activeElement;
+      const keep =
+        active instanceof HTMLInputElement || active instanceof HTMLTextAreaElement ? active : null;
+      const caret = keep?.selectionStart ?? null;
+
+      host.textContent = '';
+      root.setAttribute('data-enhanced', '');
+      spreads = [];
+
+      const per = wide.matches ? 2 : 1;
+      const all: Page[] = [];
+
+      const makePage = (side: 'left' | 'right'): Page => {
+        const el = document.createElement('section');
+        el.className = `flow-page flow-page--${side}`;
+
+        const head = document.createElement('header');
+        head.className = 'flow-head';
+        const headLabel = document.createElement('span');
+        headLabel.textContent = label;
+        const headPage = document.createElement('span');
+        head.append(headLabel, headPage);
+
+        const body = document.createElement('div');
+        body.className = 'flow-body';
+
+        const foot = document.createElement('footer');
+        foot.className = 'flow-foot';
+
+        el.append(head, body, foot);
+        return { el, body, headPage, foot };
+      };
+
+      let pages: Page[] = [];
+      let slot = 0;
+
+      const newSpread = () => {
+        const el = document.createElement('div');
+        el.className = 'flow-spread';
+        host.append(el);
+        spreads.push(el);
+
+        pages = per === 2 ? [makePage('left'), makePage('right')] : [makePage('left')];
+        for (const page of pages) {
+          el.append(page.el);
+          all.push(page);
+        }
+        slot = 0;
+      };
+
+      newSpread();
+
+      const overflows = (page: Page) => page.body.scrollHeight > page.body.clientHeight + 1;
+
+      /** @returns false when the unit belongs on the next page. */
+      const fit = (unit: Unit) => {
+        const page = pages[slot];
+        let list: HTMLElement | null = null;
+
+        if (unit.list) {
+          const last = page.body.lastElementChild;
+          if (
+            last instanceof HTMLElement &&
+            last.tagName.toLowerCase() === unit.list.tag &&
+            last.dataset.flowList === unit.list.className
+          ) {
+            list = last;
+          } else {
+            list = document.createElement(unit.list.tag);
+            list.className = `${unit.list.className} flow-list`.trim();
+            list.dataset.flowList = unit.list.className;
+            page.body.append(list);
+          }
+          list.append(unit.node);
+        } else {
+          page.body.append(unit.node);
+        }
+
+        if (!overflows(page)) return true;
+
+        // A single block taller than a page can never fit. Keep it and let that
+        // one page scroll rather than loop forever.
+        const alone = unit.list
+          ? page.body.childElementCount === 1 && list!.childElementCount === 1
+          : page.body.childElementCount === 1;
+        if (alone) {
+          page.body.dataset.overflow = '';
+          return true;
+        }
+
+        unit.node.remove();
+        if (list && !list.childElementCount) list.remove();
+        return false;
+      };
+
+      for (const unit of units) {
+        while (!fit(unit)) {
+          slot += 1;
+          if (slot >= pages.length) newSpread();
+        }
+      }
+
+      // Never leave a heading stranded at the foot of a page.
+      for (let i = 0; i < all.length - 1; i += 1) {
+        const last = all[i].body.lastElementChild;
+        if (!(last instanceof HTMLElement) || !last.matches('h1, h2, h3, h4')) continue;
+
+        all[i + 1].body.prepend(last);
+        if (overflows(all[i + 1])) {
+          last.remove();
+          all[i].body.append(last);
+        }
+      }
+
+      // Page numbers, only on pages that carry content.
+      let number = 0;
+      for (const page of all) {
+        if (!page.body.childElementCount) continue;
+        number += 1;
+        page.headPage.textContent = `p. ${number}`;
+        page.el.setAttribute('aria-label', `${label} page ${number}`);
+      }
+
+      // Turn controls. The footer height is reserved, so adding these cannot
+      // shrink a page that has already been filled.
+      spreads.forEach((spread, i) => {
+        const inner = Array.from(spread.children) as HTMLElement[];
+        const firstFoot = inner[0]?.querySelector<HTMLElement>('.flow-foot');
+        const lastFoot = inner[inner.length - 1]?.querySelector<HTMLElement>('.flow-foot');
+        if (!firstFoot || !lastFoot) return;
+
+        if (per === 1) {
+          firstFoot.classList.add('flow-foot--pair');
+          firstFoot.append(turn(-1, i > 0), turn(1, i < spreads.length - 1));
+        } else {
+          firstFoot.append(turn(-1, i > 0));
+          lastFoot.append(turn(1, i < spreads.length - 1));
+        }
+      });
+
+      show(index);
+
+      if (keep?.isConnected) {
+        keep.focus();
+        if (caret !== null) keep.setSelectionRange(caret, caret);
+      }
+    };
+
+    build();
+
+    window.addEventListener('resize', () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(build, 160);
+    });
+
+    wide.addEventListener('change', build);
+    void document.fonts?.ready.then(build);
+    document.addEventListener('flow:rebuild', build);
+
+    // Anywhere on the desk turns the page, not just when the pointer is over
+    // the sheet. Trackpad horizontal swipes work too.
+    window.addEventListener(
+      'wheel',
+      (event) => {
+        if (event.ctrlKey) return;
+
+        const target = event.target instanceof Element ? event.target : null;
+        if (target?.closest('.skill-note, [data-overflow], input, textarea, select')) return;
+
+        const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+        if (Math.abs(delta) < 1) return;
+
+        event.preventDefault();
+        if (performance.now() < locked) return;
+
+        wheelDelta += delta;
+        if (Math.abs(wheelDelta) < 40) return;
+
+        const step = wheelDelta > 0 ? 1 : -1;
+        wheelDelta = 0;
+        go(index + step);
+      },
+      { passive: false },
+    );
+
+    // Capture phase: a page turn wins over the layout's tab navigation.
+    window.addEventListener(
+      'keydown',
+      (event) => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+
+        const active = document.activeElement;
+        if (active instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName)) {
+          return;
+        }
+
+        const step = KEYS[event.key];
+        if (!step) return;
+
+        const next = index + step;
+        if (next < 0 || next >= spreads.length) return;
+
+        event.preventDefault();
+        go(next);
+      },
+      { capture: true },
+    );
+
+    let startX = 0;
+    let startY = 0;
+    let tracking = false;
+    let swipedAt = 0;
+
+    root.addEventListener(
+      'touchstart',
+      (event) => {
+        if (event.touches.length !== 1) {
+          tracking = false;
+          return;
+        }
+        if (event.target instanceof Element && event.target.closest('[data-overflow]')) {
+          tracking = false;
+          return;
+        }
+        tracking = true;
+        startX = event.touches[0].clientX;
+        startY = event.touches[0].clientY;
+      },
+      { passive: true },
+    );
+
+    root.addEventListener(
+      'touchend',
+      (event) => {
+        if (!tracking) return;
+        tracking = false;
+
+        const touch = event.changedTouches[0];
+        const dx = touch.clientX - startX;
+        const dy = touch.clientY - startY;
+        if (Math.abs(dx) < 50 || Math.abs(dx) <= Math.abs(dy)) return;
+
+        swipedAt = performance.now();
+        go(index + (dx < 0 ? 1 : -1));
+      },
+      { passive: true },
+    );
+
+    // A swipe that turned the page must not also click whatever it started on.
+    window.addEventListener(
+      'click',
+      (event) => {
+        if (performance.now() - swipedAt > 400) return;
+        event.preventDefault();
+        event.stopPropagation();
+      },
+      { capture: true },
+    );
+  }
+</script>

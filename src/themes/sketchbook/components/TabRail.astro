@@ -1,0 +1,22 @@
+---
+import { sketchBookTabs } from '@/data/sections';
+import { BOOK_THEME_ID } from '@/themes/registry.ts';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) =>
+  path === href || (`/${BOOK_THEME_ID}` !== href && path.startsWith(`${href}/`));
+---
+
+<nav class="tabs" aria-label="Sketchbook sections">
+  {sketchBookTabs.map((tab) => (
+    <a
+      class="tab"
+      data-nav
+      data-tone={tab.tone}
+      href={tab.href}
+      aria-current={isActive(tab.href) ? 'page' : undefined}
+    >
+      {tab.label}
+    </a>
+  ))}
+</nav>

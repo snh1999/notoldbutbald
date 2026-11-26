@@ -1,0 +1,48 @@
+---
+import BookLayout from '@sketchbook/BookLayout.astro';
+import Flow from '@sketchbook/components/Flow.astro';
+import SkillRow from '@sketchbook/components/SkillRow.astro';
+import SkillNote from '@sketchbook/components/SkillNote.astro';
+import { profile } from '@/data/profile';
+import { skillCategoryLabels, skills } from '@/data/skills';
+import type { SkillCategory } from '@/data/types';
+
+const categories = Object.keys(skillCategoryLabels) as SkillCategory[];
+const groups = categories.map((category) => ({
+  label: skillCategoryLabels[category],
+  items: skills.filter((skill) => skill.category === category),
+}));
+---
+
+<BookLayout
+  title={`Skills — ${profile.name}`}
+  description={`Languages, frameworks, tools and concepts ${profile.name} works with, and where each one was used.`}
+>
+  <Flow label="Skills" note="right">
+    <h2 class="page-title">
+      Skills <small>{skills.length} indexed</small>
+    </h2>
+
+    {groups.map((group) =>
+      group.items.length > 0 ? (
+        <>
+          <h3 class="flow-h">
+            {group.label}
+            <span>{group.items.length}</span>
+          </h3>
+          <ul>
+            {group.items.map((skill) => (
+              <SkillRow
+                name={skill.name}
+                short={skill.short}
+                status={skill.status}
+                detail={skill.detail}
+              />
+            ))}
+          </ul>
+        </>
+      ) : null,
+    )}
+  </Flow>
+  <SkillNote />
+</BookLayout>

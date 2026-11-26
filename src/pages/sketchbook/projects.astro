@@ -1,0 +1,77 @@
+---
+import BookLayout from '@sketchbook/BookLayout.astro';
+import Flow from '@sketchbook/components/Flow.astro';
+import WorkRow from '@sketchbook/components/WorkRow.astro';
+import { profile } from '@/data/profile';
+import { projects } from '@/data/projects';
+import { papers } from '@/data/papers';
+
+const sorted = [...projects].sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+const publishedPapers = papers.filter((paper) => paper.isPublished).length;
+---
+
+<BookLayout
+  title={`Projects — ${profile.name}`}
+  description="Selected projects: AI job tooling, desktop developer tools and full-stack web apps, plus published research."
+>
+  <Flow label="Projects">
+    <h2 class="page-title">
+      Projects <small>{sorted.length} projects</small>
+    </h2>
+
+    <ul>
+      {sorted.map((project) => (
+        <WorkRow project={project} />
+      ))}
+    </ul>
+
+    <h3 class="flow-h">
+      Research
+      <span>
+        {publishedPapers} published
+        {papers.length - publishedPapers > 0
+          ? ` · ${papers.length - publishedPapers} unpublished`
+          : ''}
+      </span>
+    </h3>
+
+    <ul>
+      {papers.map((paper) => (
+        <li class="paper-row rule-bottom grid gap-2 py-2">
+          <span class="text-body font-bold hand my-auto">{paper.year}</span>
+          <div>
+            <h4 class="font-hand text-hand font-bold leading-tight">
+              {paper.url ? (
+                <a
+                  class="marker underline-offset-2"
+                  href={paper.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {paper.title} <span aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                <span>
+                  <span>{paper.title}</span>
+                  {!paper.isPublished && (
+                    <span class="ml-2 tape p-1 text-small bg-red-400/60">unpublished</span>
+                  )}
+                </span>
+              )}
+            </h4>
+            {paper.venue && <p class="mt-0.5 text-small leading-snug opacity-80">{paper.venue}</p>}
+            {paper.authors && (
+              <p class="mt-px text-meta leading-meta opacity-70">{paper.authors.join(', ')}</p>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </Flow>
+</BookLayout>
+
+<style>
+  .paper-row {
+    grid-template-columns: 32px minmax(0, 1fr);
+  }
+</style>

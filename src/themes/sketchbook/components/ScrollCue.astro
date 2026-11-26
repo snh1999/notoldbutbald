@@ -1,0 +1,19 @@
+---
+interface Props {
+  /** Selector of the scroll container this cue floats over. */
+  target?: string;
+  class?: string;
+}
+
+const { target, class: className } = Astro.props;
+---
+
+<button
+  class:list={['scroll-cue', className]}
+  type="button"
+  data-scroll-cue
+  data-target={target}
+  hidden
+>
+  scroll to see more
+</button>

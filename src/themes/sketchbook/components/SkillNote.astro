@@ -1,0 +1,140 @@
+---
+// A note pinned to the page that shows a skill's long-form detail on click.
+---
+
+<div class="skill-note" data-skill-note>
+  <p class="skill-note__hint hand" data-skill-note-hint>
+    click a skill for the notes
+  </p>
+
+  <div class="skill-note__detail" data-skill-note-detail hidden>
+    <button type="button" class="skill-note__close" data-skill-note-close aria-label="Close note">
+      ×
+    </button>
+    <p class="skill-note__name hand" data-skill-note-name></p>
+    <p class="skill-note__text" data-skill-note-text aria-live="polite"></p>
+  </div>
+</div>
+
+<style>
+  .skill-note {
+    position: absolute;
+    right: clamp(18px, 4vw, 56px);
+    bottom: calc(var(--spacing-page) + 52px);
+    z-index: 6;
+    width: min(320px, 38vw);
+    padding: 12px 16px;
+    background: var(--color-note);
+    color: var(--color-ink);
+    rotate: -1.6deg;
+    box-shadow: 7px 7px 0 rgba(0, 0, 0, 0.16);
+  }
+
+  .skill-note::before {
+    content: '';
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    width: 96px;
+    height: 22px;
+    translate: -50% 0;
+    rotate: 2.4deg;
+    background: var(--color-tape-mint);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+  }
+
+  .skill-note__hint {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.1;
+  }
+
+  .skill-note__hint[hidden],
+  .skill-note__detail[hidden] {
+    display: none;
+  }
+
+  .skill-note__name {
+    margin: 0 0 4px;
+    padding-right: 22px;
+    font-size: 24px;
+    line-height: 1;
+  }
+
+  .skill-note__text {
+    margin: 0;
+    max-height: 34vh;
+    overflow-y: auto;
+    white-space: pre-line;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .skill-note__close {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    padding: 2px 6px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: 700 20px/1 var(--font-hand);
+    cursor: pointer;
+  }
+
+  .skill-note__close:hover {
+    background: var(--color-paper);
+  }
+
+  @media (max-width: 860px) {
+    .skill-note {
+      right: 16px;
+      bottom: calc(var(--spacing-page) + 52px);
+      left: 16px;
+      width: auto;
+      rotate: -1deg;
+    }
+
+    .skill-note__text {
+      max-height: 28vh;
+    }
+  }
+</style>
+
+<script>
+  const note = document.querySelector<HTMLElement>('[data-skill-note]');
+
+  if (note) {
+    const hint = note.querySelector<HTMLElement>('[data-skill-note-hint]');
+    const detail = note.querySelector<HTMLElement>('[data-skill-note-detail]');
+    const nameEl = note.querySelector<HTMLElement>('[data-skill-note-name]');
+    const textEl = note.querySelector<HTMLElement>('[data-skill-note-text]');
+
+    const close = () => {
+      if (detail) detail.hidden = true;
+      if (hint) hint.hidden = false;
+    };
+
+    note.querySelector('[data-skill-note-close]')?.addEventListener('click', close);
+
+    document.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+
+      const trigger = target.closest<HTMLElement>('[data-skill-name]');
+      if (trigger) {
+        if (nameEl) nameEl.textContent = trigger.dataset.skillName ?? '';
+        if (textEl) textEl.textContent = trigger.dataset.skillDetail ?? '';
+        if (hint) hint.hidden = true;
+        if (detail) detail.hidden = false;
+        return;
+      }
+
+      if (!target.closest('[data-skill-note]')) close();
+    });
+
+    window.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') close();
+    });
+  }
+</script>

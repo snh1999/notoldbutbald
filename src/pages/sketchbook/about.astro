@@ -1,0 +1,204 @@
+---
+import BookLayout from '@sketchbook/BookLayout.astro';
+import Flow from '@sketchbook/components/Flow.astro';
+import StickyNote from '@sketchbook/components/StickyNote.astro';
+import { profile } from '@/data/profile';
+
+const firstName = profile.name.split(' ').at(-1) ?? profile.name;
+const about = profile.about ?? [profile.bio];
+const socials = [
+  { label: 'GitHub', href: profile.links.github },
+  { label: 'LinkedIn', href: profile.links.linkedin },
+  ...(profile.links.leetcode ? [{ label: 'LeetCode', href: profile.links.leetcode }] : []),
+];
+---
+
+<BookLayout
+  title={`About — ${profile.name}`}
+  description={`${profile.name}: ${profile.tagline} Background, principles and how to reach me.`}
+>
+  <Flow label="About" note="left">
+    <h2 class="page-title">
+      Hi, I’m {firstName}. <small>About</small>
+    </h2>
+
+    {about.map((paragraph) => (
+      <p class="about-p">{paragraph}</p>
+    ))}
+
+    <div class="about-sticky">
+      <StickyNote tone="yellow" rotate={-2}>
+        currently: {profile.currently}
+      </StickyNote>
+    </div>
+
+    {profile.principles && profile.principles.length > 0 && (
+      <>
+        <h3 class="flow-h">
+          Motivation &amp; strategy
+          <span>{profile.principles.length}</span>
+        </h3>
+        {profile.principles.map((principle) => (
+          <article class="principle">
+            <h4 class="principle__title hand">{principle.title}</h4>
+            <p class="principle__body">{principle.body}</p>
+          </article>
+        ))}
+      </>
+    )}
+
+    <p class="about-more">
+      Roles and classrooms are in the <a href="/sketchbook/work">work tab →</a>
+    </p>
+
+    <h3 class="flow-h">Elsewhere</h3>
+    <p class="about-links">
+      <a href={`mailto:${profile.email}`}>{profile.email}</a>
+      <span aria-hidden="true"> · </span>
+      {socials.map((link, index) => (
+        <Fragment>
+          <a href={link.href} target="_blank" rel="noreferrer">
+            {link.label}
+          </a>
+          {index < socials.length - 1 && <span aria-hidden="true"> · </span>}
+        </Fragment>
+      ))}
+    </p>
+  </Flow>
+
+  <div class="about-facts">
+    <StickyNote tone="mint" rotate={-2}>
+      <dl>
+        <div>
+          <dt>Based in</dt>
+          <dd>{profile.location}</dd>
+        </div>
+        <div>
+          <dt>Availability</dt>
+          <dd>{profile.availability ? 'Open to work' : 'Not currently looking'}</dd>
+        </div>
+        <div class="about-facts__wide">
+          <dt>Focus</dt>
+          <dd>{profile.focus.join(', ')}</dd>
+        </div>
+      </dl>
+    </StickyNote>
+  </div>
+</BookLayout>
+
+<style>
+  .about-p {
+    margin: 0 0 10px;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .about-sticky {
+    margin: 6px 0 10px;
+  }
+
+  .about-sticky :global(.note) {
+    display: block;
+    width: 100%;
+  }
+
+  .principle {
+    margin-top: 8px;
+    padding: 8px 0 6px;
+    border-top: 2px dashed var(--ring);
+  }
+
+  .principle__title {
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.1;
+  }
+
+  .principle__body {
+    margin: 3px 0 0;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .about-more {
+    margin: 16px 0 0;
+    font-size: 12px;
+    line-height: 1.6;
+    opacity: 0.75;
+  }
+
+  .about-more a {
+    color: inherit;
+    font: 700 17px/1.2 var(--hand);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .about-more a:hover {
+    background: var(--yellow);
+    text-decoration: none;
+  }
+
+  .about-links {
+    margin: 4px 0 0;
+    font-size: 12px;
+    line-height: 1.8;
+    text-decoration-color: rgba(34, 34, 34, 0.35);
+    text-underline-offset: 3px;
+  }
+
+  .about-links a {
+    color: inherit;
+  }
+
+  .about-links a:hover {
+    background: var(--yellow);
+    text-decoration: none;
+  }
+
+  .about-facts {
+    position: absolute;
+    bottom: calc(var(--page-pad) + 52px);
+    left: clamp(20px, 4vw, 56px);
+    z-index: 6;
+    width: min(350px, 38vw);
+  }
+
+  .about-facts :global(.note) {
+    display: block;
+    width: 100%;
+    padding: 12px 16px;
+  }
+
+  .about-facts dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 16px;
+    margin: 0;
+  }
+
+  .about-facts dt {
+    font: 9px/1.4 var(--mono);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  .about-facts dd {
+    margin: 1px 0 0;
+    font: 700 14px/1.25 var(--hand);
+  }
+
+  .about-facts__wide {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 860px) {
+    .about-facts {
+      right: 16px;
+      bottom: 78px;
+      left: 16px;
+      width: auto;
+    }
+  }
+</style>

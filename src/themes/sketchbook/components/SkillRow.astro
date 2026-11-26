@@ -1,0 +1,39 @@
+---
+interface Props {
+  name: string;
+  short?: string;
+  status?: string;
+  /** Long-form note, shown by the skill note on click. */
+  detail?: string;
+}
+
+const { name, short, status, detail } = Astro.props;
+---
+
+<li class="rule-bottom last:border-b-0">
+  <button
+    type="button"
+    class="skill-row__btn group grid w-full cursor-pointer items-start gap-2 py-0.5 text-left disabled:cursor-not-allowed"
+    data-skill-name={name}
+    data-skill-detail={detail}
+    disabled={!detail}
+  >
+    <span class="box" aria-hidden="true"></span>
+    <span class="grid min-w-0">
+      <span class="hand text-hand w-fit group-enabled:group-hover:bg-yellow">{name}</span>
+      {short && <span class="text-small leading-snug opacity-70">{short}</span>}
+    </span>
+    {status && (
+      <span class="self-center text-meta leading-meta tracking-meta uppercase opacity-70">
+        {status}
+      </span>
+    )}
+  </button>
+</li>
+
+<style>
+  /* TODO: replace 26px with a token (shared with the .box column elsewhere) */
+  .skill-row__btn {
+    grid-template-columns: 26px 1fr auto;
+  }
+</style>

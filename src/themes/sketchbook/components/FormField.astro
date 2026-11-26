@@ -1,0 +1,54 @@
+---
+interface Props {
+  label: string;
+  name: string;
+  type?: 'text' | 'email' | 'tel' | 'url';
+  required?: boolean;
+  textarea?: boolean;
+  rows?: number;
+  placeholder?: string;
+  autocomplete?: string;
+  maxlength?: number;
+}
+
+const {
+  label,
+  name,
+  type = 'text',
+  required = false,
+  textarea = false,
+  rows = 4,
+  placeholder,
+  autocomplete,
+  maxlength,
+} = Astro.props;
+---
+
+<label class="field">
+  <span class="field__label">
+    {label}
+    {required && (
+      <span class="field__req" aria-hidden="true">
+        *
+      </span>
+    )}
+  </span>
+  {textarea ? (
+    <textarea
+      name={name}
+      rows={rows}
+      required={required}
+      placeholder={placeholder}
+      maxlength={maxlength}
+    ></textarea>
+  ) : (
+    <input
+      type={type}
+      name={name}
+      required={required}
+      placeholder={placeholder}
+      autocomplete={autocomplete}
+      maxlength={maxlength}
+    />
+  )}
+</label>

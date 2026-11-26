@@ -1,0 +1,14 @@
+---
+interface Props {
+  variant?: 'spine' | 'rings';
+  count?: number;
+}
+
+const { variant = 'spine', count = 13 } = Astro.props;
+---
+
+<div class={variant === 'spine' ? 'spine' : 'book-rings'} aria-hidden="true">
+  {Array.from({ length: count }, () => (
+    <i />
+  ))}
+</div>

@@ -1,0 +1,22 @@
+---
+import Spiral from './Spiral.astro';
+
+interface Props {
+  id?: string;
+  class?: string;
+  /** Cross-document page turn targets. Off for every spread but the current one. */
+  vt?: boolean;
+}
+
+const { id, class: className, vt = true } = Astro.props;
+---
+
+<section class:list={['spread', className]} id={id} data-vt={vt ? '' : undefined}>
+  <div class="page page--left">
+    <slot name="left" />
+  </div>
+  <div class="page page--right">
+    <slot name="right" />
+  </div>
+  <Spiral variant="spine" />
+</section>

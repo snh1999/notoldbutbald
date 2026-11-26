@@ -1,0 +1,17 @@
+---
+interface Props {
+  label: string;
+  href?: string;
+  class?: string;
+}
+
+const { label, href, class: className } = Astro.props;
+---
+
+{href ? (
+  <a href={href} class:list={['chip', className]}>
+    {label}
+  </a>
+) : (
+  <span class:list={['chip', className]}>{label}</span>
+)}

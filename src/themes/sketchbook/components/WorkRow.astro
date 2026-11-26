@@ -1,0 +1,113 @@
+---
+import type { Project } from '@/data/types';
+import ProjectArt from './ProjectArt.astro';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+
+const statusLabels: Record<Project['status'], string> = {
+  live: 'live',
+  'in-progress': 'in progress',
+  moved: 'moved',
+  archived: 'archived',
+};
+
+// The sketchbook case-study spread is still to come; detailed projects open
+// the classic write-up until then.
+const href = project.tier === 'detailed' ? `/work/${project.slug}` : undefined;
+const Row = href ? 'a' : 'div';
+---
+
+<li class="work-row" data-project-item data-skills={project.skills.join(' ')}>
+  <Row class="work-row__link" href={href}>
+    <span class="box" aria-hidden="true"></span>
+    <span class="work-row__body">
+      <span class="work-row__title hand">{project.title}</span>
+      <span class="work-row__summary">{project.summary}</span>
+      <span class="work-row__sub">
+        {project.startedAt} · {project.category} · {statusLabels[project.status]}
+      </span>
+      <span class="work-row__stack">{project.stack.slice(0, 4).join(' · ')}</span>
+    </span>
+    <span class="work-row__art">
+      <ProjectArt slug={project.slug} />
+    </span>
+  </Row>
+</li>
+
+<style>
+  .work-row {
+    border-bottom: 2px dashed var(--ring);
+  }
+
+  .work-row__link {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr) 92px;
+    gap: 10px;
+    align-items: center;
+    padding: 9px 0;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .work-row__body {
+    display: grid;
+    min-width: 0;
+  }
+
+  .work-row__title {
+    width: fit-content;
+    padding: 0 4px;
+    font-size: clamp(21px, 1.9vw, 25px);
+    line-height: 1.05;
+  }
+
+  a.work-row__link:hover .work-row__title {
+    background: var(--yellow);
+  }
+
+  .work-row__summary {
+    display: -webkit-box;
+    margin-top: 2px;
+    overflow: hidden;
+    font-size: 10.5px;
+    line-height: 1.4;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    opacity: 0.78;
+  }
+
+  .work-row__sub {
+    margin-top: 3px;
+    font: 9px/1.4 var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.55;
+  }
+
+  .work-row__stack {
+    margin-top: 1px;
+    font-size: 10px;
+    line-height: 1.35;
+    opacity: 0.55;
+  }
+
+  .work-row__art {
+    align-self: center;
+    width: 92px;
+  }
+
+  @media (max-width: 860px) {
+    .work-row__link {
+      grid-template-columns: 22px minmax(0, 1fr) 72px;
+      gap: 8px;
+    }
+
+    .work-row__art {
+      width: 72px;
+    }
+  }
+</style>

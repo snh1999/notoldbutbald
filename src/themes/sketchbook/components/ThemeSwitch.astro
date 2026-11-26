@@ -1,0 +1,89 @@
+---
+import { BOOK_THEME_ID, themes } from '@/themes/registry';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const available = themes.filter((theme) => theme.available);
+---
+
+<nav class:list={['theme-switch', className]} aria-label="Theme">
+  <span class="theme-switch__label">also in</span>
+  <ul>
+    {available.map((theme) => (
+      <li>
+        {theme.id === BOOK_THEME_ID ? (
+          <span class="theme-switch__current" aria-current="page">
+            {theme.label}
+          </span>
+        ) : (
+          <a href={theme.basePath} data-theme-id={theme.id}>
+            {theme.label}
+          </a>
+        )}
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .theme-switch {
+    display: grid;
+    justify-items: end;
+    gap: 3px;
+  }
+
+  .theme-switch__label {
+    font: 9px/1.3 var(--mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.55;
+  }
+
+  .theme-switch ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 2px 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .theme-switch a,
+  .theme-switch__current {
+    padding: 1px 5px;
+    color: inherit;
+    font: 700 15px/1.2 var(--hand);
+    text-decoration: none;
+  }
+
+  .theme-switch a {
+    border-bottom: 2px dashed var(--ring);
+  }
+
+  .theme-switch a:hover {
+    background: var(--yellow);
+    border-bottom-color: transparent;
+  }
+
+  .theme-switch__current {
+    border: 1.5px solid var(--ink);
+    border-radius: 3px;
+    background: var(--paper);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-theme-id]').forEach((link) => {
+    link.addEventListener('click', () => {
+      try {
+        localStorage.setItem('theme', link.dataset.themeId!);
+      } catch {
+        // private mode; the link still navigates to the other theme
+      }
+    });
+  });
+</script>
