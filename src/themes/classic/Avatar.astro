@@ -1,0 +1,230 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 320 400"
+  width="320"
+  height="400"
+  class:list={['h-auto w-full', className]}
+  aria-hidden="true"
+  data-avatar
+>
+  <defs>
+    <pattern id="stubble" width="4.5" height="4.5" patternUnits="userSpaceOnUse">
+      <circle cx="1.2" cy="1.2" r="1.15" fill="#9BD8EA" />
+      <circle cx="3.4" cy="3.4" r="1.15" fill="#9BD8EA" />
+    </pattern>
+  </defs>
+
+  <g id="avatar">
+    <g fill="#FFFFFF" stroke="none">
+      <path d="M 97 159 C 82 153, 74 166, 81 183 C 85 193, 87 203, 96 203 C 100 203, 103 200, 105 197 Z" />
+      <path d="M 229 159 C 244 153, 252 166, 245 183 C 241 193, 239 203, 230 203 C 226 203, 223 200, 221 197 Z" />
+
+      <path d="M 97 149 C 97 123, 102 103, 115 92 C 136 77, 184 77, 205 92 C 218 103, 223 123, 223 149 L 218 200 L 218 214 C 218 240, 203 258, 189 264 L 198 291 C 185 309, 172 317, 160 317 C 148 317, 135 309, 122 291 L 131 264 C 117 258, 102 240, 102 214 L 102 200 Z" />
+    </g>
+
+    <g fill="#B3E8F6" stroke="none">
+      <path d="M 107 137 C 117 129, 134 128, 144 132 L 144 150 L 107 150 Z" />
+      <path d="M 176 132 C 188 127, 207 128, 219 138 L 219 150 L 176 150 Z" />
+
+      <path
+        fill-rule="evenodd"
+        d="
+        M 100 150 L 151 150 L 160 148.5 L 169 150 L 220 150 Q 223 150 223 153 L 223 188 Q 223 191 220 191 L 173 191 Q 170 191 170 188 L 170 155 L 150 155 L 150 188 Q 150 191 147 191 L 100 191 Q 97 191 97 188 L 97 153 Q 97 150 100 150 Z
+        M 102 155 L 102 183 Q 102 186 105 186 L 142 186 Q 145 186 145 183 L 145 155 Z
+        M 175 155 L 175 183 Q 175 186 178 186 L 215 186 Q 218 186 218 183 L 218 155 Z
+      "
+      />
+
+      <path d="M 160 155 L 169 155 L 173 204 C 173 211, 167 215, 160 216 Z" />
+
+      <path d="M 134 268 C 148 276, 172 276, 186 268 L 190 278 C 175 292, 145 292, 130 278 Z" />
+
+      <path d="M 124 294 C 86 303, 55 316, 46 352 C 84 360, 124 362, 162 362 C 200 362, 240 360, 278 352 C 269 316, 238 303, 200 294 C 186 312, 173 320, 162 320 C 151 320, 138 312, 124 294 Z" />
+    </g>
+
+    <g fill="url(#stubble)" stroke="none">
+      <path d="M 133 224 C 141 214, 153 213, 160 217 C 167 213, 179 214, 187 224 C 176 221, 166 221, 160 223 C 154 221, 144 221, 133 224 Z" />
+
+      <rect x="150" y="242" width="20" height="8" rx="3" />
+
+      <path d="M 103 222 C 111 253, 132 269, 160 269 C 188 269, 209 253, 217 222 L 211 222 C 203 247, 184 260, 160 260 C 136 260, 117 247, 109 222 Z" />
+    </g>
+
+    <g stroke="#7013E6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path
+        stroke-width="3.2"
+        d="M 97 149 C 97 123, 102 103, 115 92 C 136 77, 184 77, 205 92 C 218 103, 223 123, 223 149"
+      />
+
+      <g stroke-width="3.1">
+        <path d="M 97 159 C 82 153, 74 166, 81 183 C 85 193, 87 203, 96 203 C 100 203, 103 200, 105 197" />
+        <path d="M 94 170 C 87 173, 87 184, 93 187" />
+
+        <path d="M 229 159 C 244 153, 252 166, 245 183 C 241 193, 239 203, 230 203 C 226 203, 223 200, 221 197" />
+        <path d="M 232 170 C 239 173, 239 184, 233 187" />
+      </g>
+
+      <path
+        stroke-width="3.2"
+        d="M 102 200 L 102 214 C 102 250, 128 271, 160 271 C 192 271, 218 250, 218 214 L 218 200"
+      />
+
+      <path stroke-width="6.5" d="M 106 138 Q 123 128 140 133" />
+      <path stroke-width="6.5" d="M 176 131 Q 198 124 216 136" />
+
+      <g stroke-width="2.4">
+        <circle data-avatar-eye cx="123.5" cy="174" r="4.2" />
+        <path d="M 120.5 182.5 Q 123.5 183.5 126.5 182.5" />
+        <circle data-avatar-eye cx="196.5" cy="174" r="4.2" />
+        <path d="M 193.5 182.5 Q 196.5 183.5 199.5 182.5" />
+      </g>
+
+      <path
+        stroke-width="3.1"
+        d="M 150 156 L 146 202 C 146 210, 153 215, 160 216 C 168 215, 175 210, 174 202"
+      />
+
+      <path stroke-width="2.9" d="M 135 233 Q 160 242 185 233" />
+
+      <g>
+        <rect
+          stroke="none"
+          fill="#B3E8F6"
+          fill-opacity="0.4"
+          x="102"
+          y="155"
+          width="43"
+          height="31"
+          rx="3"
+        />
+        <rect
+          stroke="none"
+          fill="#B3E8F6"
+          fill-opacity="0.4"
+          x="175"
+          y="155"
+          width="43"
+          height="31"
+          rx="3"
+        />
+        <path
+          stroke-width="2.4"
+          d="M 100 150 L 151 150 L 160 148.5 L 169 150 L 220 150 Q 223 150 223 153 L 223 188 Q 223 191 220 191 L 173 191 Q 170 191 170 188 L 170 155 L 150 155 L 150 188 Q 150 191 147 191 L 100 191 Q 97 191 97 188 L 97 153 Q 97 150 100 150 Z"
+        />
+        <rect stroke-width="1.9" x="102" y="155" width="43" height="31" rx="3" />
+        <rect stroke-width="1.9" x="175" y="155" width="43" height="31" rx="3" />
+      </g>
+
+      <path stroke-width="3.2" d="M 131 264 L 122 291" />
+      <path stroke-width="3.2" d="M 189 264 L 198 291" />
+      <path
+        stroke-width="3.2"
+        d="M 122 291 C 135 309, 148 317, 160 317 C 172 317, 185 309, 198 291"
+      />
+      <path stroke-width="2.6" d="M 152 287 Q 160 293 168 287" />
+
+      <path stroke-width="3.4" d="M 122 291 C 82 301, 50 314, 41 350" />
+      <path stroke-width="3.4" d="M 198 291 C 238 301, 270 314, 279 350" />
+    </g>
+
+    <g id="laptop">
+      <path
+        fill="#FFFFFF"
+        stroke="none"
+        d="M 85 278 L 235 278 Q 243 278 243 286 L 243 382 L 77 382 L 77 286 Q 77 278 85 278 Z"
+      />
+
+      <path
+        fill="#B3E8F6"
+        stroke="none"
+        d="M 89 283 L 235 283 Q 241 283 241 289 L 241 380 L 83 380 L 83 289 Q 83 283 89 283 Z"
+      />
+
+      <g stroke="#7013E6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path
+          stroke-width="3.2"
+          d="M 85 278 L 235 278 Q 243 278 243 286 L 243 382 L 77 382 L 77 286 Q 77 278 85 278 Z"
+        />
+
+        <line stroke-width="3" x1="72" y1="294" x2="77" y2="294" />
+        <line stroke-width="3" x1="243" y1="294" x2="248" y2="294" />
+
+        <line stroke-width="4.2" x1="63" y1="382" x2="257" y2="382" />
+      </g>
+
+      <g fill="#7013E6" stroke="none">
+        <polygon points="145,317 148,314 157.5,323.5 154.5,326.5" />
+
+        <polygon points="175,317 172,314 162.5,323.5 165.5,326.5" />
+
+        <rect x="158" y="330" width="4" height="14" rx="0.6" />
+      </g>
+    </g>
+  </g>
+</svg>
+
+<style>
+  [data-avatar-eye] {
+    transition: transform 140ms linear;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-avatar-eye] {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const MAX_X = 6;
+  const MAX_Y = 3.5;
+  const IDLE = 1200;
+
+  const canTrack =
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (canTrack) {
+    for (const svg of document.querySelectorAll<SVGSVGElement>('[data-avatar]')) {
+      const eyes = svg.querySelectorAll<SVGCircleElement>('[data-avatar-eye]');
+      if (!eyes.length) continue;
+
+      let frame = 0;
+      let idle: number | undefined;
+
+      const look = (x: number, y: number) => {
+        for (const eye of eyes) eye.style.transform = `translate(${x}px, ${y}px)`;
+      };
+
+      // Resting gaze: down at the laptop.
+      look(0, 2);
+
+      window.addEventListener(
+        'pointermove',
+        (event) => {
+          const box = svg.getBoundingClientRect();
+          const dx = event.clientX - (box.left + box.width / 2);
+          const dy = event.clientY - (box.top + box.height * 0.43);
+          const distance = Math.hypot(dx, dy) || 1;
+
+          cancelAnimationFrame(frame);
+          frame = requestAnimationFrame(() =>
+            look((dx / distance) * MAX_X, (dy / distance) * MAX_Y),
+          );
+
+          clearTimeout(idle);
+          idle = window.setTimeout(() => look(0, 2), IDLE);
+        },
+        { passive: true },
+      );
+    }
+  }
+</script>

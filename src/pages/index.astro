@@ -12,7 +12,16 @@ import type { SkillCategory } from '@/data/types.ts';
 import ClassicLayout from '@classic/ClassicLayout.astro';
 import HeroSection from '@classic/home/HeroSection.astro';
 import ThemePicker from '@classic/home/ThemePicker.astro';
-import QuickNav from '@classic/home/QuickNav.astro';
+import Link from '@classic/common/Link.astro';
+import {
+  ABOUT_SECTION_ID,
+  EXPERIENCE_SECTION_ID,
+  homeNavData,
+  PROJECT_SECTION_ID,
+  RESEARCH_SECTION_ID,
+  SKILLS_SECTION_ID,
+} from '@classic/nav/data.ts';
+import ClassicNav from '@classic/nav/ClassicNav.astro';
 
 const featured = projects
   .filter((project) => project.featured)
@@ -30,27 +39,20 @@ const publishedPapers = papers.filter((paper) => paper.isPublished).length;
 >
   <HeroSection />
   <ThemePicker />
-  <QuickNav />
+  <ClassicNav links={homeNavData} />
 
-  <section class="container-page section" id="work">
-    <SectionHeading line="01" title="Things I've built" href="/work" linkLabel="All work" />
+  <section class="section container-page" id={PROJECT_SECTION_ID}>
+    <SectionHeading title="Things I've built" href="/work" linkLabel="All work" />
 
     <div class="work-list">
       {featured.map((project) => (
         <WorkRow project={project} />
       ))}
     </div>
-
-    <p class="mt-8 flex flex-wrap items-baseline gap-x-2 border-t border-ink/15 pt-5 text-sm text-ink-2">
-      <span>{publishedPapers} published papers.</span>
-      <a href="/work#papers" class="link">
-        Read the research ↗
-      </a>
-    </p>
   </section>
 
-  <section class="border-y border-ink/10 bg-paper/50" id="experience">
-    <div class="container-page section">
+  <section class="border-y border-ink/10 bg-paper/50" id={EXPERIENCE_SECTION_ID}>
+    <div class="section container-page">
       <SectionHeading
         line="02"
         title="Where I've worked"
@@ -62,29 +64,29 @@ const publishedPapers = papers.filter((paper) => paper.isPublished).length;
     </div>
   </section>
 
-  <section class="container-page section" id="about">
+  <section class="section container-page" id={ABOUT_SECTION_ID}>
     <div class="grid gap-10 lg:grid-cols-4 lg:gap-x-0">
       <div class="lg:col-span-2">
-        <SectionHeading line="03" title="The Short version" href="/about#experience" />
-        <p class="max-w-sm leading-relaxed text-ink-2">{profile.bio}</p>
-        <a href="/about" class="section-link hover:text-purple">
-          More about me
-          <span aria-hidden="true" class="arrow">
-            ↗
-          </span>
-        </a>
+        <SectionHeading line="03" title="The Short version" />
+        <p class="lg:max-w-sm leading-relaxed text-ink-2">{profile.bio}</p>
+        <Link href="/about" label="More about me" />
+        <Link
+          href={`/work#${RESEARCH_SECTION_ID}`}
+          className="text-sm"
+          label={`Read about ${publishedPapers} published papers.`}
+        />
       </div>
 
       <PrinciplesList principles={profile.principles ?? []} limit={2} class="lg:col-span-2" />
     </div>
   </section>
 
-  <section class="border-t border-ink/10 bg-wash/60" id="skills">
-    <div class="container-page section">
+  <section class="border-t border-ink/10 bg-paper/50" id={SKILLS_SECTION_ID}>
+    <div class="section container-page">
       <SectionHeading
         line="04"
         title="What I build with"
-        href="/work#skills"
+        href={`/work#${SKILLS_SECTION_ID}`}
         linkLabel="All skills"
       />
 

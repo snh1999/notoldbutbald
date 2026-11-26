@@ -1,0 +1,81 @@
+---
+import { projectsForSkill, skillCategoryLabels, skills } from '@/data/skills.ts';
+import type { SkillCategory, SkillStatus } from '@/data/types.ts';
+
+const categories = Object.keys(skillCategoryLabels) as SkillCategory[];
+const groups = categories.map((category) => ({
+  category,
+  label: skillCategoryLabels[category],
+  items: skills.filter((skill) => skill.category === category),
+}));
+
+const usedIn = new Map(
+  skills.map((skill) => [
+    skill.slug,
+    projectsForSkill(skill.slug).filter((project) => project.tier === 'detailed'),
+  ]),
+);
+
+const statusLabels: Record<SkillStatus, string> = {
+  active: 'Active',
+  comfortable: 'Comfortable',
+  rusty: 'Rusty',
+  learning: 'Learning',
+};
+
+const statusDots: Record<SkillStatus, string> = {
+  active: 'bg-live',
+  comfortable: 'bg-[#0e7490]',
+  rusty: 'bg-[#9a6b00]',
+  learning: 'bg-purple',
+};
+---
+
+<h2 class="big-display section-title">Skills, with context</h2>
+
+{groups.map((group) => (
+  <div data-filter-group class="mt-10">
+    <h3 class="eyebrow flex items-center gap-3">
+      {group.label}
+      <span class="h-px flex-1 bg-ink/10" aria-hidden="true" />
+      <span class="text-muted-2" data-filter-count>
+        {group.items.length}
+      </span>
+    </h3>
+    <ul class="mt-3 grid gap-x-10 sm:grid-cols-2 lg:gap-x-0">
+      {group.items.map((skill) => {
+        const used = usedIn.get(skill.slug) ?? [];
+        return (
+          <li data-filter-item data-skills={skill.slug} class="border-b border-ink/10 py-4 lg:pr-8">
+            <div class="flex items-baseline justify-between gap-3">
+              <h4 class="font-display text-lg font-bold">{skill.name}</h4>
+              {skill.status && (
+                <span class="inline-flex items-center gap-1.5 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-muted-2">
+                  <span
+                    class:list={['size-1.5 rounded-full', statusDots[skill.status]]}
+                    aria-hidden="true"
+                  />
+                  {statusLabels[skill.status]}
+                </span>
+              )}
+            </div>
+            <p class="mt-1 text-sm leading-relaxed text-ink-2">{skill.short}</p>
+            {skill.detail && (
+              <p class="mt-2 text-xs leading-relaxed text-muted-2">{skill.detail}</p>
+            )}
+            {used.length > 0 && (
+              <p class="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs text-muted-2">
+                <span>Used in</span>
+                {used.map((project) => (
+                  <a href={`/work/${project.slug}`} class="link">
+                    {project.title}
+                  </a>
+                ))}
+              </p>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+))}

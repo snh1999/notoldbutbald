@@ -1,0 +1,21 @@
+---
+interface Props {
+  label: string;
+  href: string;
+  className?: string;
+  external?: boolean;
+}
+
+const { label, href, className, external } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={[className, 'section-link']}
+  {...(external && { target: '_blank', rel: 'noreferrer' })}
+>
+  {label}
+  <span class="arrow" aria-hidden="true">
+    ↗
+  </span>
+</a>

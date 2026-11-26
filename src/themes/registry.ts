@@ -1,4 +1,9 @@
-export type ThemeId = 'classic' | 'terminal' | 'sketchbook' | 'comicpaper';
+export const CLASSIC_THEME_ID = 'classic' as const;
+export const BOOK_THEME_ID = 'sketchbook' as const;
+export const TERMINAL_THEME_ID = 'terminal' as const;
+export const COMIC_THEME_ID = 'comicpaper' as const;
+export type ThemeId =
+  typeof CLASSIC_THEME_ID | typeof TERMINAL_THEME_ID | typeof BOOK_THEME_ID | typeof COMIC_THEME_ID;
 
 export interface Theme {
   id: ThemeId;
@@ -11,31 +16,31 @@ export interface Theme {
 // TODO: update blurb
 export const themes: Theme[] = [
   {
-    id: 'classic',
+    id: CLASSIC_THEME_ID,
     label: 'Classic',
     blurb: 'Clean, simple site.',
     basePath: '/',
     available: true,
   },
   {
-    id: 'terminal',
+    id: TERMINAL_THEME_ID,
     label: 'Terminal',
     blurb: 'Type commands, get answers.',
-    basePath: '/terminal',
+    basePath: `/${TERMINAL_THEME_ID}/`,
     available: false,
   },
   {
-    id: 'sketchbook',
+    id: BOOK_THEME_ID,
     label: 'Sketchbook',
     blurb: 'Notebook with handwritten notes.',
-    basePath: '/sketchbook',
-    available: false,
+    basePath: `/${BOOK_THEME_ID}`,
+    available: true,
   },
   {
-    id: 'comicpaper',
+    id: COMIC_THEME_ID,
     label: 'Comicpaper',
     blurb: 'Newspaper layout with playful comic book asthetics',
-    basePath: '/comicpaper',
+    basePath: `/${COMIC_THEME_ID}/`,
     available: false,
   },
 ];

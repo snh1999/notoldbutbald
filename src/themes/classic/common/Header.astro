@@ -1,13 +1,8 @@
 ---
 import { profile } from '@/data/profile';
+import { classicTabs } from '@/data/sections';
 
 const path = Astro.url.pathname;
-const links = [
-  { href: '/work', label: 'Work' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
-];
-
 const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
 
@@ -17,24 +12,21 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
       href="/"
       class="font-display text-lg font-bold tracking-tight text-ink sm:text-xl"
       aria-label={`${profile.name} — home`}
+      data-astro-prefetch
     >
       {profile.name}
       <span class="text-purple">.</span>
     </a>
 
     <nav aria-label="Primary" class="flex items-center gap-4 text-[0.82rem] sm:gap-6 sm:text-sm">
-      {links.map((link) => (
+      {classicTabs.map((tab) => (
         <a
-          href={link.href}
-          aria-current={isActive(link.href) ? 'page' : undefined}
-          class:list={[
-            'border-b-2 py-1 transition-colors hover:text-purple',
-            isActive(link.href)
-              ? 'border-purple font-medium text-ink'
-              : 'border-transparent text-ink-2',
-          ]}
+          href={tab.href}
+          data-astro-prefetch
+          aria-current={isActive(tab.href) ? 'page' : undefined}
+          class:list={['nav-link py-1', isActive(tab.href) && 'is-active']}
         >
-          {link.label}
+          {tab.label}
         </a>
       ))}
     </nav>

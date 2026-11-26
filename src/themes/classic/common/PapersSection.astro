@@ -1,0 +1,46 @@
+---
+import { papers } from '@/data/papers.ts';
+const publishedPapers = papers.filter((paper) => paper.isPublished).length;
+---
+
+<div class="flex flex-wrap items-end justify-between gap-6 border-b border-ink/15 pb-5">
+  <h2 class="big-display section-title">Research</h2>
+  <span class="meta-label">
+    {publishedPapers} published
+    {papers.length - publishedPapers > 0 && ` · ${papers.length - publishedPapers} unpublished`}
+  </span>
+</div>
+
+<ol class="mt-8">
+  {papers.map((paper) => (
+    <li
+      data-filter-item
+      data-skills={(paper.skills ?? []).join(' ')}
+      class="grid gap-y-3 border-b border-ink/10 py-6 lg:grid-cols-4 lg:items-baseline"
+    >
+      <div>
+        <p class="eyebrow">{paper.year}</p>
+        {!paper.isPublished && <p class="meta-label"> (Unpublished)</p>}
+      </div>
+
+      <div class="lg:col-span-3">
+        <h3 class="font-display text-xl leading-snug font-bold">
+          {paper.url ? (
+            <a
+              href={paper.url}
+              target="_blank"
+              rel="noreferrer"
+              class="underline decoration-purple/30 underline-offset-4 transition-colors hover:text-purple"
+            >
+              {paper.title} <span aria-hidden="true">↗</span>
+            </a>
+          ) : (
+            paper.title
+          )}
+        </h3>
+        {paper.venue && <p class="mt-1 text-sm text-ink-2">{paper.venue}</p>}
+        {paper.authors && <p class="mt-1 text-xs text-muted-2">{paper.authors.join(', ')}</p>}
+      </div>
+    </li>
+  ))}
+</ol>

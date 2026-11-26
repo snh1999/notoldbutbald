@@ -1,0 +1,32 @@
+---
+interface Props {
+  links: Readonly<{ index: string; label: string; sectionRef: string }[]>;
+  className?: string;
+}
+
+const { links, className } = Astro.props;
+
+const cell =
+  'group flex items-baseline justify-between gap-2 border-b border md:border-none border-ink/10 px-3 py-5 transition-colors sm:border-b-0 lg:gap-3 lg:px-4';
+---
+
+<nav aria-label="Sections" class:list={['border-y border-ink/10', className]}>
+  <div class="container-page">
+    <div class="grid grid-cols-2 md:grid-cols-4 text-ink-2">
+      {links.map((l) => (
+        <a href={`#${l.sectionRef}`} class={cell}>
+          <span class="flex items-baseline gap-3">
+            <span class="eyebrow text-purple">{l.index}</span>
+            <span class="font-medium transition-colors group-hover:text-purple">{l.label}</span>
+          </span>
+          <span
+            aria-hidden="true"
+            class="transition-all group-hover:translate-y-0.5 group-hover:text-purple"
+          >
+            ↓
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</nav>

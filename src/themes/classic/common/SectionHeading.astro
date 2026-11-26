@@ -1,4 +1,5 @@
 ---
+import Link from '@classic/common/Link.astro';
 interface Props {
   line?: string;
   title: string;
@@ -18,12 +19,5 @@ const { line, title, href, linkLabel } = Astro.props;
     )}
     <h2 class="big-display section-title">{title}</h2>
   </div>
-  {href && linkLabel && (
-    <a href={href} class="section-link">
-      {linkLabel}
-      <span class="arrow" aria-hidden="true">
-        ↗
-      </span>
-    </a>
-  )}
+  {href && linkLabel && <Link href={href} label={linkLabel} />}
 </div>

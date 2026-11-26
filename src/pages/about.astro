@@ -6,6 +6,16 @@ import PageHero from '@classic/common/PageHero.astro';
 import SectionHeading from '@classic/common/SectionHeading.astro';
 import { profile } from '@/data/profile.ts';
 import { experience } from '@/data/experience.ts';
+import {
+  aboutNavData,
+  DETAILS_SECTION_ID,
+  EDUCATION_SECTION_ID,
+  EXPERIENCE_SECTION_ID,
+  MOTIVE_SECTION_ID,
+  profileLinks,
+} from '@classic/nav/data.ts';
+import ClassicNav from '@classic/nav/ClassicNav.astro';
+import Link from '@classic/common/Link.astro';
 ---
 
 <ClassicLayout
@@ -14,15 +24,22 @@ import { experience } from '@/data/experience.ts';
 >
   <PageHero title="About" lede={profile.tagline} />
 
-  <section class="container-page pb-16 sm:pb-20">
-    <div class="grid gap-12 lg:grid-cols-4 lg:gap-x-0">
+  <ClassicNav links={aboutNavData} className="bg-paper/50" />
+
+  <section id={DETAILS_SECTION_ID} class="section border-b border-ink/10 bg-paper/50">
+    <div class="container-page grid gap-12 lg:grid-cols-4 lg:gap-x-0">
       <div class="max-w-xl lg:col-span-3">
-        <p class="eyebrow">Background</p>
+        <p class="meta-label text-xl font-semibold">Background</p>
         <div class="mt-5 space-y-5 text-base leading-relaxed text-ink-2 sm:text-lg">
           {profile.about?.map((paragraph) => (
             <p>{paragraph}</p>
           ))}
         </div>
+
+        <p class="pt-10 meta-label text-lg font-semibold">
+          Currently, <span class="text-ink-2 font-normal">{profile.currently}</span>
+        </p>
+
         <div class="mt-8 flex flex-wrap gap-3">
           <a href={`mailto:${profile.email}`} class="btn btn-primary">
             Email me <span aria-hidden="true">↗</span>
@@ -33,18 +50,14 @@ import { experience } from '@/data/experience.ts';
         </div>
       </div>
 
-      <aside class="self-start border-t border-ink/15 pt-5 lg:col-span-1 lg:sticky lg:top-24">
+      <aside class="self-start border-t lg:border-none lg:pt-20 border-ink/15 pt-5 lg:col-span-1 lg:sticky lg:top-24">
         <dl class="space-y-5 text-sm">
           <div>
-            <dt class="eyebrow">Based in</dt>
+            <dt class="meta-label font-semibold text-sm">Based in</dt>
             <dd class="mt-1 text-ink-2">{profile.location}</dd>
           </div>
           <div>
-            <dt class="eyebrow">Currently</dt>
-            <dd class="mt-1 text-ink-2">{profile.currently}</dd>
-          </div>
-          <div>
-            <dt class="eyebrow">Availability</dt>
+            <dt class="meta-label font-semibold text-sm">Availability</dt>
             <dd class="mt-1 inline-flex items-center gap-2 text-ink-2">
               <span
                 class:list={[
@@ -57,21 +70,19 @@ import { experience } from '@/data/experience.ts';
             </dd>
           </div>
           <div>
-            <dt class="eyebrow">Focus</dt>
-            <dd class="mt-1 text-ink-2">{profile.focus.join(', ')}</dd>
+            <dt class="meta-label font-semibold text-sm">Focus</dt>
+            <dd class="mt-1 text-ink-2">
+              {profile.focus.map((focus) => (
+                <p>{focus}</p>
+              ))}
+            </dd>
           </div>
           <div>
-            <dt class="eyebrow">Elsewhere</dt>
-            <dd class="mt-2 flex flex-col gap-1.5">
-              <a href={profile.links.github} target="_blank" rel="noreferrer" class="link">
-                GitHub ↗
-              </a>
-              <a href={profile.links.linkedin} target="_blank" rel="noreferrer" class="link">
-                LinkedIn ↗
-              </a>
-              <a href={`mailto:${profile.email}`} class="link">
-                Email ↗
-              </a>
+            <dt class="meta-label font-semibold text-sm">Other links</dt>
+            <dd class="mt-2 flex flex-col">
+              {profileLinks.map(({ label, href }) => (
+                <Link className="pt-0 text-base" href={href} label={label} external />
+              ))}
             </dd>
           </div>
         </dl>
@@ -79,34 +90,12 @@ import { experience } from '@/data/experience.ts';
     </div>
   </section>
 
-  <section class="border-y border-ink/10 bg-paper">
-    <dl class="container-page grid grid-cols-2 gap-6 py-8 sm:grid-cols-4 lg:gap-x-0">
-      {profile.stats?.map((stat) => (
-        <div>
-          <dt class="eyebrow">{stat.label}</dt>
-          <dd class="mt-2 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
-            {stat.value}
-          </dd>
-          <p class="mt-1 text-sm text-ink-2">{stat.word}</p>
-        </div>
-      ))}
-    </dl>
-  </section>
-
-  <section class="container-page py-16 sm:py-20" id="point">
-    <h2 class="big-display section-title">
-      Four rules I keep coming back to<span class="text-purple">.</span>
-    </h2>
-    <PrinciplesList principles={profile.principles ?? []} class="mt-8" />
-  </section>
-
-  <section id="experience" class="scroll-mt-20 container-page section">
+  <section id={EXPERIENCE_SECTION_ID} class="scroll-mt-20 section container-page">
     <SectionHeading title="Where I've worked" />
-
     <ExperienceList jobs={experience} showStory />
   </section>
 
-  <section class="border-t border-ink/10 bg-paper">
+  <section id={EDUCATION_SECTION_ID} class="border-y border-ink/10 bg-paper/50">
     <div class="container-page section">
       <SectionHeading title="Where I studied" />
       {profile.education?.map((entry) => (
@@ -123,5 +112,12 @@ import { experience } from '@/data/experience.ts';
         </div>
       ))}
     </div>
+  </section>
+
+  <section class="container-page py-16 sm:py-20" id={MOTIVE_SECTION_ID}>
+    <h2 class="big-display section-title">
+      Four rules I keep coming back to<span class="text-purple">.</span>
+    </h2>
+    <PrinciplesList principles={profile.principles ?? []} class="mt-8" />
   </section>
 </ClassicLayout>

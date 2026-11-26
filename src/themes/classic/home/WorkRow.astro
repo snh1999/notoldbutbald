@@ -1,4 +1,5 @@
 ---
+import ProjectMockup from '@classic/common/ProjectMockup.astro';
 import type { Project } from '@/data/types.ts';
 
 interface Props {
@@ -8,12 +9,21 @@ interface Props {
 const { project } = Astro.props;
 const shown = project.stack.length > 6 ? 5 : project.stack.length;
 const extraStack = project.stack.length - shown;
+const href = project.tier === 'detailed' ? `/work/${project.slug}` : undefined;
+const Tag = href ? 'a' : 'div';
 ---
 
-<article data-work-row data-category={project.category.toLowerCase()} data-skills={project.skills.join(' ')}>
-  <a
-    href={`/work/${project.slug}`}
-    class="work-row group grid gap-6 border-t border-ink/12 py-8 sm:grid-cols-[minmax(0,1fr)_minmax(220px,300px)] sm:items-start sm:gap-10 sm:py-10"
+<article
+  data-work-row
+  data-category={project.category.toLowerCase()}
+  data-skills={project.skills.join(' ')}
+>
+  <Tag
+    href={href}
+    class:list={[
+      'work-row grid gap-6 border-t border-ink/12 py-8 sm:grid-cols-[minmax(0,1fr)_minmax(220px,300px)] sm:items-start sm:gap-10 sm:py-10',
+      href && 'group',
+    ]}
   >
     <div class="flex h-full flex-col">
       <p class="flex items-baseline gap-3">
@@ -32,14 +42,16 @@ const extraStack = project.stack.length - shown;
         {extraStack > 0 && <li class="chip">+{extraStack}</li>}
       </ul>
 
-      <span class="section-link mt-5 self-start sm:mt-auto  pt-6">
-        Read the case study
-        <span class="arrow" aria-hidden="true">
-          →
+      {href && (
+        <span class="section-link mt-5 self-start pt-6 sm:mt-auto">
+          Read the case study
+          <span class="arrow" aria-hidden="true">
+            →
+          </span>
         </span>
-      </span>
+      )}
     </div>
 
-    <!-- image goes here -->
-  </a>
+    <ProjectMockup slug={project.slug} class="work-mockup mt-2 sm:mt-0 sm:pt-1" />
+  </Tag>
 </article>

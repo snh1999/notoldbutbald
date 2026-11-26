@@ -1,19 +1,17 @@
 ---
-import { themes } from '@/themes/registry';
+import { type Theme, themes } from '@/themes/registry';
+import { CLASSIC_THEME_ID } from '@/themes/registry.ts';
 
 const available = themes.filter((t) => t.available);
+const isClassic = (t: Theme) => t.id === CLASSIC_THEME_ID;
 ---
 
 {available.length >= 2 && (
-  <section
-    data-theme-picker
-    aria-labelledby="theme-picker-heading"
-    class="border-b border-ink/10 bg-paper/40"
-  >
+  <section data-theme-picker aria-labelledby="theme-picker-heading" class="bg-paper/40">
     <div class="container-page py-10">
       <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
         <h2 id="theme-picker-heading" class="font-display text-xl font-bold sm:text-2xl">
-          Pick a look.
+          Pick another look.
         </h2>
         <p class="text-sm text-ink-2">Same portfolio, different theme wrapper.</p>
       </div>
@@ -21,16 +19,28 @@ const available = themes.filter((t) => t.available);
       <div class="mt-2 grid grid-cols-1 gap-px border border-ink/10 bg-paper/20 sm:grid-cols-2">
         {available.map((t) => (
           <a
-            href={t.basePath}
+            {...(isClassic(t)
+              ? { 'aria-current': 'page' }
+              : { href: t.basePath, 'data-astro-prefetch': true })}
             data-theme-id={t.id}
-            data-astro-prefetch
-            class="group flex flex-col items-start gap-1 px-5 py-5 transition-colors hover:bg-wash/60"
+            class:list={[
+              'group flex flex-col items-start gap-1 px-5 py-3 transition-colors',
+              isClassic(t) ? 'cursor-not-allowed opacity-70' : 'hover:bg-wash/60',
+            ]}
           >
             <span class="flex w-full items-baseline justify-between gap-3">
-              <span class="font-display text-lg font-bold">{t.label}</span>
+              <span class="font-display text-lg font-bold">
+                {t.label}
+                {isClassic(t) && ' (Current)'}
+              </span>
               <span
                 aria-hidden="true"
-                class="text-ink-2 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-purple"
+                class:list={[
+                  'text-ink-2 transition-all',
+                  isClassic(t)
+                    ? ''
+                    : ' group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-purple',
+                ]}
               >
                 ↗
               </span>
