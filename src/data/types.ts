@@ -8,7 +8,6 @@ export interface Profile {
   alias: string;
   role: string;
   experience: string;
-  company: string;
   primaryStack: string[];
   focus: string[];
   email: string;
@@ -27,11 +26,9 @@ export interface Profile {
   bio: string;
   /** Name of the site itself, used as the masthead wordmark. */
   siteName?: string;
-  /** Big numbers for the stats strip. */
-  stats?: ProfileStat[];
   /** Short statements used where a theme would show testimonials. */
   principles?: ProfilePrinciple[];
-  /** Long-form about copy, split into paragraphs. */
+  /** Long-form about copy, split into paragraphs. `(...)` / `[...]` are asides hidden in the compact view; `{...}` hides a whole paragraph. */
   about?: string[];
   /** What the owner is working on right now. */
   currently?: string;
@@ -90,9 +87,8 @@ export interface Project {
   order?: number;
   category: string;
   role?: string;
-  /** One entry per `##` heading, filled by the loader. */
+  /** One entry per `##` heading, filled from the rendered Markdown. */
   sections?: ProjectSection[];
-  highlights?: [];
 }
 
 export interface Update {
@@ -124,6 +120,8 @@ export interface ExperienceHighlight {
   title: string;
   description: string;
   stack?: string[];
+  /** Skill slugs, so the work-page filter can narrow experience too. */
+  skills?: string[];
   href?: string;
 }
 

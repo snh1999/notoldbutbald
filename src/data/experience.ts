@@ -10,7 +10,7 @@ export const experience: Experience[] = [
     url: 'https://www.sazim.io/',
     location: 'Dhaka, Bangladesh',
     story:
-      'Worked on Phase 2 of a property-management application, planned around two full-time and three part-time developers. A teammate left two months before the phase ended and scope grew, so I took over most of the remaining work. The phase closed on schedule.',
+      'Worked on Phase 2 of a property-management application, planned around two full-time and three part-time developers. A teammate left two months before the phase ended and scope grew, so I took over most of the remaining work and we finished on schedule.',
     highlights: [
       {
         title: 'Feature delivery',
@@ -20,12 +20,12 @@ export const experience: Experience[] = [
       {
         title: 'PDF document pipeline',
         description:
-          'Built a reusable pipeline from proof of concept (POC) to production deployment within a week. With shared structure reused across 15+ documents of 40+ fields each, every document afterwards took about 2 days against the initial 4-day estimate, which helped keep the phase on track as scope grew.',
+          'Took it from proof of concept to production in a week. Later documents reused the same structure, so each of the 15+ documents (40+ fields each) took about 2 days instead of the estimated 4 initially.',
       },
       {
-        title: 'Handover and onboarding',
+        title: 'Docs and onboarding',
         description:
-          'Maintained the project documentation, onboarded a new engineer through walkthroughs and pairing, and guided QA through the app.',
+          'Maintained the project documentation, onboarded a new engineer through walkthroughs and pairing, and walked QA through the app.',
       },
     ],
   },
