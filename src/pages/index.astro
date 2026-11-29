@@ -1,6 +1,5 @@
 ---
 import SectionHeading from '@classic/common/SectionHeading.astro';
-import PrinciplesList from '@classic/common/PrinciplesList.astro';
 import WorkRow from '@classic/home/WorkRow.astro';
 import ExperienceList from '@classic/common/ExperienceList.astro';
 import { profile } from '@/data/profile.ts';
@@ -23,6 +22,7 @@ import {
 } from '@classic/nav/data.ts';
 import ClassicNav from '@classic/nav/ClassicNav.astro';
 import { ABOUT_PAGE, WORK_PAGE } from '@/data/sections.ts';
+import ProfileAbout from '@/components/ProfileAbout.astro';
 
 const featured = projects
   .filter((project) => project.featured)
@@ -67,18 +67,31 @@ const publishedPapers = papers.filter((paper) => paper.isPublished).length;
 
   <section class="section container-page" id={ABOUT_SECTION_ID}>
     <div class="grid gap-10 lg:grid-cols-4 lg:gap-x-0">
-      <div class="lg:col-span-2">
+      <div class="lg:col-span-4">
         <SectionHeading line="03" title="The Short version" />
-        <p class="lg:max-w-sm leading-relaxed text-ink-2">{profile.bio}</p>
-        <Link href={ABOUT_PAGE} label="More about me" />
-        <Link
-          href={`${WORK_PAGE}#${RESEARCH_SECTION_ID}`}
-          className="text-sm"
-          label={`Read about ${publishedPapers} published papers.`}
+        <p class="leading-relaxed text-ink-2">{profile.bio}</p>
+
+        <div class="flex justify-between items-center">
+          <div>
+            <Link href={ABOUT_PAGE} label="More about me" />
+            <Link
+              href={`${WORK_PAGE}#${RESEARCH_SECTION_ID}`}
+              className="text-sm"
+              label={`Read about ${publishedPapers} published papers.`}
+            />
+          </div>
+          <p class="text-sm opacity-50 italic">(Hover to read full text)</p>
+        </div>
+
+        <ProfileAbout
+          title=""
+          titleClass="hidden"
+          paragraphs={profile.about ?? [profile.bio]}
+          class="space-y-4 text-base leading-relaxed text-ink-2 sm:text-lg"
+          asideClass="bg-wash"
+          buttonClass="btn btn-ghost p-2 opacity-70"
         />
       </div>
-
-      <PrinciplesList principles={profile.principles ?? []} limit={2} class="lg:col-span-2" />
     </div>
   </section>
 

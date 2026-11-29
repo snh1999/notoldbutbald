@@ -4,16 +4,14 @@ import type { ProfilePrinciple } from '@/data/types';
 interface Props {
   principles: ProfilePrinciple[];
   /** Home shows a couple, about shows all of them. */
-  limit?: number;
   class?: string;
 }
 
-const { principles, limit, class: className } = Astro.props;
-const shown = limit ? principles.slice(0, limit) : principles;
+const { principles, class: className } = Astro.props;
 ---
 
 <ul class:list={['grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:gap-x-0', className]}>
-  {shown.map((principle, index) => (
+  {principles.map((principle, index) => (
     <li class="border-t border-ink/15 pt-4 lg:pr-6">
       <span class="eyebrow text-purple">0{index + 1}</span>
       <h3 class="mt-2 font-display text-xl font-bold">{principle.title}</h3>
