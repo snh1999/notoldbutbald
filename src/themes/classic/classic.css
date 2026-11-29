@@ -446,9 +446,7 @@
   /* Project sketches lift off the row on hover. */
   .work-mockup,
   .work-card-mockup {
-    transition:
-      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.45s ease;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .work-row:hover .work-mockup,
@@ -456,7 +454,6 @@
   .group:hover .work-card-mockup,
   .group:focus-visible .work-card-mockup {
     transform: translateY(-4px);
-    box-shadow: 0 28px 60px -32px rgba(15, 27, 97, 0.5);
   }
 
   /* Hero entrance. */
