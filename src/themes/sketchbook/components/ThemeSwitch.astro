@@ -10,13 +10,13 @@ const available = themes.filter((theme) => theme.available);
 ---
 
 <nav class:list={['theme-switch', className]} aria-label="Theme">
-  <span class="theme-switch__label">also in</span>
+  <span>Pick another look:</span>
   <ul>
     {available.map((theme) => (
       <li>
         {theme.id === BOOK_THEME_ID ? (
-          <span class="theme-switch__current" aria-current="page">
-            {theme.label}
+          <span class="tape w-27 theme-switch__current" aria-current="page">
+            ✓{theme.label}
           </span>
         ) : (
           <a href={theme.basePath} data-theme-id={theme.id}>
@@ -30,49 +30,40 @@ const available = themes.filter((theme) => theme.available);
 
 <style>
   .theme-switch {
-    display: grid;
-    justify-items: end;
-    gap: 3px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
   }
 
-  .theme-switch__label {
-    font: 9px/1.3 var(--mono);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    opacity: 0.55;
+  .theme-switch a,
+  .theme-switch__current {
+    padding: 3px 9px;
+    color: inherit;
+    font: 700 20px/1.2 var(--font-hand);
+    text-decoration: none;
   }
 
   .theme-switch ul {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
-    gap: 2px 8px;
+    gap: 6px 12px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .theme-switch a,
-  .theme-switch__current {
-    padding: 1px 5px;
-    color: inherit;
-    font: 700 15px/1.2 var(--hand);
-    text-decoration: none;
-  }
-
   .theme-switch a {
-    border-bottom: 2px dashed var(--ring);
+    border: 1.5px solid var(--color-ink);
   }
 
   .theme-switch a:hover {
-    background: var(--yellow);
-    border-bottom-color: transparent;
+    background: var(--color-yellow);
   }
 
   .theme-switch__current {
-    border: 1.5px solid var(--ink);
-    border-radius: 3px;
-    background: var(--paper);
+    opacity: 70%;
   }
 </style>
 

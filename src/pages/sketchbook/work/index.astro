@@ -1,9 +1,10 @@
 ---
 import BookLayout from '@sketchbook/BookLayout.astro';
-import Flow from '@sketchbook/components/Flow.astro';
 import ExperienceList from '@sketchbook/components/ExperienceList.astro';
 import { profile } from '@/data/profile';
 import { experience } from '@/data/experience';
+import Spread from '@sketchbook/components/Spread.astro';
+import { BOOK_PROJECTS_PAGE } from '@/data/sections.ts';
 
 const education = profile.education ?? [];
 ---
@@ -12,76 +13,66 @@ const education = profile.education ?? [];
   title={`Work — ${profile.name}`}
   description={`Roles and studies: ${experience.length} jobs and ${education.length} education entries.`}
 >
-  <Flow label="Work">
-    <h2 class="page-title">
-      Work <small>{experience.length} roles</small>
-    </h2>
+  <Spread>
+    <div slot="left">
+      <h2 class="page-title">
+        Work Experience <small>{experience.length} roles</small>
+      </h2>
+      <ExperienceList jobs={experience} />
+    </div>
 
-    <ExperienceList jobs={experience} />
+    <div slot="right" class="flex h-full flex-col">
+      {education.length > 0 && (
+        <>
+          <h3 class="page-title">Where I studied</h3>
+          {education.map((entry) => (
+            <div class="edu">
+              <span class="tape tape--mint tape--top" aria-hidden="true"></span>
+              <div class="flex justify-between">
+                <p class="eyebrow">{entry.period}</p>
+                {entry.location && <p class="edu-meta">{entry.location}</p>}
+              </div>
+              <h4 class="hand mt-0.5 text-work-title leading-none">{entry.school}</h4>
 
-    {education.length > 0 && (
-      <>
-        <h3 class="flow-h">Where I studied</h3>
-        {education.map((entry) => (
-          <div class="edu">
-            <p class="eyebrow">{entry.period}</p>
-            <h4 class="edu__school hand">{entry.school}</h4>
-            <p class="edu__credential">{entry.credential}</p>
-            {entry.location && <p class="edu__meta">{entry.location}</p>}
-            {entry.note && <p class="edu__note">{entry.note}</p>}
-          </div>
-        ))}
-      </>
-    )}
+              <p class="mt-1 text-body">{entry.credential}</p>
+              {entry.note && <p class="edu-meta">{entry.note}</p>}
+            </div>
+          ))}
+        </>
+      )}
 
-    <p class="work-more">
-      Projects and papers live in the <a href="/sketchbook/projects">next tab →</a>
-    </p>
-  </Flow>
+      <p class="next-link-meta">
+        Projects and papers live in the{' '}
+        <a class="marker hand-link" href={BOOK_PROJECTS_PAGE}>
+          next tab →
+        </a>
+      </p>
+    </div>
+  </Spread>
 </BookLayout>
 
 <style>
   .edu {
-    margin-top: 12px;
-    padding-top: 8px;
-    border-top: 2px dashed var(--ring);
+    position: relative;
+    margin-top: 18px;
+    padding: 16px 16px 12px;
+    border: 2px dashed var(--color-rule);
+    border-radius: 10px;
+    background: rgb(255 255 255 / 0.3);
   }
 
-  .edu__school {
-    margin: 2px 0 0;
-    font-size: 22px;
-    line-height: 1;
+  .edu:nth-of-type(even) {
+    rotate: 0.6deg;
   }
 
-  .edu__credential {
-    margin: 2px 0 0;
-    font-size: 12px;
+  .edu:nth-of-type(odd) {
+    rotate: -0.6deg;
   }
 
-  .edu__meta,
-  .edu__note {
-    margin: 2px 0 0;
-    font-size: 10.5px;
-    line-height: 1.5;
-    opacity: 0.7;
-  }
-
-  .work-more {
-    margin: 18px 0 0;
-    font-size: 12px;
-    line-height: 1.6;
+  .edu-meta {
+    margin: 4px 0 0;
+    font-size: var(--text-small);
+    line-height: var(--leading-meta);
     opacity: 0.75;
-  }
-
-  .work-more a {
-    color: inherit;
-    font: 700 17px/1.2 var(--hand);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .work-more a:hover {
-    background: var(--yellow);
-    text-decoration: none;
   }
 </style>

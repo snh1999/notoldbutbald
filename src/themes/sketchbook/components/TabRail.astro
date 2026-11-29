@@ -1,10 +1,9 @@
 ---
-import { sketchBookTabs } from '@/data/sections';
-import { BOOK_THEME_ID } from '@/themes/registry.ts';
+import { BOOK_HOME_PAGE, sketchBookTabs } from '@/data/sections';
 
 const path = Astro.url.pathname;
 const isActive = (href: string) =>
-  path === href || (`/${BOOK_THEME_ID}` !== href && path.startsWith(`${href}/`));
+  path === href || (href !== BOOK_HOME_PAGE && path.startsWith(`${href}/`));
 ---
 
 <nav class="tabs" aria-label="Sketchbook sections">

@@ -4,6 +4,7 @@ import Spread from '@sketchbook/components/Spread.astro';
 import Doodles from '@sketchbook/components/Doodles.astro';
 import HandButton from '@sketchbook/components/HandButton.astro';
 import { profile } from '@/data/profile';
+import { BOOK_HOME_PAGE, BOOK_WORK_PAGE } from '@/data/sections.ts';
 ---
 
 <BookLayout
@@ -11,25 +12,25 @@ import { profile } from '@/data/profile';
   description="This page is not in the sketchbook."
 >
   <Spread>
-    <div slot="left" class="lost-left">
+    <div slot="left" class="flex h-full flex-col gap-3.5">
       <p class="eyebrow">Error 404</p>
-      <h1 class="lost-title hand">
+      <h1 class="hand text-lost-title mt-1 leading-none">
         This page fell out
         <br />
         of the sketchbook.
       </h1>
-      <p class="lost-copy">It happens. The binding is old and the desk is messy.</p>
-      <div class="lost-links">
-        <HandButton href="/sketchbook">Back to the cover</HandButton>
-        <HandButton href="/sketchbook/work" variant="ghost">
+      <p class="max-w-[34ch] text-[14px]">It happens. The binding is old and the desk is messy.</p>
+      <div class="mt-auto flex flex-wrap gap-2">
+        <HandButton href={BOOK_HOME_PAGE}>Back to the cover</HandButton>
+        <HandButton href={BOOK_WORK_PAGE} variant="ghost">
           See the work →
         </HandButton>
       </div>
     </div>
 
-    <div slot="right" class="lost-right">
+    <div slot="right" class="flex h-full flex-col items-center justify-center gap-4 text-center">
       <Doodles />
-      <p class="hand lost-note">nothing taped on this page</p>
+      <p class="hand -rotate-2 text-[22px]">nothing taped on this page</p>
     </div>
   </Spread>
 </BookLayout>
@@ -44,7 +45,6 @@ import { profile } from '@/data/profile';
 
   .lost-title {
     margin: 4px 0 0;
-    font-size: clamp(40px, 4.4vw, 60px);
     line-height: 1;
   }
 

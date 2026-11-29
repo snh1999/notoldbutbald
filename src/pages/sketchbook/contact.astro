@@ -6,6 +6,7 @@ import HandButton from '@sketchbook/components/HandButton.astro';
 import StickyNote from '@sketchbook/components/StickyNote.astro';
 import SocialLinks from '@sketchbook/components/SocialLinks.astro';
 import { profile } from '@/data/profile';
+import Doodles from '@sketchbook/components/Doodles.astro';
 
 const WEB3FORMS_KEY = '9c0b25a7-d8fb-4964-9314-7312b6237b0d';
 ---
@@ -20,8 +21,8 @@ const WEB3FORMS_KEY = '9c0b25a7-d8fb-4964-9314-7312b6237b0d';
         Say hi <small>Contact</small>
       </h2>
 
-      <p class="say-lede">
-        The fastest way to reach me is email. I read everything, even the short ones.
+      <p class="text-md">
+        Messages go through Web3Forms straight to my inbox. No account needed either way.
       </p>
 
       <form
@@ -67,31 +68,36 @@ const WEB3FORMS_KEY = '9c0b25a7-d8fb-4964-9314-7312b6237b0d';
         <p class="say-status" data-form-status role="status" aria-live="polite"></p>
       </form>
 
-      <p class="say-note">
-        Messages go through Web3Forms straight to my inbox. No account needed either way.
-      </p>
-    </div>
+      <div class="space-x-2">
+        <a
+          class="say-mail marker text-say-mail underline-offset-5"
+          href={`mailto:${profile.email}`}
+        >
+          {profile.email} ↗
+        </a>
+        <button type="button" class="say-copy" data-copy-email data-email={profile.email}>
+          <span data-copy-label>Copy email</span>
+        </button>
+      </div>
 
-    <div slot="right" class="say-info-col">
-      <a class="say-mail" href={`mailto:${profile.email}`}>
-        {profile.email} ↗
-      </a>
-
-      <button type="button" class="say-copy" data-copy-email data-email={profile.email}>
-        <span data-copy-label>Copy email</span>
-      </button>
-
-      <SocialLinks />
-
-      <p class="say-where faint">based in {profile.location}</p>
-
-      <div class="say-sticky">
-        <StickyNote tone="mint" rotate={-2}>
-          {profile.availability ? 'open to work' : 'not looking right now'}
-          <small>{profile.currently}</small>
+      <div class="cover-foot mt-10 ml-auto">
+        <StickyNote tone="blue">
+          <SocialLinks />
         </StickyNote>
       </div>
     </div>
+
+    <div slot="right" class="cover-right">
+      <div class="grid place-items-center pt-50">
+        <h2 class="cover-count hand text-cover-count">Thanks for your time</h2>
+        <Doodles />
+      </div>
+    </div>
+
+    <!--<div slot="right" class="say-info-col">-->
+
+    <!--  <Doodles/>-->
+    <!--</div>-->
   </Spread>
 </BookLayout>
 
@@ -117,33 +123,27 @@ const WEB3FORMS_KEY = '9c0b25a7-d8fb-4964-9314-7312b6237b0d';
 
   .say-mail {
     margin-top: 10px;
-    font: 700 clamp(24px, 2.4vw, 34px)/1.15 var(--hand);
-    color: inherit;
     overflow-wrap: anywhere;
-    text-decoration: underline;
-    text-decoration-color: rgba(34, 34, 34, 0.35);
-    text-underline-offset: 5px;
-  }
-
-  .say-mail:hover {
-    background: var(--yellow);
-    text-decoration: none;
+    font-family: var(--font-hand);
+    font-weight: 700;
+    line-height: 1.15;
   }
 
   .say-copy {
     align-self: flex-start;
+    min-height: 44px;
     padding: 4px 10px;
-    border: 2px solid var(--ink);
+    border: 2px solid var(--color-ink);
     border-radius: 5px;
-    background: var(--paper);
+    background: var(--color-paper);
     color: inherit;
-    font: 700 15px/1.2 var(--hand);
+    font: 700 15px/1.2 var(--font-hand);
     cursor: pointer;
-    box-shadow: 3px 3px 0 var(--ring);
+    box-shadow: 3px 3px 0 var(--color-rule);
   }
 
   .say-copy:hover {
-    background: var(--yellow);
+    background: var(--color-yellow);
   }
 
   .say-where {
@@ -178,7 +178,7 @@ const WEB3FORMS_KEY = '9c0b25a7-d8fb-4964-9314-7312b6237b0d';
 
   .say-status {
     margin: 0;
-    font: 700 16px/1.3 var(--hand);
+    font: 700 16px/1.3 var(--font-hand);
   }
 
   .say-note {
@@ -202,25 +202,6 @@ const WEB3FORMS_KEY = '9c0b25a7-d8fb-4964-9314-7312b6237b0d';
 </style>
 
 <script>
-  const copy = document.querySelector<HTMLButtonElement>('[data-copy-email]');
-
-  copy?.addEventListener('click', async () => {
-    const email = copy.dataset.email ?? '';
-    const label = copy.querySelector<HTMLElement>('[data-copy-label]');
-    const original = label?.textContent ?? 'Copy email';
-
-    try {
-      await navigator.clipboard.writeText(email);
-      if (label) label.textContent = 'Copied';
-    } catch {
-      if (label) label.textContent = 'Copy failed';
-    }
-
-    window.setTimeout(() => {
-      if (label) label.textContent = original;
-    }, 2000);
-  });
-
   const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
   const status = document.querySelector<HTMLElement>('[data-form-status]');
 
