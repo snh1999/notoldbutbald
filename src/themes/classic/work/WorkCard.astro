@@ -2,6 +2,7 @@
 import type { Project } from '@/data/types.ts';
 import ProjectMockup from '@classic/common/ProjectMockup.astro';
 import StatusBadge from '@classic/common/StatusBadge.astro';
+import { projectPageHref } from '@/data/sections.ts';
 
 interface Props {
   project: Project;
@@ -10,7 +11,7 @@ interface Props {
 const { project } = Astro.props;
 const shown = project.stack.slice(0, 4);
 const extra = project.stack.length - shown.length;
-const href = project.tier === 'detailed' ? `/work/${project.slug}` : undefined;
+const href = project.tier === 'detailed' ? projectPageHref(project.slug) : undefined;
 const Tag = href ? 'a' : 'div';
 ---
 

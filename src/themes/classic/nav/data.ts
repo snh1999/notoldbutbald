@@ -5,13 +5,6 @@ export const RESEARCH_SECTION_ID = 'research' as const;
 export const EXPERIENCE_SECTION_ID = 'experience';
 export const SKILLS_SECTION_ID = 'skills';
 
-export const workNavData = [
-  { index: '01', label: 'Projects', sectionRef: PROJECT_SECTION_ID },
-  { index: '02', label: 'Research', sectionRef: RESEARCH_SECTION_ID },
-  { index: '03', label: 'Experience', sectionRef: EXPERIENCE_SECTION_ID },
-  { index: '04', label: 'Skills', sectionRef: SKILLS_SECTION_ID },
-] as const;
-
 export const ABOUT_SECTION_ID = 'about' as const;
 
 export const homeNavData = [

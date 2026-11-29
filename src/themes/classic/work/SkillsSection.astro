@@ -1,6 +1,7 @@
 ---
 import { projectsForSkill, skillCategoryLabels, skills } from '@/data/skills.ts';
 import type { SkillCategory, SkillStatus } from '@/data/types.ts';
+import { projectPageHref } from '@/data/sections.ts';
 
 const categories = Object.keys(skillCategoryLabels) as SkillCategory[];
 const groups = categories.map((category) => ({
@@ -67,7 +68,7 @@ const statusDots: Record<SkillStatus, string> = {
               <p class="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs text-muted-2">
                 <span>Used in</span>
                 {used.map((project) => (
-                  <a href={`/work/${project.slug}`} class="link">
+                  <a href={projectPageHref(project.slug)} class="link">
                     {project.title}
                   </a>
                 ))}

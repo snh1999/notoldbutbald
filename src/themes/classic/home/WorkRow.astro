@@ -1,6 +1,7 @@
 ---
 import ProjectMockup from '@classic/common/ProjectMockup.astro';
 import type { Project } from '@/data/types.ts';
+import { projectPageHref } from '@/data/sections.ts';
 
 interface Props {
   project: Project;
@@ -9,7 +10,7 @@ interface Props {
 const { project } = Astro.props;
 const shown = project.stack.length > 6 ? 5 : project.stack.length;
 const extraStack = project.stack.length - shown;
-const href = project.tier === 'detailed' ? `/work/${project.slug}` : undefined;
+const href = project.tier === 'detailed' ? projectPageHref(project.slug) : undefined;
 const Tag = href ? 'a' : 'div';
 ---
 

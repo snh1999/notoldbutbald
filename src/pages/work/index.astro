@@ -6,19 +6,45 @@ import WorkCard from '@classic/work/WorkCard.astro';
 import { profile } from '@/data/profile.ts';
 import { projects } from '@/data/projects.ts';
 import { experience } from '@/data/experience.ts';
+import { papers } from '@/data/papers.ts';
+import { skills } from '@/data/skills.ts';
 import ClassicLayout from '@classic/ClassicLayout.astro';
 import {
   EXPERIENCE_SECTION_ID,
   PROJECT_SECTION_ID,
   RESEARCH_SECTION_ID,
   SKILLS_SECTION_ID,
-  workNavData,
 } from '@classic/nav/data.ts';
 import ClassicNav from '@classic/nav/ClassicNav.astro';
 import PapersSection from '@classic/common/PapersSection.astro';
 import SkillsSection from '@classic/work/SkillsSection.astro';
 
 const sortedProjects = [...projects].sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+
+const workNavData = [
+  {
+    index: '01',
+    label: 'Projects',
+    sectionRef: PROJECT_SECTION_ID,
+    count: sortedProjects.length,
+    countRef: PROJECT_SECTION_ID,
+  },
+  {
+    index: '02',
+    label: 'Research',
+    sectionRef: RESEARCH_SECTION_ID,
+    count: papers.length,
+    countRef: RESEARCH_SECTION_ID,
+  },
+  { index: '03', label: 'Experience', sectionRef: EXPERIENCE_SECTION_ID },
+  {
+    index: '04',
+    label: 'Skills',
+    sectionRef: SKILLS_SECTION_ID,
+    count: skills.length,
+    countRef: SKILLS_SECTION_ID,
+  },
+] as const;
 ---
 
 <ClassicLayout
@@ -75,14 +101,28 @@ const sortedProjects = [...projects].sort((a, b) => (a.order ?? 99) - (b.order ?
   </section>
 
   <script>
+    import {
+      PROJECT_SECTION_ID,
+      RESEARCH_SECTION_ID,
+      SKILLS_SECTION_ID,
+    } from '@classic/nav/data.ts';
+
     const search = document.querySelector<HTMLInputElement>('[data-work-search]');
     const rows = document.querySelectorAll<HTMLElement>('[data-work-row]');
     const projectSection = document.querySelector<HTMLElement>('[data-work-projects]');
     const blocks = document.querySelectorAll<HTMLElement>(
       '[data-filter-section], [data-filter-group]',
     );
-    const projectCount = document.querySelector<HTMLElement>('[data-work-count]');
+    const navCounts = document.querySelectorAll<HTMLElement>('[data-nav-count]');
     const empty = document.querySelector<HTMLElement>('[data-work-empty]');
+
+    const setNavCount = (ref: string, value: number) =>
+      navCounts.forEach((el) => {
+        if (el.dataset.navCount !== ref) return;
+        el.textContent = `(${value})`;
+        const link = el.closest('a');
+        if (link) link.hidden = value === 0;
+      });
 
     const matches = (el: HTMLElement, query: string) =>
       !query || `${el.dataset.skills ?? ''} ${el.textContent ?? ''}`.toLowerCase().includes(query);
@@ -99,10 +139,10 @@ const sortedProjects = [...projects].sort((a, b) => (a.order ?? 99) - (b.order ?
       });
       total += projects;
       if (projectSection) projectSection.hidden = rows.length > 0 && projects === 0;
-      if (projectCount) {
-        projectCount.textContent = `${projects} ${projects === 1 ? 'project' : 'projects'}`;
-      }
+      setNavCount(PROJECT_SECTION_ID, projects);
 
+      let paperCount = 0;
+      let skillCount = 0;
       blocks.forEach((block) => {
         const items = block.querySelectorAll<HTMLElement>('[data-filter-item]');
         let visible = 0;
@@ -113,13 +153,18 @@ const sortedProjects = [...projects].sort((a, b) => (a.order ?? 99) - (b.order ?
         });
         block.hidden = items.length > 0 && visible === 0;
         total += visible;
+        if (block.id === RESEARCH_SECTION_ID) paperCount += visible;
+        if (block.matches('[data-filter-group]')) skillCount += visible;
         const count = block.querySelector<HTMLElement>('[data-filter-count]');
         if (count) count.textContent = String(visible);
       });
+      setNavCount(RESEARCH_SECTION_ID, paperCount);
+      setNavCount(SKILLS_SECTION_ID, skillCount);
 
       if (empty) empty.hidden = total > 0;
     }
 
     search?.addEventListener('input', apply);
+    apply();
   </script>
 </ClassicLayout>

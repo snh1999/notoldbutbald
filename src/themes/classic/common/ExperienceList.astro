@@ -16,7 +16,11 @@ const { jobs, limit, clamp = false, showStory = false } = Astro.props;
 {jobs.map((job) => (
   <div
     data-filter-item
-    data-skills={job.highlights.flatMap((item) => item.skills ?? []).join(' ')}
+    data-skills={[
+      ...(job.stack ?? []),
+      job.project ?? '',
+      ...job.highlights.flatMap((item) => item.skills ?? []),
+    ].join(' ')}
     class="mt-8 grid gap-y-8 lg:grid-cols-4 lg:gap-y-0"
   >
     <div class="lg:pr-6">

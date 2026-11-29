@@ -2,6 +2,7 @@
 import PageHero from '@classic/common/PageHero.astro';
 import { profile } from '@/data/profile';
 import ClassicLayout from '@classic/ClassicLayout.astro';
+import { HOME_PAGE, WORK_PAGE } from '@/data/sections.ts';
 ---
 
 <ClassicLayout
@@ -12,10 +13,10 @@ import ClassicLayout from '@classic/ClassicLayout.astro';
 
   <section class="container-page pb-24">
     <div class="flex flex-wrap gap-3">
-      <a href="/work" class="btn btn-primary">
+      <a href={WORK_PAGE} class="btn btn-primary">
         Browse the work <span aria-hidden="true">→</span>
       </a>
-      <a href="/" class="btn btn-ghost">
+      <a href={HOME_PAGE} class="btn btn-ghost">
         Back home
       </a>
     </div>

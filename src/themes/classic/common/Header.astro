@@ -1,6 +1,6 @@
 ---
 import { profile } from '@/data/profile';
-import { classicTabs } from '@/data/sections';
+import { classicTabs, HOME_PAGE } from '@/data/sections';
 
 const path = Astro.url.pathname;
 const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
@@ -9,7 +9,7 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 <header class="sticky top-0 z-40 border-b border-ink/10 bg-page/85 backdrop-blur-md">
   <div class="container-page flex h-16 items-center justify-between gap-5">
     <a
-      href="/"
+      href={HOME_PAGE}
       class="font-display text-lg font-bold tracking-tight text-ink sm:text-xl"
       aria-label={`${profile.name} — home`}
       data-astro-prefetch

@@ -1,6 +1,8 @@
 ---
 interface Props {
-  links: Readonly<{ index: string; label: string; sectionRef: string }[]>;
+  links: Readonly<
+    { index: string; label: string; sectionRef: string; count?: number; countRef?: string }[]
+  >;
   className?: string;
 }
 
@@ -17,7 +19,14 @@ const cell =
         <a href={`#${l.sectionRef}`} class={cell}>
           <span class="flex items-baseline gap-3">
             <span class="eyebrow text-purple">{l.index}</span>
-            <span class="font-medium transition-colors group-hover:text-purple">{l.label}</span>
+            <span class="font-medium transition-colors group-hover:text-purple">
+              {l.label}
+              {l.count !== undefined && (
+                <span class="text-muted-2" data-nav-count={l.countRef}>
+                  ({l.count})
+                </span>
+              )}
+            </span>
           </span>
           <span
             aria-hidden="true"

@@ -22,6 +22,7 @@ import {
   SKILLS_SECTION_ID,
 } from '@classic/nav/data.ts';
 import ClassicNav from '@classic/nav/ClassicNav.astro';
+import { ABOUT_PAGE, WORK_PAGE } from '@/data/sections.ts';
 
 const featured = projects
   .filter((project) => project.featured)
@@ -42,7 +43,7 @@ const publishedPapers = papers.filter((paper) => paper.isPublished).length;
   <ClassicNav links={homeNavData} />
 
   <section class="section container-page" id={PROJECT_SECTION_ID}>
-    <SectionHeading title="Things I've built" href="/work" linkLabel="All work" />
+    <SectionHeading title="Things I've built" href={WORK_PAGE} linkLabel="All work" />
 
     <div class="work-list">
       {featured.map((project) => (
@@ -56,7 +57,7 @@ const publishedPapers = papers.filter((paper) => paper.isPublished).length;
       <SectionHeading
         line="02"
         title="Where I've worked"
-        href="/about#experience"
+        href={`${ABOUT_PAGE}#${EXPERIENCE_SECTION_ID}`}
         linkLabel="Full experience"
       />
 
@@ -69,9 +70,9 @@ const publishedPapers = papers.filter((paper) => paper.isPublished).length;
       <div class="lg:col-span-2">
         <SectionHeading line="03" title="The Short version" />
         <p class="lg:max-w-sm leading-relaxed text-ink-2">{profile.bio}</p>
-        <Link href="/about" label="More about me" />
+        <Link href={ABOUT_PAGE} label="More about me" />
         <Link
-          href={`/work#${RESEARCH_SECTION_ID}`}
+          href={`${WORK_PAGE}#${RESEARCH_SECTION_ID}`}
           className="text-sm"
           label={`Read about ${publishedPapers} published papers.`}
         />
@@ -86,7 +87,7 @@ const publishedPapers = papers.filter((paper) => paper.isPublished).length;
       <SectionHeading
         line="04"
         title="What I build with"
-        href={`/work#${SKILLS_SECTION_ID}`}
+        href={`${WORK_PAGE}#${SKILLS_SECTION_ID}`}
         linkLabel="All skills"
       />
 

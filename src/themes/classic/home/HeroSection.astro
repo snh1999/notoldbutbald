@@ -1,6 +1,7 @@
 ---
 import Avatar from '@classic/Avatar.astro';
 import { profile } from '@/data/profile';
+import { WORK_PAGE } from '@/data/sections.ts';
 ---
 
 <section class="relative overflow-hidden border-b border-ink/10">
@@ -30,7 +31,7 @@ import { profile } from '@/data/profile';
     <div class="hero-rise flex flex-col gap-6 border-t border-ink/10 pt-6 [animation-delay:300ms] md:flex-row md:items-center md:justify-between md:gap-10">
       <p class="max-w-xl leading-relaxed text-ink sm:text-lg">{profile.tagline}</p>
       <div class="flex shrink-0 gap-2">
-        <a href="/work" class="btn btn-primary">
+        <a href={WORK_PAGE} class="btn btn-primary">
           See the work <span aria-hidden="true">→</span>
         </a>
         <a href={`mailto:${profile.email}`} class="btn btn-ghost">
