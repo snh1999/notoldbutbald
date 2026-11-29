@@ -6,7 +6,8 @@
     "jsx": "preserve",
     "paths": {
       "@/*": ["./src/*"],
-      "@classic/*": ["./src/themes/classic/*"]
+      "@classic/*": ["./src/themes/classic/*"],
+      "@sketchbook/*": ["./src/themes/sketchbook/*"]
     }
   }
 }

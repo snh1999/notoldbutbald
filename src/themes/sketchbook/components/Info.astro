@@ -1,0 +1,65 @@
+---
+import StickyNote from '@sketchbook/components/StickyNote.astro';
+import { profile } from '@/data/profile';
+---
+
+<div class="about-facts">
+  <StickyNote tone="mint" rotate={-2} class="block w-full px-4 py-3">
+    <dl>
+      <div>
+        <dt>Based in</dt>
+        <dd>{profile.location}</dd>
+      </div>
+      <div>
+        <dt>Availability</dt>
+        <dd>{profile.availability ? 'Open to work' : 'Not currently looking'}</dd>
+      </div>
+      <div class="about-facts__wide">
+        <dt>Currently</dt>
+        <dd>{profile.currently}</dd>
+      </div>
+      <div class="about-facts__wide">
+        <dt>Focus</dt>
+        <dd>{profile.focus.join(', ')}</dd>
+      </div>
+    </dl>
+  </StickyNote>
+</div>
+
+<style>
+  .about-facts {
+    margin-top: auto;
+  }
+
+  .about-facts dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 16px;
+    margin: 0;
+  }
+
+  .about-facts dt {
+    font: 10px/1.4 var(--font-mono);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  .about-facts dd {
+    margin: 1px 0 0;
+    font: 700 var(--text-body) var(--font-hand);
+  }
+
+  .about-facts__wide {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 860px) {
+    .about-facts {
+      right: 16px;
+      bottom: 78px;
+      left: 16px;
+      width: auto;
+    }
+  }
+</style>

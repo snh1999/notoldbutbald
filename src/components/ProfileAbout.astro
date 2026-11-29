@@ -1,0 +1,322 @@
+---
+import { parseProfileText } from '@/lib/profile-text';
+
+interface Props {
+  title: string;
+  titleClass: string;
+  paragraphs: string[];
+  /** Class for the block that holds the paragraphs. */
+  class?: string;
+  /** Class for each paragraph. */
+  paragraphClass?: string;
+  /** Marker class for revealed asides, e.g. `bg-wash/70`. */
+  asideClass?: string;
+  /** Theme button class, e.g. `btn btn-ghost`. */
+  buttonClass?: string;
+  expandLabel?: string;
+  collapseLabel?: string;
+}
+
+const {
+  title,
+  titleClass,
+  paragraphs,
+  class: className,
+  paragraphClass,
+  asideClass,
+  buttonClass,
+  expandLabel = 'Read full text',
+  collapseLabel = 'Show less',
+} = Astro.props;
+
+interface Piece {
+  text: string;
+  space: boolean;
+  aside: boolean;
+  hidden: boolean;
+}
+
+const parsed = paragraphs
+  .map(parseProfileText)
+  .filter((paragraph) => paragraph.compact !== '' || paragraph.tokens.length > 0)
+  .map((paragraph) => {
+    const pieces: Piece[] = paragraph.tokens.flatMap((token) =>
+      (token.text.match(/\s+|\S+/g) ?? []).map((text) => ({
+        text,
+        space: /^\s/.test(text),
+        aside: token.aside,
+        hidden: token.hidden,
+      })),
+    );
+    // Space before a hidden run hides with it, so "word (aside), next" collapses to "word, next".
+    pieces.forEach((piece, i) => {
+      if (piece.space && !piece.hidden && pieces[i + 1]?.hidden) piece.hidden = true;
+    });
+    return {
+      pieces,
+      allHidden: pieces.length > 0 && pieces.every((piece) => piece.hidden),
+      hasAside: paragraph.hasAside,
+    };
+  });
+const canExpand = parsed.some((paragraph) => paragraph.hasAside);
+---
+
+<div data-profile-about>
+  <h2 class={titleClass}>
+    {title}{' '}
+    {canExpand ? (
+      <button type="button" class={buttonClass} data-profile-toggle aria-expanded="false">
+        <span data-profile-expand>{expandLabel}</span>
+        <span data-profile-collapse>{collapseLabel}</span>
+      </button>
+    ) : (
+      <small>About</small>
+    )}
+  </h2>
+
+  <div class={className} data-profile-body>
+    {parsed.map((paragraph) => (
+      <p
+        class={paragraphClass}
+        data-profile-paragraph
+        data-all-hidden={paragraph.allHidden ? '' : undefined}
+      >
+        {paragraph.pieces.map((piece) =>
+          piece.space && !piece.hidden ? (
+            piece.text
+          ) : (
+            <span
+              data-w={piece.space ? undefined : ''}
+              data-sp={piece.space ? '' : undefined}
+              data-h={piece.hidden ? '' : undefined}
+              class={piece.aside ? asideClass : undefined}
+            >
+              {piece.text}
+            </span>
+          ),
+        )}
+      </p>
+    ))}
+  </div>
+</div>
+
+<style is:global>
+  [data-profile-about] [data-profile-body] {
+    position: relative;
+  }
+  [data-profile-about] [data-w] {
+    display: inline-block;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    will-change: transform;
+  }
+  [data-profile-about] [data-h] {
+    display: none;
+  }
+  [data-profile-about][data-open] [data-h][data-w] {
+    display: inline-block;
+  }
+  [data-profile-about][data-open] [data-h][data-sp] {
+    display: inline;
+  }
+  [data-profile-about] [data-all-hidden] {
+    display: none;
+  }
+  [data-profile-about][data-open] [data-all-hidden] {
+    display: block;
+  }
+  [data-profile-ov] {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  [data-profile-ov] > span {
+    position: absolute;
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  [data-profile-collapse] {
+    display: none;
+  }
+  [data-profile-about][data-pinned] [data-profile-expand] {
+    display: none;
+  }
+  [data-profile-about][data-pinned] [data-profile-collapse] {
+    display: inline;
+  }
+</style>
+
+<script>
+  const DURATION = 420;
+  const EASING = 'cubic-bezier(.45, 0, .2, 1)';
+  const COLLAPSE_DELAY = 110;
+  const TEXT_DURATION = 200;
+  const TEXT_DELAY = 110;
+  const COLOR_DURATION = 140;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-profile-about]').forEach((root) => {
+    const toggle = root.querySelector<HTMLButtonElement>('[data-profile-toggle]');
+    const body = root.querySelector<HTMLElement>('[data-profile-body]');
+    if (!toggle || !body) return;
+
+    const words = [...body.querySelectorAll<HTMLElement>('[data-w]')];
+    // Position of each aside word within its paragraph, for the left-to-right stagger.
+    const order = new Map<HTMLElement, { i: number; n: number }>();
+    body.querySelectorAll<HTMLElement>('[data-profile-paragraph]').forEach((paragraph) => {
+      const hidden = [...paragraph.querySelectorAll<HTMLElement>('[data-w][data-h]')];
+      hidden.forEach((word, i) => order.set(word, { i, n: hidden.length }));
+    });
+    const overlay = document.createElement('div');
+    overlay.setAttribute('data-profile-ov', '');
+    overlay.setAttribute('aria-hidden', 'true');
+    body.appendChild(overlay);
+
+    let pinned = false;
+    let expanded = false;
+    let suppressPreview = false;
+
+    const position = (word: HTMLElement, origin: DOMRect) => {
+      const rect = word.getBoundingClientRect();
+      return { x: rect.left - origin.left, y: rect.top - origin.top };
+    };
+
+    // Positions of every word that is currently laid out, relative to the body.
+    const snapshot = () => {
+      const origin = body.getBoundingClientRect();
+      const map = new Map<HTMLElement, { x: number; y: number }>();
+      for (const word of words) {
+        if (word.getClientRects().length) map.set(word, position(word, origin));
+      }
+      return map;
+    };
+
+    const setExpanded = (next: boolean) => {
+      if (next === expanded) return;
+      expanded = next;
+      toggle.setAttribute('aria-expanded', String(next));
+
+      // First: measure before anything changes, so an interrupted glide continues from where it is.
+      const fromHeight = body.getBoundingClientRect().height;
+      const first = snapshot();
+
+      body.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
+      overlay.textContent = '';
+
+      // Last: flip the state and measure again.
+      if (next) root.setAttribute('data-open', '');
+      else root.removeAttribute('data-open');
+      if (reducedMotion) return;
+
+      const origin = body.getBoundingClientRect();
+      const toHeight = origin.height;
+      const glideDelay = next ? 0 : COLLAPSE_DELAY;
+
+      for (const word of words) {
+        const isAside = word.hasAttribute('data-h');
+
+        if (isAside) {
+          if (next) {
+            // Each word rises in a little after the previous one, left to right.
+            const { i, n } = order.get(word) ?? { i: 0, n: 1 };
+            const spread = Math.min(n * 16, 280);
+            const textDelay = TEXT_DELAY + spread * (i / n);
+            const color = getComputedStyle(word).backgroundColor;
+            word.animate(
+              [
+                { opacity: 0, transform: 'translateY(0.4em)' },
+                { opacity: 1, transform: 'none' },
+              ],
+              {
+                duration: TEXT_DURATION,
+                delay: textDelay,
+                easing: 'cubic-bezier(.2, .7, .3, 1)',
+                fill: 'backwards',
+              },
+            );
+            // Marker color lands only after its word is readable.
+            if (word.className) {
+              word.animate([{ backgroundColor: 'transparent' }, { backgroundColor: color }], {
+                duration: COLOR_DURATION,
+                delay: textDelay + TEXT_DURATION,
+                easing: 'ease-out',
+                fill: 'backwards',
+              });
+            }
+          } else {
+            // Now display:none, so fade a copy pinned at its old spot, before the glide starts.
+            const from = first.get(word);
+            if (!from) continue;
+            const ghost = document.createElement('span');
+            ghost.className = word.className;
+            ghost.textContent = word.textContent;
+            ghost.style.left = `${from.x}px`;
+            ghost.style.top = `${from.y}px`;
+            overlay.appendChild(ghost);
+            ghost.animate([{ opacity: 1 }, { opacity: 0 }], {
+              duration: 140,
+              easing: 'ease-out',
+              fill: 'forwards',
+            }).onfinish = () => ghost.remove();
+          }
+          continue;
+        }
+
+        const from = first.get(word);
+        if (!from) continue;
+        const to = position(word, origin);
+        const dx = from.x - to.x;
+        const dy = from.y - to.y;
+        if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) continue;
+        word.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], {
+          duration: DURATION,
+          delay: glideDelay,
+          easing: EASING,
+          fill: 'backwards',
+        });
+      }
+
+      if (Math.abs(toHeight - fromHeight) > 0.5) {
+        body.animate([{ height: `${fromHeight}px` }, { height: `${toHeight}px` }], {
+          duration: DURATION,
+          delay: glideDelay,
+          easing: EASING,
+          fill: 'backwards',
+        });
+      }
+    };
+
+    toggle.addEventListener('click', () => {
+      pinned = !pinned;
+      if (pinned) {
+        root.dataset.pinned = '';
+        suppressPreview = false;
+        setExpanded(true);
+      } else {
+        delete root.dataset.pinned;
+        suppressPreview = true;
+        setExpanded(false);
+      }
+    });
+
+    if (canHover) {
+      root.addEventListener('mouseenter', () => {
+        if (!pinned && !suppressPreview) setExpanded(true);
+      });
+      root.addEventListener('mouseleave', () => {
+        suppressPreview = false;
+        if (!pinned) setExpanded(false);
+      });
+    }
+
+    root.addEventListener('focusin', () => {
+      if (!pinned && !suppressPreview) setExpanded(true);
+    });
+    root.addEventListener('focusout', () => {
+      if (!pinned) setExpanded(false);
+    });
+  });
+</script>

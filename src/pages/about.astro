@@ -4,6 +4,7 @@ import ExperienceList from '@classic/common/ExperienceList.astro';
 import PrinciplesList from '@classic/common/PrinciplesList.astro';
 import PageHero from '@classic/common/PageHero.astro';
 import SectionHeading from '@classic/common/SectionHeading.astro';
+import ProfileAbout from '@/components/ProfileAbout.astro';
 import { profile } from '@/data/profile.ts';
 import { experience } from '@/data/experience.ts';
 import {
@@ -16,6 +17,7 @@ import {
 } from '@classic/nav/data.ts';
 import ClassicNav from '@classic/nav/ClassicNav.astro';
 import Link from '@classic/common/Link.astro';
+import { WORK_PAGE } from '@/data/sections.ts';
 ---
 
 <ClassicLayout
@@ -29,12 +31,14 @@ import Link from '@classic/common/Link.astro';
   <section id={DETAILS_SECTION_ID} class="section border-b border-ink/10 bg-paper/50">
     <div class="container-page grid gap-12 lg:grid-cols-4 lg:gap-x-0">
       <div class="max-w-xl lg:col-span-3">
-        <p class="meta-label text-xl font-semibold">Background</p>
-        <div class="mt-5 space-y-5 text-base leading-relaxed text-ink-2 sm:text-lg">
-          {profile.about?.map((paragraph) => (
-            <p>{paragraph}</p>
-          ))}
-        </div>
+        <ProfileAbout
+          title="Background"
+          titleClass="meta-label text-2xl font-semibold flex justify-between items-center"
+          paragraphs={profile.about ?? [profile.bio]}
+          class="space-y-4 text-base leading-relaxed text-ink-2 sm:text-lg"
+          asideClass="bg-wash"
+          buttonClass="btn btn-ghost"
+        />
 
         <p class="pt-10 meta-label text-lg font-semibold">
           Currently, <span class="text-ink-2 font-normal">{profile.currently}</span>
@@ -44,7 +48,7 @@ import Link from '@classic/common/Link.astro';
           <a href={`mailto:${profile.email}`} class="btn btn-primary">
             Email me <span aria-hidden="true">↗</span>
           </a>
-          <a href="/work" class="btn btn-ghost">
+          <a href={WORK_PAGE} class="btn btn-ghost">
             See the work <span aria-hidden="true">→</span>
           </a>
         </div>
