@@ -4,7 +4,7 @@
 
 @theme {
   /* Palette: Robb Owen's pale blue / navy / purple, toned down for a
-         developer portfolio. Purple is for rules and accents, never body copy. */
+           developer portfolio. Purple is for rules and accents, never body copy. */
   --color-page: #f4f9fc;
   --color-paper: #ffffff;
   --color-ink: #0f1b61;
@@ -23,7 +23,7 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
 
   /* One fluid size per level. Display is capped in cqw so the hero name
-         scales with its column, not the viewport. */
+           scales with its column, not the viewport. */
   --text-display: clamp(1.8rem, 10.5cqw, 6.5rem);
   --text-h1: clamp(2.4rem, 6vw, 4.25rem);
   --text-h2: clamp(1.85rem, 3.8vw, 3rem);
@@ -140,7 +140,7 @@
   }
 
   /* Junhyung-style four-column guide, visible behind the content on desktop.
-       Combine with .container-page in markup for the shared shell metrics. */
+         Combine with .container-page in markup for the shared shell metrics. */
   .grid-guide {
     position: fixed;
     inset: 0;
@@ -194,7 +194,7 @@
   }
 
   /* Structural labels: numbered sections, project type. Muted by default;
-       `text-purple` or another color utility can override it. */
+         `text-purple` or another color utility can override it. */
   .eyebrow {
     font-family: var(--font-mono), sans-serif;
     font-size: 0.8rem;
@@ -205,7 +205,7 @@
   }
 
   /* Sentence-case micro label, for places where the uppercase eyebrow shouted:
-       filter labels, counts, contact details. */
+         filter labels, counts, contact details. */
   .meta-label {
     font-size: 0.8rem;
     font-weight: 500;
@@ -271,7 +271,7 @@
   }
 
   /* Stack tags. Tinted rather than outlined, so they read as one object with
-       the row instead of a row of tiny boxes. */
+         the row instead of a row of tiny boxes. */
   .chip {
     border-radius: 2px;
     background-color: color-mix(in srgb, var(--color-cyan) 34%, transparent);
@@ -291,7 +291,7 @@
   }
 
   /* Outline type that fills in: reads hollow for a beat, then inks over. The
-       hollow state is too low-contrast to leave sitting there. */
+         hollow state is too low-contrast to leave sitting there. */
   @keyframes ink-fill {
     from {
       color: transparent;
@@ -365,7 +365,7 @@
   }
 
   /* Filter chips on /work. State comes from aria-pressed, so it still makes
-       sense to a screen reader and to anyone reading the markup. */
+         sense to a screen reader and to anyone reading the markup. */
   .filter-chip {
     border: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
     border-radius: 2px;
@@ -495,232 +495,5 @@
     animation: none;
     color: var(--color-ink);
     -webkit-text-stroke-width: 0;
-  }
-}
-
-@layer components {
-  /* Rendered Markdown write-up. The theme owns every layout decision here. */
-  .project-body {
-    max-width: 46rem;
-  }
-
-  .project-body > section {
-    display: flow-root;
-    scroll-margin-top: 6rem;
-    padding-block: 2.5rem;
-    border-top: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
-  }
-
-  .project-body > section:first-child {
-    padding-top: 0;
-    border-top: 0;
-  }
-
-  .project-body > section > h2 {
-    font-family: var(--font-display);
-    font-size: var(--text-h2);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-  }
-
-  .project-body h3 {
-    margin-top: 2rem;
-    font-family: var(--font-display);
-    font-size: 1.35rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-
-  .project-body p,
-  .project-body li {
-    color: var(--color-ink-2);
-    line-height: 1.75;
-  }
-
-  .project-body p {
-    margin-top: 1rem;
-  }
-
-  .project-body ul,
-  .project-body ol {
-    margin-top: 1rem;
-    padding-left: 1.25rem;
-  }
-
-  .project-body ul {
-    list-style: disc;
-  }
-
-  .project-body ol {
-    list-style: decimal;
-  }
-
-  .project-body li {
-    margin-top: 0.4rem;
-  }
-
-  .project-body a {
-    text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, var(--color-purple) 35%, transparent);
-    text-underline-offset: 3px;
-  }
-
-  .project-body a:hover {
-    color: var(--color-purple);
-  }
-
-  .project-body strong {
-    color: var(--color-ink);
-    font-weight: 700;
-  }
-
-  .project-body code {
-    font-family: var(--font-mono);
-    font-size: 0.875em;
-  }
-
-  .project-body pre {
-    margin-top: 1.25rem;
-    overflow-x: auto;
-    border: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
-    background: var(--color-paper);
-    padding: 1rem 1.25rem;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    line-height: 1.7;
-  }
-
-  .project-body blockquote {
-    margin-top: 1.25rem;
-    border-left: 2px solid var(--color-purple);
-    padding-left: 1.25rem;
-    color: var(--color-ink-2);
-  }
-
-  .project-body table {
-    width: 100%;
-    margin-top: 1.25rem;
-    border-collapse: collapse;
-    font-size: 0.85rem;
-  }
-
-  .project-body th,
-  .project-body td {
-    border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
-    padding: 0.5rem 0.75rem 0.5rem 0;
-    text-align: left;
-    vertical-align: top;
-  }
-
-  /* Media: a two-column read on desktop, one column on a phone. */
-  .project-body figure[data-side] {
-    width: var(--media-width, 42%);
-    margin-block: 1.5rem;
-  }
-
-  .project-body figure[data-side='right'] {
-    float: right;
-    margin-inline: 2rem 0;
-  }
-
-  .project-body figure[data-side='left'] {
-    float: left;
-    margin-inline: 0 2rem;
-  }
-
-  .project-body figure[data-side='above'],
-  .project-body figure[data-side='below'] {
-    float: none;
-    width: 100%;
-    margin-inline: 0;
-  }
-
-  .project-body figure img {
-    width: 100%;
-    height: auto;
-    border: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
-  }
-
-  .project-body figcaption {
-    margin-top: 0.5rem;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--color-muted-2);
-  }
-
-  .media-placeholder {
-    display: grid;
-    aspect-ratio: 16 / 10;
-    place-items: center;
-    border: 1px dashed color-mix(in srgb, var(--color-ink) 30%, transparent);
-    background: repeating-linear-gradient(
-      -45deg,
-      var(--color-wash),
-      var(--color-wash) 8px,
-      var(--color-paper) 8px,
-      var(--color-paper) 16px
-    );
-    padding: 1rem;
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    line-height: 1.5;
-    text-align: center;
-    color: var(--color-muted-2);
-  }
-
-  /* Decision cards. Each labelled field is its own block. */
-  .project-body .decision {
-    margin-block: 1.75rem;
-    border: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
-    border-left: 3px solid var(--color-purple);
-    background: var(--color-paper);
-    padding: 1.25rem 1.25rem 1rem;
-  }
-
-  .project-body .decision [data-field] {
-    margin-top: 0.9rem;
-  }
-
-  .project-body .decision [data-field] strong {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    font-weight: 400;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-  }
-
-  .project-body .decision [data-field='title'] strong {
-    font-family: var(--font-display);
-    font-size: 1.1rem;
-    letter-spacing: 0;
-    text-transform: none;
-    color: var(--color-ink);
-  }
-
-  /* Owner questions stay visible until answered. */
-  .project-body mark[data-owner-todo] {
-    background: #fdf3c8;
-    padding: 0.1em 0.35em;
-    font-family: var(--font-mono);
-    font-size: 0.72em;
-    color: var(--color-ink);
-    border-bottom: 1px dashed var(--color-muted);
-  }
-
-  /* Compact mode rule; the toggle is not shipped yet. */
-  .project-body[data-compact] [data-tier='extra']:not(strong) {
-    display: none;
-  }
-
-  @media (max-width: 720px) {
-    .project-body figure[data-side] {
-      float: none;
-      width: 100%;
-      margin-inline: 0;
-    }
   }
 }

@@ -1,0 +1,42 @@
+---
+import ClassicLayout from '@classic/ClassicLayout.astro';
+import ProjectHero from '@classic/project/ProjectHero.astro';
+import ProjectBody from '@classic/project/ProjectBody.astro';
+import ProjectNav from '@classic/project/ProjectNav.astro';
+import StickyToc from '@classic/project/StickyToc.astro';
+import { profile } from '@/data/profile.ts';
+import { projectPage, projectPages } from '@/lib/projects.ts';
+import { projectPageHref } from '@/data/sections.ts';
+
+export async function getStaticPaths() {
+  const pages = await projectPages();
+  return pages.map((page) => ({ params: { slug: page.project.slug } }));
+}
+
+const { project, sections, Content } = await projectPage(Astro.params.slug ?? '');
+const pages = await projectPages();
+const position = pages.findIndex((page) => page.project.slug === project.slug);
+const previous = pages[(position - 1 + pages.length) % pages.length].project;
+const next = pages[(position + 1) % pages.length].project;
+---
+
+<ClassicLayout
+  title={`${project.title} — ${profile.name}`}
+  description={`${project.title}: ${project.summary} ${project.role ?? ''}, ${project.startedAt ?? ''}.`}
+>
+  <article>
+    <ProjectHero project={project} />
+    <StickyToc sections={sections} />
+
+    <div class="container-page pt-10 pb-16 lg:pt-0">
+      <ProjectBody>
+        <Content />
+      </ProjectBody>
+    </div>
+
+    <ProjectNav
+      previous={{ title: previous.title, href: projectPageHref(previous.slug) }}
+      next={{ title: next.title, href: projectPageHref(next.slug) }}
+    />
+  </article>
+</ClassicLayout>

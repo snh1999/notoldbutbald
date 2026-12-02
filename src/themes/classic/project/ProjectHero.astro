@@ -1,0 +1,62 @@
+---
+import type { Project } from '@/data/types.ts';
+import ProjectMockup from '@classic/common/ProjectMockup.astro';
+import StatusBadge from '@classic/common/StatusBadge.astro';
+import HeroChip from './HeroChip.astro';
+import { WORK_PAGE } from '@/data/sections.ts';
+import Github from '@/components/Github.astro';
+import Link from '@classic/common/Link.astro';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { links } = project;
+---
+
+<header class="container-page pt-6 sm:pt-8">
+  <h1 class="sr-only">{project.title}</h1>
+
+  <div class="hero-rise relative">
+    <ProjectMockup slug={project.slug} />
+
+    <div class="absolute top-3 left-3 sm:top-5 sm:left-5">
+      <HeroChip href={WORK_PAGE}>
+        <span aria-hidden="true">←</span> All work
+      </HeroChip>
+    </div>
+
+    <div class="absolute top-3 right-3 flex gap-2 sm:top-5 sm:right-5">
+      <HeroChip>
+        <span class="[&>span]:text-sm">
+          <StatusBadge status={project.status} />
+        </span>
+      </HeroChip>
+      {project.startedAt && <HeroChip>{project.startedAt}</HeroChip>}
+    </div>
+  </div>
+
+  <div class="mt-8 grid gap-6 lg:grid-cols-4 lg:items-start">
+    <p class="text-lg leading-relaxed text-ink-2 lg:col-span-2">{project.summary}</p>
+    <ul class="flex flex-wrap gap-1.5" aria-label="Tech stack">
+      {project.stack.map((tech) => (
+        <li class="chip">{tech}</li>
+      ))}
+    </ul>
+
+    <div class="flex flex-wrap gap-3 lg:col-span-2 lg:justify-end">
+      {links.demo && (
+        <Link href={links.demo} label="Website" className="btn btn-primary hover:text-white px-6" external />
+      )}
+      {links.youtube && (
+        <Link href={links.youtube} label="Watch" className="btn btn-ghost" external />
+      )}
+      {links.repos?.map((repo) => (
+        <Link className="btn btn-ghost" label={repo.label} href={repo.url} external>
+          <Github class="size-7"/>
+        </Link>
+      ))}
+    </div>
+  </div>
+</header>

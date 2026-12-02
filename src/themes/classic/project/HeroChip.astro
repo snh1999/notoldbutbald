@@ -1,0 +1,21 @@
+---
+interface Props {
+  href?: string;
+  className?: string;
+}
+
+const { href, className } = Astro.props;
+const Tag = href ? 'a' : 'span';
+---
+
+<Tag
+  href={href}
+  class:list={[
+    className,
+    'inline-flex items-center gap-1.5 rounded-xs border border-ink/20',
+    'text-sm leading-tight font-medium text-ink backdrop-blur-sm',
+    href ? 'transition-colors hover:border-purple hover:text-purple bg-wash/40 px-3 py-1.5': 'opacity-80 bg-paper/70 px-1.5',
+  ]}
+>
+  <slot />
+</Tag>

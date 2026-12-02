@@ -82,7 +82,7 @@ export const projects: Project[] = [
     role: 'Solo developer',
   },
   {
-    slug: 'case-tracker',
+    slug: 'tailline',
     title: 'Tail line',
     summary:
       'A library of high-profile cases with timelines and news links, so they do not disappear after the viral moment.',
@@ -125,7 +125,7 @@ export const projects: Project[] = [
     summary:
       'Bug and project tracker with contributors, features and tickets, viewable as list, real-time Kanban or calendar. Backend built in 2023, frontend in 2025.',
     category: 'Web app',
-    tier: 'detailed',
+    tier: 'brief',
     context: 'personal',
     startedAt: '2025',
     stack: [

@@ -1,0 +1,217 @@
+---
+import type { ProjectSection } from '@/data/types.ts';
+
+interface Props {
+  sections: ProjectSection[];
+}
+
+const { sections } = Astro.props;
+---
+
+{sections.length > 0 && (
+  <nav class="toc-bar" aria-label="Contents" data-toc>
+    <div class="container-page">
+      <div class="relative">
+        <button
+          class="toc-step btn rounded-full"
+          type="button"
+          data-toc-step="-1"
+          aria-label="Previous sections"
+          disabled
+        >
+          <span aria-hidden="true">&lt;</span>
+        </button>
+
+        <ol class="toc-track text-ink-2" data-toc-track>
+          {sections.map((section, index) => (
+            <li class="toc-slot" data-toc-slot>
+              <a
+                href={`#${section.id}`}
+                class="group flex h-full items-baseline gap-3 px-3 py-3 transition-colors lg:px-4"
+              >
+                <span class="eyebrow text-purple">{String(index + 1).padStart(2, '0')}</span>
+                <span class="min-w-0 truncate font-medium transition-colors group-hover:text-purple">
+                  {section.title}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+
+        <button
+          class="toc-step btn rounded-full"
+          type="button"
+          data-toc-step="1"
+          aria-label="Next sections"
+        >
+          <span aria-hidden="true">&gt;</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+)}
+
+<style>
+  /* Floats under the header. Four equal slots, aligned to the page grid. */
+  .toc-bar {
+    position: sticky;
+    top: 4rem;
+    margin-block-start: 2.5rem;
+    z-index: 30;
+    border-block: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+    background: color-mix(in srgb, var(--color-page) 88%, transparent);
+    backdrop-filter: blur(12px);
+  }
+
+  .toc-track {
+    --toc-rule: color-mix(in srgb, var(--color-ink) 10%, transparent);
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 25%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    /* Rules painted on the element, so they hold still while slots page. */
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--toc-rule) 0 1px,
+      transparent 1px 25%
+    );
+  }
+
+  .toc-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .toc-slot {
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .toc-slot.is-active a {
+    color: var(--color-purple);
+  }
+
+  /* Round page buttons straddle the outer rules. */
+  .toc-step {
+    position: absolute;
+    top: 50%;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    justify-content: center;
+    font-family: var(--font-mono);
+    line-height: 1;
+    transform: translate(-50%, -50%);
+    background-color: var(--color-page);
+  }
+
+  .toc-step[data-toc-step='-1'] {
+    left: 0;
+  }
+
+  .toc-step[data-toc-step='1'] {
+    left: 100%;
+  }
+
+  .toc-step:hover:not(:disabled) {
+    border-color: var(--color-purple);
+    color: var(--color-purple);
+    transform: translate(-50%, -50%);
+  }
+
+  .toc-step:disabled {
+    opacity: 0.35;
+    cursor: default;
+    transform: translate(-50%, -50%);
+  }
+
+  @media (max-width: 1023px) {
+    .toc-bar {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Must match the four equal columns set on .toc-track.
+  const PER_PAGE = 4;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const motion = (): ScrollBehavior => (reduceMotion.matches ? 'auto' : 'smooth');
+
+  for (const bar of document.querySelectorAll<HTMLElement>('[data-toc]')) {
+    const track = bar.querySelector<HTMLElement>('[data-toc-track]');
+    const prev = bar.querySelector<HTMLButtonElement>('[data-toc-step="-1"]');
+    const next = bar.querySelector<HTMLButtonElement>('[data-toc-step="1"]');
+    const slots = Array.from(bar.querySelectorAll<HTMLElement>('[data-toc-slot]'));
+    if (!track || !prev || !next || slots.length === 0) continue;
+
+    const stride = () => track.clientWidth / PER_PAGE;
+    const lastStart = () => Math.max(0, slots.length - PER_PAGE);
+
+    const syncButtons = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      prev.disabled = track.scrollLeft <= 1;
+      next.disabled = track.scrollLeft >= max - 1;
+    };
+
+    prev.addEventListener('click', () =>
+      track.scrollBy({ left: -stride() * PER_PAGE, behavior: motion() }),
+    );
+    next.addEventListener('click', () =>
+      track.scrollBy({ left: stride() * PER_PAGE, behavior: motion() }),
+    );
+    track.addEventListener('scroll', syncButtons, { passive: true });
+    new ResizeObserver(syncButtons).observe(track);
+    syncButtons();
+
+    const targets = slots.flatMap((slot, index) => {
+      const link = slot.querySelector<HTMLAnchorElement>('a[href^="#"]');
+      const id = link?.getAttribute('href')?.slice(1);
+      const element = id ? document.getElementById(id) : null;
+      return link && element ? [{ slot, link, element, index }] : [];
+    });
+    if (targets.length === 0) continue;
+
+    let current: HTMLElement | null = null;
+    let frame = 0;
+
+    const setActive = ({ slot, link, index }: (typeof targets)[number]) => {
+      if (current === slot) return;
+      current = slot;
+
+      for (const other of slots) other.classList.remove('is-active');
+      for (const target of targets) target.link.removeAttribute('aria-current');
+      slot.classList.add('is-active');
+      link.setAttribute('aria-current', 'location');
+
+      // Hold the current section second-last, sliding only at either end.
+      const start = Math.min(Math.max(index - 2, 0), lastStart());
+      track.scrollTo({ left: start * stride(), behavior: motion() });
+    };
+
+    // Header (4rem) plus the bar itself: the section under both is the current one.
+    const update = () => {
+      frame = 0;
+      let active = targets[0];
+      for (const target of targets) {
+        if (target.element.getBoundingClientRect().top <= 140) active = target;
+      }
+      setActive(active);
+    };
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    update();
+  }
+</script>

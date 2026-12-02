@@ -136,37 +136,47 @@ const { class: className } = Astro.props;
     </g>
 
     <g id="laptop">
-      <path
-        fill="#FFFFFF"
-        stroke="none"
-        d="M 85 278 L 235 278 Q 243 278 243 286 L 243 382 L 77 382 L 77 286 Q 77 278 85 278 Z"
-      />
-
-      <path
-        fill="#B3E8F6"
-        stroke="none"
-        d="M 89 283 L 235 283 Q 241 283 241 289 L 241 380 L 83 380 L 83 289 Q 83 283 89 283 Z"
-      />
-
-      <g stroke="#7013E6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <g data-avatar-lid>
         <path
-          stroke-width="3.2"
+          fill="#FFFFFF"
+          stroke="none"
           d="M 85 278 L 235 278 Q 243 278 243 286 L 243 382 L 77 382 L 77 286 Q 77 278 85 278 Z"
         />
 
-        <line stroke-width="3" x1="72" y1="294" x2="77" y2="294" />
-        <line stroke-width="3" x1="243" y1="294" x2="248" y2="294" />
+        <path
+          fill="#B3E8F6"
+          stroke="none"
+          d="M 89 283 L 235 283 Q 241 283 241 289 L 241 380 L 83 380 L 83 289 Q 83 283 89 283 Z"
+        />
 
-        <line stroke-width="4.2" x1="63" y1="382" x2="257" y2="382" />
+        <g stroke="#7013E6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path
+            stroke-width="3.2"
+            d="M 85 278 L 235 278 Q 243 278 243 286 L 243 382 L 77 382 L 77 286 Q 77 278 85 278 Z"
+          />
+
+          <line stroke-width="3" x1="72" y1="294" x2="77" y2="294" />
+          <line stroke-width="3" x1="243" y1="294" x2="248" y2="294" />
+        </g>
+
+        <g fill="#7013E6" stroke="none">
+          <polygon points="145,317 148,314 157.5,323.5 154.5,326.5" />
+
+          <polygon points="175,317 172,314 162.5,323.5 165.5,326.5" />
+
+          <rect x="158" y="330" width="4" height="14" rx="0.6" />
+        </g>
       </g>
 
-      <g fill="#7013E6" stroke="none">
-        <polygon points="145,317 148,314 157.5,323.5 154.5,326.5" />
-
-        <polygon points="175,317 172,314 162.5,323.5 165.5,326.5" />
-
-        <rect x="158" y="330" width="4" height="14" rx="0.6" />
-      </g>
+      <line
+        stroke="#7013E6"
+        stroke-linecap="round"
+        stroke-width="4.2"
+        x1="63"
+        y1="382"
+        x2="257"
+        y2="382"
+      />
     </g>
   </g>
 </svg>
@@ -176,8 +186,21 @@ const { class: className } = Astro.props;
     transition: transform 140ms linear;
   }
 
+  /* Lid tips back on its hinge while the visitor moves the pointer. */
+  [data-avatar-lid] {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transition: transform 220ms cubic-bezier(0.3, 0, 0.2, 1);
+  }
+
+  [data-avatar][data-shut] [data-avatar-lid] {
+    transform: scaleY(0.8);
+    transition-duration: 160ms;
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    [data-avatar-eye] {
+    [data-avatar-eye],
+    [data-avatar-lid] {
       transition: none;
     }
   }
@@ -186,7 +209,7 @@ const { class: className } = Astro.props;
 <script>
   const MAX_X = 6;
   const MAX_Y = 3.5;
-  const IDLE = 1200;
+  const IDLE = 400;
 
   const canTrack =
     window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
@@ -204,12 +227,20 @@ const { class: className } = Astro.props;
         for (const eye of eyes) eye.style.transform = `translate(${x}px, ${y}px)`;
       };
 
-      // Resting gaze: down at the laptop.
-      look(0, 2);
+      // Back at work: lid open, gaze resting on the screen.
+      const work = () => {
+        svg.toggleAttribute('data-shut', false);
+        look(0, 2);
+      };
+
+      work();
 
       window.addEventListener(
         'pointermove',
         (event) => {
+          // Distracted: the lid tips back, the eyes follow the cursor.
+          svg.toggleAttribute('data-shut', true);
+
           const box = svg.getBoundingClientRect();
           const dx = event.clientX - (box.left + box.width / 2);
           const dy = event.clientY - (box.top + box.height * 0.43);
@@ -221,7 +252,7 @@ const { class: className } = Astro.props;
           );
 
           clearTimeout(idle);
-          idle = window.setTimeout(() => look(0, 2), IDLE);
+          idle = window.setTimeout(work, IDLE);
         },
         { passive: true },
       );

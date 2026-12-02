@@ -1,0 +1,376 @@
+<div class="project-body">
+  <slot />
+</div>
+
+<style is:global>
+  .project-body {
+    max-width: none;
+  }
+
+  /* Sections: no dividers. Every second one gets a 60% wash, so the page grid shows through. */
+  .project-body > section {
+    position: relative;
+    isolation: isolate;
+    display: flow-root;
+    scroll-margin-top: 8rem;
+    padding-block: 4rem;
+  }
+
+  .project-body > section:first-child {
+    padding-top: 2rem;
+  }
+
+  .project-body > section:nth-child(even)::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: 50%;
+    z-index: -1;
+    width: 100vw;
+    transform: translateX(-50%);
+    background: color-mix(in srgb, var(--color-wash) 60%, transparent);
+  }
+
+  .project-body > section > h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .project-body h3 {
+    margin-top: 2rem;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .project-body p,
+  .project-body li {
+    color: var(--color-ink-2);
+    line-height: 1.75;
+  }
+
+  .project-body p {
+    margin-top: 1rem;
+  }
+
+  .project-body ul,
+  .project-body ol {
+    margin-top: 1rem;
+    padding-left: 1.25rem;
+  }
+
+  .project-body ul {
+    list-style: disc;
+  }
+
+  .project-body ol {
+    list-style: decimal;
+  }
+
+  .project-body li {
+    margin-top: 0.4rem;
+  }
+
+  .project-body li > ul,
+  .project-body li > ol {
+    margin-top: 0.4rem;
+  }
+
+  .project-body a {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--color-purple) 35%, transparent);
+    text-underline-offset: 3px;
+  }
+
+  .project-body a:hover {
+    color: var(--color-purple);
+  }
+
+  .project-body strong {
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+
+  .project-body code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+  }
+
+  .project-body pre {
+    margin-top: 1.25rem;
+    overflow-x: auto;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+    background: var(--color-paper);
+    padding: 1rem 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.7;
+  }
+
+  .project-body blockquote {
+    margin-top: 1.25rem;
+    border-left: 2px solid var(--color-purple);
+    padding-left: 1.25rem;
+    color: var(--color-ink-2);
+  }
+
+  .project-body table {
+    width: 100%;
+    margin-top: 1.25rem;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+
+  .project-body th,
+  .project-body td {
+    border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+    padding: 0.5rem 0.75rem 0.5rem 0;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  /* Media. */
+  .project-body figure[data-side] {
+    width: var(--media-width, 42%);
+    margin-block: 1.5rem;
+  }
+
+  .project-body figure[data-side='right'] {
+    float: right;
+    margin-inline: 2rem 0;
+  }
+
+  .project-body figure[data-side='left'] {
+    float: left;
+    margin-inline: 0 2rem;
+  }
+
+  .project-body figure[data-side='above'],
+  .project-body figure[data-side='below'] {
+    float: none;
+    width: 100%;
+    margin-inline: 0;
+  }
+
+  .project-body figure img {
+    width: 100%;
+    height: auto;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
+    background: var(--color-paper);
+  }
+
+  .project-body figcaption {
+    margin-top: 0.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--color-muted-2);
+    text-align: right;
+  }
+
+  .media-placeholder {
+    display: grid;
+    aspect-ratio: 16 / 10;
+    place-items: center;
+    border: 1px dashed color-mix(in srgb, var(--color-ink) 30%, transparent);
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--color-wash),
+      var(--color-wash) 8px,
+      var(--color-paper) 8px,
+      var(--color-paper) 16px
+    );
+    padding: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--color-muted-2);
+  }
+
+  /* Decision record: accordion cards. The summary is the visible row. */
+  .project-body .decision {
+    clear: both;
+    margin-top: 1.75rem;
+  }
+
+  .project-body .decision > details {
+    border: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, var(--color-paper) 20%, transparent);
+    overflow: clip;
+  }
+
+  .project-body .decision summary {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 0.75rem;
+    align-items: start;
+    padding: 1.25rem 1.5rem;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .project-body .decision summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .project-body .decision summary:hover {
+    background: color-mix(in srgb, var(--color-ink) 3%, transparent);
+  }
+
+  .project-body .decision summary:focus-visible {
+    outline: 2px solid var(--color-purple);
+    outline-offset: -2px;
+  }
+
+  .project-body .decision summary::before {
+    content: '';
+    grid-row: 1;
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-top: 0.5rem;
+    border-right: 1.5px solid var(--color-muted-2);
+    border-bottom: 1.5px solid var(--color-muted-2);
+    transform: rotate(-45deg);
+    transition: transform 120ms ease;
+  }
+
+  .project-body .decision details[open] summary::before {
+    transform: rotate(45deg);
+  }
+
+  .project-body .decision [data-field='title'] {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+
+  .project-body .decision [data-field='status'] {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    margin: 0;
+    border: 1px solid color-mix(in srgb, var(--color-muted) 25%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-muted) 8%, transparent);
+    padding: 0.1rem 0.65rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    line-height: 1.6;
+    text-transform: capitalize;
+    color: var(--color-muted);
+  }
+
+  .project-body .decision [data-field='decision'] {
+    grid-column: 2 / -1;
+    margin: 0.5rem 0 0;
+    font-size: 1.02rem;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--color-ink);
+  }
+
+  /* Field labels are noise in the header row; body labels stay. */
+  .project-body .decision summary [data-field] > strong:first-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .project-body .decision .decision-body {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem 2rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+    padding: 1.25rem 1.5rem 1.5rem;
+  }
+
+  .project-body .decision .decision-body [data-field] {
+    margin: 0;
+  }
+
+  .project-body .decision .decision-body [data-field] > strong:first-child {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--color-muted-2);
+  }
+
+  .project-body .decision .decision-body ul {
+    margin-top: 0.4rem;
+    padding-left: 1.1rem;
+    font-size: 0.9rem;
+  }
+
+  .project-body .decision .decision-body li {
+    margin-top: 0.3rem;
+  }
+
+  .project-body .decision [data-field='context'] {
+    font-size: 0.95rem;
+    color: var(--color-muted-2);
+  }
+
+  .project-body .decision [data-field='alternatives'] {
+    font-size: 0.92rem;
+    color: var(--color-muted-2);
+  }
+
+  .project-body .decision [data-field='consequences'] {
+    color: var(--color-ink-2);
+  }
+
+  .project-body .decision > figure {
+    float: none;
+    width: 100%;
+    margin: 1rem 0 0;
+  }
+
+  @media (max-width: 860px) {
+    .project-body .decision .decision-body {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Owner questions stay visible until answered. */
+  .project-body mark[data-owner-todo] {
+    background: #fdf3c8;
+    padding: 0.1em 0.35em;
+    font-family: var(--font-mono);
+    font-size: 0.72em;
+    color: var(--color-ink);
+    border-bottom: 1px dashed var(--color-muted);
+  }
+
+  /* Compact mode rule; the toggle is not shipped yet. */
+  .project-body[data-compact] [data-tier='extra']:not(strong) {
+    display: none;
+  }
+
+  @media (max-width: 720px) {
+    .project-body figure[data-side] {
+      float: none;
+      width: 100%;
+      margin-inline: 0;
+    }
+  }
+</style>

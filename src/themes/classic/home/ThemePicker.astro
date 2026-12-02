@@ -19,13 +19,12 @@ const isClassic = (t: Theme) => t.id === CLASSIC_THEME_ID;
       <div class="mt-2 grid grid-cols-1 gap-px border border-ink/10 bg-paper/20 sm:grid-cols-2">
         {available.map((t) => (
           <a
-            {...(isClassic(t)
-              ? { 'aria-current': 'page' }
-              : { href: t.basePath, 'data-astro-prefetch': true })}
+            href={t.basePath}
+            {...(isClassic(t) ? { 'aria-current': 'page' } : { 'data-astro-prefetch': true })}
             data-theme-id={t.id}
             class:list={[
               'group flex flex-col items-start gap-1 px-5 py-3 transition-colors',
-              isClassic(t) ? 'cursor-not-allowed opacity-70' : 'hover:bg-wash/60',
+              isClassic(t) ? 'bg-wash/40' : 'hover:bg-wash/60',
             ]}
           >
             <span class="flex w-full items-baseline justify-between gap-3">
