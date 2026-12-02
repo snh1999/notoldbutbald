@@ -1,6 +1,6 @@
 ---
 import type { Project } from '@/data/types';
-import ProjectArt from './ProjectArt.astro';
+import ProjectMockup from '@classic/common/ProjectMockup.astro';
 import { bookProjectPageHref } from '@/data/sections.ts';
 
 interface Props {
@@ -47,7 +47,7 @@ const Row = href ? 'a' : 'div';
       <span class:list={['tape w-max px-1', statusLabels[project.status].color]}>
         {statusLabels[project.status].label}
       </span>
-      <ProjectArt slug={project.slug} />
+      <ProjectMockup slug={project.slug} />
     </span>
   </Row>
 </li>
