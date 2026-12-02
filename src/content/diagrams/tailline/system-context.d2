@@ -1,0 +1,58 @@
+vars: {
+  project: Tail Line
+  d2-config: {
+    layout-engine: elk
+    pad: 12
+  }
+}
+classes: {
+  web:  { style: { fill: "#E6F1FB"; stroke: "#185FA5"; font-color: "#0C447C"; border-radius: 6; font-size: 15 } }
+  app:  { style: { fill: "#E1F5EE"; stroke: "#0F6E56"; font-color: "#085041"; border-radius: 6; font-size: 15 } }
+  warn: { style: { fill: "#FAEEDA"; stroke: "#854F0B"; font-color: "#633806"; border-radius: 6; font-size: 15 } }
+  plan: { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#444441"; stroke-dash: 4; border-radius: 6; font-size: 15 } }
+  box:  { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#2C2C2A"; border-radius: 6; font-size: 15 } }
+  bad:  { style: { fill: "#FAECE7"; stroke: "#993C1D"; font-color: "#712B13"; border-radius: 6; font-size: 15 } }
+  grp:  { style: { fill: "#F7F6F2"; stroke: "#B4B2A9"; font-size: 14; font-color: "#2C2C2A"; border-radius: 8 } }
+  gap:  { label: ""; style: { opacity: 0 } }
+  dash: { style: { stroke-dash: 4 } }
+}
+grid-rows: 3
+grid-columns: 1
+grid-gap: 45
+
+people: "People" {
+  class: grp
+  label.near: top-right
+  grid-rows: 1
+  grid-columns: 4
+  grid-gap: 12
+  reader: "Reader\n(anonymous)\nreads Case pages" { class: web }
+  follower: "Follower\nfollows Cases,\nreads daily digest" { class: web }
+  contributor: "Contributor\nsubmits Updates,\nRevisions, reports" { class: web }
+  admin: "Admin (owner)\napproves, merges,\nmanages Outlets" { class: web }
+}
+
+system: "${project}\nfollow Cases to their outcome\nwith sourced, fact-only updates" { class: warn; style.bold: true }
+
+ext: "External services" {
+  class: grp
+  label.near: top-right
+  grid-rows: 1
+  grid-columns: 5
+  grid-gap: 12
+  outlets: "Trusted news\nOutlets\n(linked, not\ncopied)" { class: box }
+  google: "Google\nsign-in\n(OAuth)" { class: box }
+  resend: "Resend\n(verification\nemail)" { class: box }
+  turnstile: "Cloudflare\nTurnstile\n(captcha)" { class: box }
+  fc: "Fact-checkers\n(Phase 2)\nlinks only" { class: plan; style.opacity: 0.7 }
+}
+
+people.reader -> system
+people.follower -> system
+people.contributor -> system
+people.admin -> system
+system -> ext.outlets
+system -> ext.google
+system -> ext.resend
+system -> ext.turnstile
+system -> ext.fc { class: dash }

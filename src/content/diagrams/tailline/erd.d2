@@ -1,0 +1,65 @@
+vars: {
+  project: Tail Line
+  d2-config: {
+    layout-engine: elk
+    pad: 12
+  }
+}
+classes: {
+  web:  { style: { fill: "#E6F1FB"; stroke: "#185FA5"; font-color: "#0C447C"; border-radius: 6; font-size: 15 } }
+  app:  { style: { fill: "#E1F5EE"; stroke: "#0F6E56"; font-color: "#085041"; border-radius: 6; font-size: 15 } }
+  warn: { style: { fill: "#FAEEDA"; stroke: "#854F0B"; font-color: "#633806"; border-radius: 6; font-size: 15 } }
+  plan: { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#444441"; stroke-dash: 4; border-radius: 6; font-size: 15 } }
+  box:  { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#2C2C2A"; border-radius: 6; font-size: 15 } }
+  bad:  { style: { fill: "#FAECE7"; stroke: "#993C1D"; font-color: "#712B13"; border-radius: 6; font-size: 15 } }
+  grp:  { style: { fill: "#F7F6F2"; stroke: "#B4B2A9"; font-size: 14; font-color: "#2C2C2A"; border-radius: 8 } }
+  gap:  { label: ""; style: { opacity: 0 } }
+  dash: { style: { stroke-dash: 4 } }
+}
+grid-rows: 5
+grid-columns: 4
+grid-gap:25
+
+likes: { shape: sql_table; user_id: fk; target_type: text; "...": "" }
+feedback: { shape: sql_table; id: pk; reporter_id: fk; type: text; "...": "" }
+follows: { shape: sql_table; user_id: fk; case_id: fk }
+keyword_rules: { shape: sql_table; pattern: text; "...": "" }
+
+audit_log: { shape: sql_table; id: pk; actor_id: fk; "...": "" }
+user: { shape: sql_table; id: pk; role: "user|admin"; "...": "" }
+cases: { shape: sql_table; id: pk; status: text; created_by: fk; "...": "" }
+summary_revisions: { shape: sql_table; id: pk; case_id: fk; author_id: fk; "...": "" }
+
+
+notifications: { shape: sql_table; id: pk; user_id: fk; update_id: fk; edition_id: fk }
+updates: { shape: sql_table; id: pk; case_id: fk; author_id: fk; edition_id: fk; "...": "" }
+update_sources: { shape: sql_table; update_id: fk; source_id: fk }
+sources: { shape: sql_table; id: pk; outlet_id: fk; "...": "" }
+
+
+
+editions: { shape: sql_table; id: pk; status: text; "...": "" }
+g2: "" { class: gap }
+config: { shape: sql_table; key: pk; value: jsonb }
+outlets: { shape: sql_table; id: pk; name: text; "...": "" }
+
+
+
+
+likes -> user
+feedback -> user
+audit_log -> user
+follows -> user
+follows -> cases
+cases -> user
+cases -> summary_revisions
+summary_revisions -> cases
+notifications -> user
+notifications -> updates
+notifications -> editions
+updates -> user
+updates -> cases
+updates -> editions
+update_sources -> updates
+update_sources -> sources
+sources -> outlets

@@ -1,0 +1,37 @@
+vars: {
+  project: Tail Line
+  d2-config: {
+    layout-engine: elk
+    pad: 12
+  }
+}
+classes: {
+  web:  { style: { fill: "#E6F1FB"; stroke: "#185FA5"; font-color: "#0C447C"; border-radius: 6; font-size: 15 } }
+  app:  { style: { fill: "#E1F5EE"; stroke: "#0F6E56"; font-color: "#085041"; border-radius: 6; font-size: 15 } }
+  warn: { style: { fill: "#FAEEDA"; stroke: "#854F0B"; font-color: "#633806"; border-radius: 6; font-size: 15 } }
+  plan: { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#444441"; stroke-dash: 4; border-radius: 6; font-size: 15 } }
+  box:  { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#2C2C2A"; border-radius: 6; font-size: 15 } }
+  bad:  { style: { fill: "#FAECE7"; stroke: "#993C1D"; font-color: "#712B13"; border-radius: 6; font-size: 15 } }
+  grp:  { style: { fill: "#F7F6F2"; stroke: "#B4B2A9"; font-size: 14; font-color: "#2C2C2A"; border-radius: 8 } }
+  decision: { shape: diamond; style: { fill: "#FAEEDA"; stroke: "#854F0B"; font-color: "#633806"; font-size: 15 } }
+  gap:  { label: ""; style: { opacity: 0 } }
+  dash: { style: { stroke-dash: 4 } }
+}
+grid-rows: 2
+grid-columns: 3
+horizontal-gap: 60
+vertical-gap: 40
+
+start: "New Case" { class: box }
+open: "Open\nfollowable,\ncollecting Updates" { class: app }
+g1: "" { class: gap }
+hidden: "Hidden new Case\n or taken down" { class: bad }
+settled: "Settled\nfinal outcome \n(Editorial optional)" { class: decision }
+merged: "Merged\nURL redirects to\nthe older Case" { class: plan }
+
+
+start -> hidden: "first Update" { style.font-size: 10 }
+hidden <-> open: "approved / restored\ntakedown" { style.font-size: 10 }
+open -> merged: "admin merges\nduplicate" { style.font-size: 10 }
+open <-> settled: "outcome reported reopened" { style.font-size: 10 }
+settled -> hidden: "takedown" { style.font-size: 10 }

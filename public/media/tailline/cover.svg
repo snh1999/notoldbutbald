@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="228.4 106 743.1 418">
+  
+  <a href="#" target="_blank">
+    <defs>
+      <style>
+        900&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,400&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap');
+      </style>
+    </defs>
+
+    <g transform="translate(600, 315)">
+      
+      <path d="M -315 -168 L -285 -174 L -245 -167 L -200 -175 L -150 -168 L -95 -176 L -40 -168 L 15 -175 L 75 -167 L 130 -175 L 185 -168 L 240 -174 L 285 -167 L 315 -171
+               L 315 168 L 282 174 L 235 167 L 180 175 L 125 168 L 65 176 L 10 168 L -50 175 L -110 167 L -170 175 L -225 168 L -275 174 L -315 169 Z" fill="#171614" stroke="#e7e2d8" stroke-opacity="0.35" stroke-width="1.5" />
+
+      
+      <text x="0" y="-122" text-anchor="middle" fill="#f3efe6" font-family="&#39;Playfair Display&#39;, Georgia, serif" font-size="38" font-weight="900" letter-spacing="2.5">TAIL LINE</text>
+      <text x="-288" y="-102" fill="#a8a29e" font-family="&#39;IBM Plex Mono&#39;, monospace" font-size="9" letter-spacing="1.4">VOL. 01 • DAILY EDITION</text>
+      <text x="288" y="-102" text-anchor="end" fill="#ef4444" font-family="&#39;IBM Plex Mono&#39;, monospace" font-size="9" font-weight="600" letter-spacing="1.4">EN / BN • SOURCED</text>
+
+      <line x1="-288" y1="-92" x2="288" y2="-92" stroke="#e7e2d8" stroke-opacity="0.5" stroke-width="1.8" />
+
+      
+      <line x1="0" y1="-80" x2="0" y2="148" stroke="#e7e2d8" stroke-opacity="0.22" stroke-width="1" />
+
+      
+      <text x="-288" y="-60" fill="#f3efe6" font-family="&#39;Playfair Display&#39;, Georgia, serif" font-size="19" font-weight="800">What happened after</text>
+      <text x="-288" y="-38" fill="#f3efe6" font-family="&#39;Playfair Display&#39;, Georgia, serif" font-size="19" font-weight="800">the cameras moved on</text>
+
+      <rect x="-288" y="-18" width="268" height="7" rx="1.5" fill="#e7e2d8" fill-opacity="0.4" />
+      <rect x="-288" y="-4" width="252" height="7" rx="1.5" fill="#e7e2d8" fill-opacity="0.4" />
+      <rect x="-288" y="10" width="260" height="7" rx="1.5" fill="#e7e2d8" fill-opacity="0.4" />
+      <rect x="-288" y="24" width="210" height="7" rx="1.5" fill="#e7e2d8" fill-opacity="0.3" />
+
+      
+      <rect x="-288" y="54" width="176" height="32" fill="none" stroke="#ef4444" stroke-opacity="0.7" stroke-width="1.4" transform="rotate(-1.5 -200 70)" />
+      <text x="-200" y="74" text-anchor="middle" fill="#ef4444" font-family="&#39;IBM Plex Mono&#39;, monospace" font-size="10" font-weight="600" letter-spacing="1.5" transform="rotate(-1.5 -200 70)">BUILDING IN PUBLIC</text>
+
+      <text x="-288" y="116" fill="#a8a29e" font-family="&#39;IBM Plex Mono&#39;, monospace" font-size="9" letter-spacing="1.2">SOLO DEV • AGENT PM/QA/REV</text>
+      <text x="-288" y="134" fill="#78716c" font-family="&#39;IBM Plex Mono&#39;, monospace" font-size="9" letter-spacing="1.2">NO COMMENTS • NO OP-EDS</text>
+
+      
+      <text x="22" y="-60" fill="#ef4444" font-family="&#39;IBM Plex Mono&#39;, monospace" font-size="9.5" font-weight="600" letter-spacing="1.5">CASE LEDGER</text>
+
+      <text x="22" y="-34" fill="#e7e2d8" font-family="&#39;IBM Plex Mono&#39;, monospace" font-size="9.5" font-weight="600">CASE • NEUTRAL SUMMARY</text>
+      <rect x="22" y="-24" width="266" height="6.5" rx="1.5" fill="#e7e2d8" fill-opacity="0.45" />
+      <rect x="22" y="-12" width="220" height="6.5" rx="1.5" fill="#e7e2d8" fill-opacity="0.3" />
+
+      <text x="22" y="16" fill="#e7e2d8" font-family="&#39;IBM Plex Mono&#39;, monospace" font-size="9.5" font-weight="600">UPDATES • TRUSTED OUTLETS</text>
+      <rect x="22" y="26" width="266" height="6.5" rx="1.5" fill="#e7e2d8" fill-opacity="0.45" />
+      <rect x="22" y="38" width="240" height="6.5" rx="1.5" fill="#e7e2d8" fill-opacity="0.3" />
+
+      <text x="22" y="68" fill="#e7e2d8" font-family="&#39;IBM Plex Mono&#39;, monospace" font-size="9.5" font-weight="600">DEDUPED • DAILY EDITION</text>
+      <rect x="22" y="78" width="266" height="6.5" rx="1.5" fill="#e7e2d8" fill-opacity="0.45" />
+      <rect x="22" y="90" width="195" height="6.5" rx="1.5" fill="#e7e2d8" fill-opacity="0.3" />
+
+      <text x="22" y="126" fill="#a8a29e" font-family="&#39;Newsreader&#39;, Georgia, serif" font-style="italic" font-size="13.5">Read once a day, with sources.</text>
+    </g>
+  </a>
+</svg>

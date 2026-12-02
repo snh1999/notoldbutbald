@@ -1,0 +1,47 @@
+vars: {
+  project: Tail Line
+  d2-config: {
+    layout-engine: elk
+    pad: 12
+  }
+}
+classes: {
+  web:  { style: { fill: "#E6F1FB"; stroke: "#185FA5"; font-color: "#0C447C"; border-radius: 6; font-size: 15 } }
+  app:  { style: { fill: "#E1F5EE"; stroke: "#0F6E56"; font-color: "#085041"; border-radius: 6; font-size: 15 } }
+  warn: { style: { fill: "#FAEEDA"; stroke: "#854F0B"; font-color: "#633806"; border-radius: 6; font-size: 15 } }
+  plan: { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#444441"; stroke-dash: 4; border-radius: 6; font-size: 15 } }
+  box:  { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#2C2C2A"; border-radius: 6; font-size: 15 } }
+  bad:  { style: { fill: "#FAECE7"; stroke: "#993C1D"; font-color: "#712B13"; border-radius: 6; font-size: 15 } }
+  grp:  { style: { fill: "#F7F6F2"; stroke: "#B4B2A9"; font-size: 14; font-color: "#2C2C2A"; border-radius: 8 } }
+  gap:  { label: ""; style: { opacity: 0 } }
+  dash: { style: { stroke-dash: 4 } }
+  decision: { shape: diamond; style: { fill: "#FAEEDA"; stroke: "#854F0B"; font-color: "#633806"; font-size: 15 } }
+  term:     { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#2C2C2A"; border-radius: 24; font-size: 15 } }
+}
+grid-rows: 5
+grid-columns: 3
+horizontal-gap: 40
+vertical-gap: 30
+
+start: "User wants\nto add news" { class: term }
+search: "Search by title or keywords\n(trigram, English + Bangla)" { class: web }
+append: "Append an Update\n(see submitting\nan Update)" { class: app; style.border-radius: 24 }
+confirm: "Confirm\nno match" { class: web }
+match: "Matching Case\nfound?" { class: decision }
+pick: "Pick the\nmatching Case" { class: web }
+create: "Create Case\nhidden until first\nUpdate is approved" { class: web }
+g4: "" { class: gap }
+dups: "Duplicate Cases\nalready exist?" { class: decision }
+first: "Submit first\nUpdate" { class: app; style.border-radius: 24 }
+g5: "" { class: gap }
+report: "Report duplicate\n(admin merges later)" { class: web; style.border-radius: 24 }
+
+start -> search
+search -> match
+match -> pick: yes { style.font-size: 11 }
+match -> confirm: no { style.font-size: 11 }
+pick -> append
+pick -> dups
+dups -> report: yes { style.font-size: 11 }
+confirm -> create
+create -> first

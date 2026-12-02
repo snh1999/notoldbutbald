@@ -1,0 +1,82 @@
+vars: {
+  project: Tail Line
+  d2-config: {
+    layout-engine: elk
+    pad: 12
+  }
+}
+classes: {
+  web:  { style: { fill: "#E6F1FB"; stroke: "#185FA5"; font-color: "#0C447C"; border-radius: 6; font-size: 15 } }
+  app:  { style: { fill: "#E1F5EE"; stroke: "#0F6E56"; font-color: "#085041"; border-radius: 6; font-size: 15 } }
+  warn: { style: { fill: "#FAEEDA"; stroke: "#854F0B"; font-color: "#633806"; border-radius: 6; font-size: 15 } }
+  plan: { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#444441"; stroke-dash: 4; border-radius: 6; font-size: 15 } }
+  box:  { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#2C2C2A"; border-radius: 6; font-size: 15 } }
+  bad:  { style: { fill: "#FAECE7"; stroke: "#993C1D"; font-color: "#712B13"; border-radius: 6; font-size: 15 } }
+  grp:  { style: { fill: "#F7F6F2"; stroke: "#B4B2A9"; font-size: 14; font-color: "#2C2C2A"; border-radius: 8 } }
+  gap:  { label: ""; style: { opacity: 0 } }
+  dash: { style: { stroke-dash: 4 } }
+}
+grid-rows: 2
+grid-columns: 3
+grid-gap: 16
+
+discover: "Discover" {
+  class: grp
+  label.near: top-right
+  grid-columns: 1
+  grid-gap: 8
+  s1: "Read a Case" { class: web }
+  s2: "Search Cases (trigram)" { class: web }
+  s3: "Share a link" { class: web }
+  s4: "Multilingual search" { class: plan }
+}
+contribute: "Contribute" {
+  class: grp
+  label.near: top-right
+  grid-columns: 1
+  grid-gap: 8
+  s1: "Submit an Update" { class: web }
+  s2: "Search before create" { class: web }
+  s3: "Propose a Revision" { class: web }
+  s4: "Notes with Sources" { class: plan }
+}
+moderate: "Moderate" {
+  class: grp
+  label.near: top-right
+  grid-columns: 1
+  grid-gap: 8
+  s1: "Admin queue" { class: web }
+  s2: "Reports + threshold" { class: web }
+  s3: "Takedowns" { class: web }
+  s4: "AI fallback, trust score" { class: plan }
+}
+follow: "Follow and read" {
+  class: grp
+  label.near: top-right
+  grid-columns: 1
+  grid-gap: 8
+  s1: "Follow a Case" { class: web; width: 190 }
+  s2: "Daily digest" { class: web }
+  s3: "Web push" { class: plan }
+  s4: "Mobile app" { class: plan }
+}
+publish: "Publish" {
+  class: grp
+  label.near: top-right
+  grid-columns: 1
+  grid-gap: 8
+  s1: "Daily Edition" { class: web }
+  s2: "Editorials" { class: web }
+  s3: "Up to 4 Editions/day" { class: plan }
+}
+trust: "Trust and reliability" {
+  class: grp
+  label.near: top-right
+  grid-columns: 1
+  grid-gap: 8
+  s1: "Trusted Outlet allowlist" { class: web }
+  s2: "Outlet flags" { class: web }
+  s3: "Fact-checker Findings" { class: plan }
+  s4: "Bias votes" { class: plan }
+}
+legend: "solid = Phase 1 · dashed = Phase 2/3" { near: bottom-center; shape: text; style.italic: true; style.font-size: 12 }

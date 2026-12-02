@@ -1,0 +1,65 @@
+vars: {
+  project: Tail Line
+  d2-config: {
+    layout-engine: elk
+    pad: 12
+  }
+}
+classes: {
+  web:  { style: { fill: "#E6F1FB"; stroke: "#185FA5"; font-color: "#0C447C"; border-radius: 6; font-size: 15 } }
+  app:  { style: { fill: "#E1F5EE"; stroke: "#0F6E56"; font-color: "#085041"; border-radius: 6; font-size: 15 } }
+  warn: { style: { fill: "#FAEEDA"; stroke: "#854F0B"; font-color: "#633806"; border-radius: 6; font-size: 15 } }
+  plan: { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#444441"; stroke-dash: 4; border-radius: 6; font-size: 15 } }
+  box:  { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#2C2C2A"; border-radius: 6; font-size: 15 } }
+  bad:  { style: { fill: "#FAECE7"; stroke: "#993C1D"; font-color: "#712B13"; border-radius: 6; font-size: 15 } }
+  grp:  { style: { fill: "#F7F6F2"; stroke: "#B4B2A9"; font-size: 14; font-color: "#2C2C2A"; border-radius: 8 } }
+  gap:  { label: ""; style: { opacity: 0 } }
+  dash: { style: { stroke-dash: 4 } }
+  decision: { shape: diamond; style: { fill: "#FAEEDA"; stroke: "#854F0B"; font-color: "#633806"; font-size: 15 } }
+  term: { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#2C2C2A"; border-radius: 24; font-size: 15 } }}
+grid-rows: 11
+grid-columns: 2
+horizontal-gap: 40
+vertical-gap: 30
+
+start: "User submits Update\nURL(s) + summary + language" { class: term }
+g1: "" { class: gap }
+signed: "Signed in and\nunder rate limit?" { class: decision }
+blocked: "Ask to sign in\nor slow down" { class: bad; shape: oval }
+norm: "Normalize URL\nstrip tracking params,\nlowercase host" { class: web }
+g2: "" { class: gap }
+allow: "Domain on Trusted\nOutlet allowlist?" { class: decision }
+rej1: "Reject: off-allowlist\n(offer an Outlet request)" { class: bad; shape: oval }
+opin: "Opinion / editorial\nURL pattern?" { class: decision }
+rej2: "Reject: opinion piece" { class: bad; shape: oval }
+dup: "Canonical URL is\nalready a Source?" { class: decision }
+newsrc: "Create Source\n(Outlet from domain)" { class: web }
+reuse: "Reuse existing Source,\nattach to this Update" { class: web }
+
+kw: "Keyword check\non summary" { class: decision }
+save: "Save Update as Pending\n(visible only to submitter)" { class: web }
+
+flag: "Mark flagged for\npriority review" { class: web }
+review: "Admin review" { class: decision }
+g5: "" { class: gap }
+approved: "Approved:\npublished at next Edition" { class: app; shape: oval }
+rejected: "Rejected\nwith reason" { class: bad; shape: oval }
+
+start -> signed
+signed -> blocked: no { style.font-size: 11 }
+signed -> norm: yes { style.font-size: 11 }
+norm -> allow
+allow -> rej1: no { style.font-size: 11 }
+allow -> opin: yes { style.font-size: 11 }
+opin -> rej2: yes { style.font-size: 11 }
+opin -> dup: no { style.font-size: 11 }
+dup -> reuse: yes { style.font-size: 11 }
+dup -> newsrc: no { style.font-size: 11 }
+reuse -> kw
+newsrc -> kw
+kw -> flag: match { style.font-size: 11 }
+kw -> save: no match { style.font-size: 11 }
+flag -> save
+save -> review
+review -> approved: approve { style.font-size: 11 }
+review -> rejected: reject { style.font-size: 11 }

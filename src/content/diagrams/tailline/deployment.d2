@@ -1,0 +1,71 @@
+vars: {
+  project: Tail Line
+  d2-config: {
+    layout-engine: elk
+    pad: 12
+  }
+}
+classes: {
+  web:  { style: { fill: "#E6F1FB"; stroke: "#185FA5"; font-color: "#0C447C"; border-radius: 6; font-size: 15 } }
+  app:  { style: { fill: "#E1F5EE"; stroke: "#0F6E56"; font-color: "#085041"; border-radius: 6; font-size: 15 } }
+  warn: { style: { fill: "#FAEEDA"; stroke: "#854F0B"; font-color: "#633806"; border-radius: 6; font-size: 15 } }
+  plan: { style: { fill: "#FFFFFF"; stroke: "#FFFFFF"; font-color: "#777771";  } }
+  box:  { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#2C2C2A"; border-radius: 6; font-size: 15 } }
+  bad:  { style: { fill: "#FAECE7"; stroke: "#993C1D"; font-color: "#712B13"; border-radius: 6; font-size: 15 } }
+  grp:  { style: { fill: "#F7F6F2"; stroke: "#B4B2A9"; font-size: 14; font-color: "#2C2C2A"; border-radius: 8 } }
+  gap:  { label: ""; style: { opacity: 0 } }
+  dash: { style: { stroke-dash: 4 } }
+}
+grid-rows: 3
+grid-columns: 2
+grid-gap: 20
+horizontal-gap: 45
+
+users: "Users (Browser/App)" { class: box; width: 80; height: 40; style.font-size: 12}
+ext: "External services (free)" {
+  class: box
+  height: 30
+  style.font-size: 12
+}
+
+cf: "Cloudflare Workers (free)" {
+  style.font-size: 11
+  height: 145
+  class: grp
+  label.near: top-right
+  grid-columns: 1
+  grid-gap: 10
+  assets: "Static assets\n(web, prerendered)" { class: web; height: 50; style.font-size: 13 }
+  worker: "API Worker (Hono)" { class: web; height: 50; style.font-size: 13 }
+}
+gh: "GitHub" {
+  style.font-size: 11
+  height: 100
+  class: grp
+  label.near: top-right
+  grid-rows: 2
+  grid-columns: 2
+  grid-gap: 10
+  vertical-gap: 20
+  priv: "Private repo:\nweekly backup" { class: app; height: 45; width: 105; style.font-size: 12 }
+  repo: "Code repo\n(public)" { class: app; height: 45; width: 75; style.font-size: 12 }
+  ci: "CI/CD +\nEdition job" { class: app; height: 45; width: 105; style.font-size: 12 }
+}
+
+sb: "Postgres (Supabase)\nlimited role + admin role" { class: warn; height: 50; style.font-size: 12  }
+
+note: "The web app holds no secrets and never connects to the db.\nFree limits: 100k req/day, 10 ms CPU/req; 20k static files/version" {
+  style.font-size: 8
+  shape: text
+  style.italic: true
+}
+
+
+
+users -> cf
+cf -> sb
+cf -> ext
+gh.repo -> gh.ci
+gh.ci -> gh.priv
+gh.ci -> cf: "deploy" { style.font-size: 10 }
+gh.ci -> sb: "pg_dump" { style.font-size: 10 }

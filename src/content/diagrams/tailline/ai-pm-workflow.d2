@@ -1,0 +1,42 @@
+vars: {
+  project: Tail Line
+  d2-config: {
+    layout-engine: elk
+    pad: 12
+  }
+}
+classes: {
+  web:  { style: { fill: "#E6F1FB"; stroke: "#185FA5"; font-color: "#0C447C"; border-radius: 6; font-size: 15 } }
+  app:  { style: { fill: "#E1F5EE"; stroke: "#0F6E56"; font-color: "#085041"; border-radius: 6; font-size: 15 } }
+  warn: { style: { fill: "#FAEEDA"; stroke: "#854F0B"; font-color: "#633806"; border-radius: 6; font-size: 15 } }
+  plan: { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#444441"; stroke-dash: 4; border-radius: 6; font-size: 15 } }
+  box:  { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#2C2C2A"; border-radius: 6; font-size: 15 } }
+  bad:  { style: { fill: "#FAECE7"; stroke: "#993C1D"; font-color: "#712B13"; border-radius: 6; font-size: 15 } }
+  grp:  { style: { fill: "#F7F6F2"; stroke: "#B4B2A9"; font-size: 14; font-color: "#2C2C2A"; border-radius: 8 } }
+  gap:  { label: ""; style: { opacity: 0 } }
+  dash: { style: { stroke-dash: 4 } }
+  decision: { shape: diamond; style: { fill: "#FAEEDA"; stroke: "#854F0B"; font-color: "#633806"; font-size: 15 } }
+}
+grid-rows: 3
+grid-columns: 3
+horizontal-gap: 70
+vertical-gap: 24
+
+client: "Client (me)\napproves scope\nand changes" { class: box }
+pm: "PM agent\nLinear tickets,\nacceptance criteria" { class: web }
+tests: "Write failing\ntests (TDD)" { class: web }
+log: "PM agent logs outcome,\nupdates timeline\n(then next cycle starts)" { class: web }
+code: "Implement\n(me, the developer)" { class: app }
+review: "Review agent\nchecklist + security" { class: web }
+demo: "Demo + progress\nvideo/post every 2-3 days" { class: app }
+qa: "QA agent\ntest plan,\nregression" { class: web }
+human: "Human review needed?\nauth, authz, SSRF,\nmoderation" { class: decision }
+client -> pm
+pm -> tests: "next 3-5\ntickets" { style.font-size: 11 }
+tests -> code
+code -> review: "pull\nrequest" { style.font-size: 11 }
+review -> human
+human -> code: "changes\nrequested" { style.font-size: 11 }
+human -> qa: ok { style.font-size: 11 }
+qa -> demo
+demo -> log

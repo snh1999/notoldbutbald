@@ -1,0 +1,49 @@
+vars: {
+  project: Tail Line
+  d2-config: {
+    layout-engine: elk
+    pad: 12
+  }
+}
+classes: {
+  web:  { style: { fill: "#E6F1FB"; stroke: "#185FA5"; font-color: "#0C447C"; border-radius: 6; font-size: 15 } }
+  app:  { style: { fill: "#E1F5EE"; stroke: "#0F6E56"; font-color: "#085041"; border-radius: 6; font-size: 15 } }
+  warn: { style: { fill: "#FAEEDA"; stroke: "#854F0B"; font-color: "#633806"; border-radius: 6; font-size: 15 } }
+  plan: { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#444441"; stroke-dash: 4; border-radius: 6; font-size: 15 } }
+  box:  { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#2C2C2A"; border-radius: 6; font-size: 15 } }
+  bad:  { style: { fill: "#FAECE7"; stroke: "#993C1D"; font-color: "#712B13"; border-radius: 6; font-size: 15 } }
+  grp:  { style: { fill: "#F7F6F2"; stroke: "#B4B2A9"; font-size: 14; font-color: "#2C2C2A"; border-radius: 8 } }
+  gap:  { label: ""; style: { opacity: 0 } }
+  dash: { style: { stroke-dash: 4 } }
+}
+grid-rows: 2
+grid-columns: 1
+grid-gap: 30
+
+follower: "Follower journey" {
+  class: grp
+  label.near: top-right
+  grid-rows: 1
+  grid-columns: 5
+  grid-gap: 18
+  a: "Discover\nsees a Case\nlink shared\nelsewhere" { class: web; width: 125; style.font-size: 14 }
+  b: "Read\nsummary,\ntimeline,\nlinked Sources" { class: web; width: 125; style.font-size: 14 }
+  c: "Follow\none tap" { class: app; width: 125; style.font-size: 14 }
+  d: "Wait\nno pings until\nthe next\nEdition" { class: plan; width: 125; style.font-size: 14 }
+  e: "Digest\nreads new\nUpdates at\nday's end" { class: app; width: 125; style.font-size: 14 }
+}
+contributor: "Contributor journey" {
+  class: grp
+  label.near: top-right
+  grid-rows: 1
+  grid-columns: 5
+  grid-gap: 18
+  a: "Notice\nfinds a\nfollow-up in a\ntrusted Outlet" { class: web; width: 125; style.font-size: 14 }
+  b: "Search\nlooks for the\nexisting Case" { class: web; width: 125; style.font-size: 14 }
+  c: "Submit\nlink + short\nsummary" { class: app; width: 125; style.font-size: 14 }
+  d: "Pending\nsees status,\nwaits for\nadmin review" { class: plan; width: 125; style.font-size: 14 }
+  e: "Published\nUpdate appears\nat the next\nEdition" { class: app; width: 125; style.font-size: 14 }
+}
+
+follower.a -> follower.b -> follower.c -> follower.d -> follower.e
+contributor.a -> contributor.b -> contributor.c -> contributor.d -> contributor.e
