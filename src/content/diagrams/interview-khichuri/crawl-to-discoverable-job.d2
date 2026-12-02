@@ -1,0 +1,59 @@
+vars: {
+  d2-config: {
+    layout-engine: elk
+    pad: 12
+  }
+}
+classes: {
+  web:  { style: { fill: "#E6F1FB"; stroke: "#185FA5"; font-color: "#0C447C"; border-radius: 6; font-size: 15 } }
+  app:  { style: { fill: "#E1F5EE"; stroke: "#0F6E56"; font-color: "#085041"; border-radius: 6; font-size: 15 } }
+  warn: { style: { fill: "#FAEEDA"; stroke: "#854F0B"; font-color: "#633806"; border-radius: 6; font-size: 15 } }
+  plan: { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#444441"; stroke-dash: 4; border-radius: 6; font-size: 15 } }
+  box:  { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#2C2C2A"; border-radius: 6; font-size: 15 } }
+  gap:  { label: ""; style: { opacity: 0 } }
+  trign: { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#2C2C2A"; border-radius: 6; font-size: 15 } }
+  srcn: { style: { fill: "#E1F5EE"; stroke: "#0F6E56"; font-color: "#085041"; border-radius: 6; font-size: 15 } }
+  safen: { style: { fill: "#FAEEDA"; stroke: "#854F0B"; font-color: "#633806"; border-radius: 6; font-size: 15 } }
+  diffn: { style: { fill: "#E6F1FB"; stroke: "#185FA5"; font-color: "#0C447C"; border-radius: 6; font-size: 15 } }
+  drainn: { style: { fill: "#EEEDFE"; stroke: "#534AB7"; font-color: "#3C3489"; border-radius: 6; font-size: 15 } }
+  outn: { style: { fill: "#FAECE7"; stroke: "#993C1D"; font-color: "#712B13"; border-radius: 6; font-size: 15 } }
+  dash: { style: { stroke-dash: 4 } }
+}
+grid-rows: 4
+grid-columns: 4
+horizontal-gap: 50
+vertical-gap:30
+
+appmode: "App mode\n(not wired)" { class: trign; style.stroke-dash: 4 }
+g1: "" { class: gap }
+ats: "ATS boards\n (per company)" { class: srcn }
+g2: "" { class: gap }
+
+trig: "1. Triggers\n- Hourly tick (daily check)\n- Admin force crawl\n- Drain (background)" { class: trign }
+gate: "2. Company check\n(enabled + source set)\nFetches once every 24h" { class: srcn }
+json: "JSON API source\nadmin-mapped fields" { class: srcn }
+safe: "3. Safe HTTPS fetch\npublic sites only\n blocks unsafe url/size" { class: safen }
+
+sweep: "Nightly cleanup\nremoves stale jobs" { class: outn; style.stroke-dash: 4 }
+g4: "" { class: gap}
+scrape: "Scrape career page\nHTML parser (no JS)\n Skip if unchanged" { class: srcn }
+g5: "" { class: gap }
+
+out: "Jobs shown to users\nhas details, still open" { class: outn }
+drain: "5. Fill missing details,\nfetch job detail page\nuse AI if available" { class: drainn }
+write: "Save results\nstate 'none' or 'ok'\n(has description)" { class: diffn }
+diff: "4. Compare listing & upsert \n dedupe (by ID or URL)\nclose after 2 misses" { class: diffn }
+
+trig -> gate
+trig -> appmode { class: dash }
+gate -> ats
+gate -> json
+gate -> scrape
+ats -> safe
+json -> safe
+scrape -> safe
+safe -> diff
+diff -> write
+write -> drain: "state\n 'none'" { style.font-size: 11 }
+drain -> out
+sweep -> out { class: dash }

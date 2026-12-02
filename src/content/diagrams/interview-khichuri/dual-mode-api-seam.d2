@@ -1,0 +1,36 @@
+vars: {
+  d2-config: {
+    layout-engine: elk
+    pad: 12
+  }
+}
+classes: {
+  web:  { style: { fill: "#E6F1FB"; stroke: "#185FA5"; font-color: "#0C447C"; border-radius: 6; font-size: 15 } }
+  app:  { style: { fill: "#E1F5EE"; stroke: "#0F6E56"; font-color: "#085041"; border-radius: 6; font-size: 15 } }
+  warn: { style: { fill: "#FAEEDA"; stroke: "#854F0B"; font-color: "#633806"; border-radius: 6; font-size: 15 } }
+  plan: { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#444441"; stroke-dash: 4; border-radius: 6; font-size: 15 } }
+  box:  { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#2C2C2A"; border-radius: 6; font-size: 15 } }
+  gap:  { label: ""; style: { opacity: 0 } }
+  dash: { style: { stroke-dash: 4 } }
+}
+direction: down
+
+features: "Shared feature modules" { class: box }
+seam: "Database interface\none contract, two drivers" { class: warn }
+
+web: "Web mode" {
+  style: { font-size: 15; fill: "#E6F1FB"; stroke: "#185FA5" }
+  direction: right
+  db: "Postgres" { class: web }
+  extra: "Auth · email · admin" { class: web }
+}
+app: "App mode" {
+  style: { font-size: 15; fill: "#E1F5EE"; stroke: "#0F6E56" }
+  direction: right
+  db: "SQLite" { class: app }
+  extra: "Single local user\nno auth" { class: app }
+}
+
+features -> seam
+seam -> web.db
+seam -> app.db

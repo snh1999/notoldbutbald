@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="93.7 -8 1011.6 569">
+  <defs>
+    <linearGradient id="bowlFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1b1e24" />
+      <stop offset="100%" stop-color="#111317" />
+    </linearGradient>
+    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b85318" />
+      <stop offset="50%" stop-color="#f09348" />
+      <stop offset="100%" stop-color="#b85318" />
+    </linearGradient>
+  </defs>
+
+  
+  <g font-family="system-ui, -apple-system, sans-serif">
+    
+    
+    <g transform="translate(362, 56) rotate(-11)">
+      <rect width="118" height="44" rx="10" fill="#16181d" stroke="#d96b27" stroke-opacity="0.65" stroke-width="1.5" />
+      <circle cx="22" cy="22" r="6" fill="none" stroke="#f09348" stroke-width="2" />
+      <path d="M 28 22 L 40 22 M 36 22 L 36 27 M 40 22 L 40 26" stroke="#f09348" stroke-width="2" stroke-linecap="round" />
+      <text x="50" y="27" fill="#f5f5f4" font-family="ui-monospace, monospace" font-size="13" font-weight="600">API Key</text>
+    </g>
+
+    
+    <g transform="translate(544, 24) rotate(4)">
+      <path d="M 0 6 Q 0 0 6 0 L 82 0 L 98 16 L 98 72 Q 98 78 92 78 L 6 78 Q 0 78 0 72 Z" fill="#1b1e24" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1.5" />
+      <path d="M 82 0 L 82 12 Q 82 16 86 16 L 98 16" fill="none" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1.5" />
+      <text x="76" y="22" text-anchor="end" fill="#ef4444" font-family="ui-monospace, monospace" font-size="15" font-weight="800">A+</text>
+      <text x="14" y="42" fill="#f5f5f4" font-size="13" font-weight="600">Quiz</text>
+      <line x1="14" y1="54" x2="82" y2="54" stroke="#52525b" stroke-width="2" stroke-linecap="round" />
+      <line x1="14" y1="64" x2="62" y2="64" stroke="#3f3f46" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+    
+    <g transform="translate(714, 42) rotate(10)">
+      <rect width="112" height="76" rx="9" fill="#16181d" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5" />
+      <line x1="0" y1="18" x2="112" y2="18" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.2" />
+      <circle cx="84" cy="9" r="2.2" fill="#71717a" />
+      <circle cx="92" cy="9" r="2.2" fill="#71717a" />
+      <circle cx="100" cy="9" r="2.2" fill="#71717a" />
+      <text x="12" y="38" fill="#f5f5f4" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600">portfolio<tspan fill="#71717a" font-weight="400">.com</tspan></text>
+      <line x1="12" y1="52" x2="94" y2="52" stroke="#3f3f46" stroke-width="2" stroke-linecap="round" />
+      <line x1="12" y1="62" x2="70" y2="62" stroke="#27272a" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+    
+    <g transform="translate(408, 124) rotate(-6)">
+      <path d="M 0 6 Q 0 0 6 0 L 86 0 L 102 16 L 102 76 Q 102 82 96 82 L 6 82 Q 0 82 0 76 Z" fill="#1b1e24" stroke="#ffffff" stroke-opacity="0.26" stroke-width="1.5" />
+      <path d="M 86 0 L 86 12 Q 86 16 90 16 L 102 16" fill="none" stroke="#ffffff" stroke-opacity="0.26" stroke-width="1.5" />
+      <text x="14" y="34" fill="#f5f5f4" font-size="12.5" font-weight="600">Application</text>
+      <line x1="14" y1="48" x2="84" y2="48" stroke="#52525b" stroke-width="2.2" stroke-linecap="round" />
+      <line x1="14" y1="59" x2="72" y2="59" stroke="#3f3f46" stroke-width="2.2" stroke-linecap="round" />
+      <line x1="14" y1="70" x2="56" y2="70" stroke="#3f3f46" stroke-width="2.2" stroke-linecap="round" />
+    </g>
+
+    
+    <g transform="translate(566, 132) rotate(-3)">
+      <rect width="68" height="64" rx="10" fill="#16181d" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1.5" />
+      <path d="M 0 10 Q 0 0 10 0 L 58 0 Q 68 0 68 10 L 68 20 L 0 20 Z" fill="#d96b27" />
+      <text x="34" y="47" text-anchor="middle" fill="#f5f5f4" font-family="ui-monospace, monospace" font-size="20" font-weight="700">28</text>
+    </g>
+
+    
+    <g transform="translate(668, 128) rotate(8)">
+      <path d="M 0 6 Q 0 0 6 0 L 82 0 L 98 16 L 98 76 Q 98 82 92 82 L 6 82 Q 0 82 0 76 Z" fill="#1b1e24" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1.5" />
+      <path d="M 82 0 L 82 12 Q 82 16 86 16 L 98 16" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1.5" />
+      <circle cx="20" cy="30" r="4.5" fill="#d96b27" fill-opacity="0.85" />
+      <text x="31" y="34" fill="#f5f5f4" font-size="12.5" font-weight="600">Resume</text>
+      <line x1="14" y1="48" x2="80" y2="48" stroke="#52525b" stroke-width="2.2" stroke-linecap="round" />
+      <line x1="14" y1="59" x2="68" y2="59" stroke="#3f3f46" stroke-width="2.2" stroke-linecap="round" />
+      <line x1="14" y1="70" x2="52" y2="70" stroke="#3f3f46" stroke-width="2.2" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  <g transform="translate(600, 252)">
+    
+    <path d="M -68 -14 Q -76 -26 -66 -38" fill="none" stroke="#f09348" stroke-opacity="0.3" stroke-width="1.8" stroke-linecap="round" />
+    <path d="M 0 -16 Q 10 -30 -2 -44" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.8" stroke-linecap="round" />
+    <path d="M 68 -14 Q 58 -26 68 -38" fill="none" stroke="#f09348" stroke-opacity="0.3" stroke-width="1.8" stroke-linecap="round" />
+
+    
+    <path d="M -135 0 L 135 0 A 135 122 0 0 1 -135 0 Z" fill="url(#bowlFill)" stroke="#f5f5f4" stroke-width="2.5" />
+
+    
+    <path d="M -114 14 L 114 14 A 114 98 0 0 1 -114 14 Z" fill="#d96b27" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1.5" />
+
+    
+    <path d="M -112 24 A 106 94 0 0 0 -42 98" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2" stroke-linecap="round" />
+
+    
+    <rect x="-154" y="-5" width="308" height="9" rx="4.5" fill="#181b20" stroke="url(#rimGrad)" stroke-width="2" />
+
+    
+    <path d="M -44 122 L 44 122 L 54 130 L -54 130 Z" fill="#181b20" stroke="#71717a" stroke-width="1.8" stroke-linejoin="round" />
+  </g>
+
+  
+  <text x="600" y="482" text-anchor="middle" fill="#f5f5f4" font-family="system-ui, -apple-system, sans-serif" font-size="46" font-weight="700" letter-spacing="-1.2">Interview Khichuri</text>
+  <text x="600" y="524" text-anchor="middle" fill="#8e929b" font-family="system-ui, -apple-system, sans-serif" font-size="19">All the ingredients of a job search, cooked in one local-first workspace.</text>
+</svg>

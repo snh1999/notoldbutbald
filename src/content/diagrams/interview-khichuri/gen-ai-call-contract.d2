@@ -1,0 +1,36 @@
+vars: {
+  d2-config: {
+    layout-engine: elk
+    pad: 12
+  }
+}
+classes: {
+  web:  { style: { fill: "#E6F1FB"; stroke: "#185FA5"; font-color: "#0C447C"; border-radius: 6; font-size: 15 } }
+  app:  { style: { fill: "#E1F5EE"; stroke: "#0F6E56"; font-color: "#085041"; border-radius: 6; font-size: 15 } }
+  warn: { style: { fill: "#FAEEDA"; stroke: "#854F0B"; font-color: "#633806"; border-radius: 6; font-size: 15 } }
+  plan: { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#444441"; stroke-dash: 4; border-radius: 6; font-size: 15 } }
+  box:  { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#2C2C2A"; border-radius: 6; font-size: 15 } }
+  gap:  { label: ""; style: { opacity: 0 } }
+  dash: { style: { stroke-dash: 4 } }
+}
+grid-rows: 5
+grid-columns: 2
+grid-gap: 40
+
+req: "AI request" { class: box }
+g1: "" { class: gap }
+base: "Base system prompt\nfixed per operation" { class: web }
+saved: "Saved user prompts\n (not wired to UI)" { class: plan }
+instr: "Per-request instruction\noptional" { class: web }
+g2: "" { class: gap }
+out: "Structured JSON output\n or Streaming (text only)" { class: warn }
+g3: "" { class: gap }
+result: "Result" { class: box }
+
+retry: "One retry with simplified schema\n (Google only)" { class: plan }
+
+req -> base -> instr -> out -> result
+base -> saved { class: dash }
+saved -> instr { class: dash }
+out -> retry: "schema rejected" { class: dash }
+retry -> result { class: dash }

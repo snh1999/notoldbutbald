@@ -1,0 +1,33 @@
+vars: {
+  d2-config: {
+    layout-engine: elk
+    pad: 12
+  }
+}
+classes: {
+  web:  { style: { fill: "#E6F1FB"; stroke: "#185FA5"; font-color: "#0C447C"; border-radius: 6; font-size: 15 } }
+  app:  { style: { fill: "#E1F5EE"; stroke: "#0F6E56"; font-color: "#085041"; border-radius: 6; font-size: 15 } }
+  warn: { style: { fill: "#FAEEDA"; stroke: "#854F0B"; font-color: "#633806"; border-radius: 6; font-size: 15 } }
+  plan: { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#444441"; stroke-dash: 4; border-radius: 6; font-size: 15 } }
+  box:  { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#2C2C2A"; border-radius: 6; font-size: 15 } }
+  gap:  { label: ""; style: { opacity: 0 } }
+  dash: { style: { stroke-dash: 4 } }
+}
+grid-rows: 2
+grid-columns: 4
+horizontal-gap: 50
+vertical-gap: 30
+
+start: "Start\ninterview" { class: box }
+create: "Server creates\nrecord" { class: web }
+draft: "Draft in\nbrowser" { class: app }
+live: "Live\ninterview" { class: app }
+sp1: "" { class: gap; width: 100 }
+report: "Immutable\nreport" { class: warn }
+atomic: "One atomic write\nscores · summary" { class: web }
+complete: "Complete:\nsend transcript" { class: web }
+
+start -> create -> draft
+live -> draft: "auto\nsave" { style.font-size: 11 }
+draft -> live
+live -> complete -> atomic -> report

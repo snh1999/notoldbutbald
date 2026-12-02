@@ -1,0 +1,34 @@
+vars: {
+  d2-config: {
+    layout-engine: elk
+    pad: 12
+  }
+}
+classes: {
+  web:  { style: { fill: "#E6F1FB"; stroke: "#185FA5"; font-color: "#0C447C"; border-radius: 6; font-size: 15 } }
+  app:  { style: { fill: "#E1F5EE"; stroke: "#0F6E56"; font-color: "#085041"; border-radius: 6; font-size: 15 } }
+  warn: { style: { fill: "#FAEEDA"; stroke: "#854F0B"; font-color: "#633806"; border-radius: 6; font-size: 15 } }
+  plan: { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#444441"; stroke-dash: 4; border-radius: 6; font-size: 15 } }
+  box:  { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#2C2C2A"; border-radius: 6; font-size: 15 } }
+  gap:  { label: ""; style: { opacity: 0 } }
+  dash: { style: { stroke-dash: 4 } }
+}
+grid-rows: 2
+grid-columns: 5
+horizontal-gap: 30
+vertical-gap: 45
+
+l1: "Save" { shape: text; style.bold: true }
+enter: "User enters\nkey" { class: box }
+secure: "Verified and\nencrypted" { class: warn }
+store: "Stored\n1 active/provider" { class: warn }
+hidden: "Never sent back\nto browser" { class: plan }
+l2: "Use" { shape: text; style.bold: true }
+g1: "" { class: gap }
+req: "AI request" { class: box }
+decrypt: "Decrypted\nin memory" { class: warn }
+provider: "User's own\nprovider" { class: web }
+
+enter -> secure -> store -> hidden
+req -> decrypt -> provider
+store -> decrypt: "per request" { class: dash }

@@ -1,0 +1,67 @@
+vars: {
+  d2-config: {
+    layout-engine: elk
+    pad: 12
+  }
+}
+classes: {
+  web:  { style: { fill: "#E6F1FB"; stroke: "#185FA5"; font-color: "#0C447C"; border-radius: 6; font-size: 15 } }
+  app:  { style: { fill: "#E1F5EE"; stroke: "#0F6E56"; font-color: "#085041"; border-radius: 6; font-size: 15 } }
+  warn: { style: { fill: "#FAEEDA"; stroke: "#854F0B"; font-color: "#633806"; border-radius: 6; font-size: 15 } }
+  plan: { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#444441"; stroke-dash: 4; border-radius: 6; font-size: 15 } }
+  box:  { style: { fill: "#F1EFE8"; stroke: "#5F5E5A"; font-color: "#2C2C2A"; border-radius: 6; font-size: 15 } }
+  gap:  { label: ""; style: { opacity: 0 } }
+  dash: { style: { stroke-dash: 4 } }
+}
+grid-rows: 3
+grid-columns: 1
+grid-gap: 65
+
+spa: "Browser · Vercel SPA" {
+  style: { fill: "#F7F6F2"; stroke: "#B4B2A9"; font-size: 14; font-color: "#2C2C2A"; border-radius: 8 }
+  label.near: top-right
+  grid-rows: 1
+  grid-columns: 4
+  grid-gap: 16
+  cache: "Server-data cache" { class: web }
+  local: "Per-user\nlocal state" { class: app }
+  idb: "IndexedDB drafts" { class: app }
+  fit: "UI validation\n ATS scoring" { class: app }
+}
+
+api: "Render · NestJS API" {
+  style: { fill: "#F7F6F2"; stroke: "#B4B2A9"; font-size: 14; font-color: "#2C2C2A"; border-radius: 8 }
+  label.near: top-right
+  grid-rows: 1
+  grid-columns: 5
+  grid-gap: 16
+  auth: "Auth" { class: web }
+  ai: "AI gateway" { class: warn }
+  services: "Controllers\n ↓\nservices" { class: web }
+  dbi: "Database\ninterface" { class: web }
+  crawl: "Crawler +\ncompany registry" { class: web }
+}
+
+out: "Outside services" {
+  style: { fill: "#F7F6F2"; stroke: "#B4B2A9"; font-size: 14; font-color: "#2C2C2A"; border-radius: 8 }
+  label.near: top-right
+  grid-rows: 1
+  grid-columns: 5
+  grid-gap: 16
+  email: "Email" { class: box }
+  provider: "AI provider\n (user-set)" { class: warn }
+  storage: "File storage\n (R2)" { class: box }
+  db: "Postgres/\nSQLite" { class: box }
+  sites: "Company\ncareer pages" { class: box }
+}
+
+spa -> api.services: "/api/v1 · JSON"
+spa -> api.auth: "/api/auth"
+api.services -> api.ai
+api.services -> api.dbi
+api.crawl -> api.dbi
+api.auth -> out.email
+api.ai -> out.provider: "user's key"
+api.services -> out.storage
+api.dbi -> out.db
+api.crawl -> out.sites
