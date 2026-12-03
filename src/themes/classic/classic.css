@@ -34,6 +34,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Full-bleed washes use 100vw, which is scrollbar-width wider than the page. */
+    overflow-x: clip;
   }
 
   html {

@@ -120,8 +120,7 @@ const workNavData = [
       navCounts.forEach((el) => {
         if (el.dataset.navCount !== ref) return;
         el.textContent = `(${value})`;
-        const link = el.closest('a');
-        if (link) link.hidden = value === 0;
+        el.hidden = value === 0;
       });
 
     const matches = (el: HTMLElement, query: string) =>
