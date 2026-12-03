@@ -85,11 +85,11 @@ export const projects: Project[] = [
     slug: 'tailline',
     title: 'Tail line',
     summary:
-      'A library of high-profile cases with timelines and news links, so they do not disappear after the viral moment.',
+      'A library of high-profile cases with timelines and news links, so they do not disappear after the viral moment. Updates start from 20 December.',
     category: 'News organizer',
     tier: 'detailed',
     context: 'personal',
-    startedAt: '2026', // TODO(owner): exact start
+    startedAt: '2026',
     stack: [
       'TypeScript',
       'TanStack Start',
@@ -102,7 +102,7 @@ export const projects: Project[] = [
       'Cloudflare Workers',
       'React',
     ],
-    links: {}, // TODO(owner): repo, demo, YouTube
+    links: {}, // TODO: repo, demo, YouTube
     skills: [
       'typescript',
       'react',

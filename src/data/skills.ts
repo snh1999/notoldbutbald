@@ -266,6 +266,7 @@ export const skills: Skill[] = [
     firstUsed: 2026,
     preparationNeeded: 'none',
     aliases: ['static site', 'portfolio', 'ssg', 'islands'],
+    links: [{ label: 'Portfolio', url: ghLink('notoldbutbald') }],
     short: 'What this site is built with.',
     detail: `
       Astro came up when I was weighing my options to build the portfolio site with.
