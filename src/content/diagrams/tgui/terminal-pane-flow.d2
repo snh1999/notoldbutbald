@@ -1,0 +1,38 @@
+vars: {
+  d2-config: {
+    layout-engine: elk
+    pad: 24
+  }
+}
+classes: {
+  planned: {
+    style.stroke-dash: 3
+  }
+  gap: {
+    style.opacity: 0
+    style.stroke: transparent
+    style.fill: transparent
+  }
+}
+grid-columns: 3
+grid-gap: 90
+*.style.font-size: 20
+*.width: 230
+*.height: 60
+
+store: "Execution store\n (process status changed)" {class: planned}
+attach: "Attach and seed" {class: planned}
+g1: "" {class: gap}
+pages: "Command pages"
+pane: "Terminal pane\n (xterm)" {class: planned}
+logfile: "Saved log file" {class: planned}
+g2: "" {class: gap}
+write: "Send input" {class: planned}
+os: "Open in OS" {class: planned}
+
+store -> pages: status
+pages -> pane: "run id"
+pane <-> attach: "raw bytes"
+pane -> write : idle
+pane -> logfile: finished
+logfile -> os

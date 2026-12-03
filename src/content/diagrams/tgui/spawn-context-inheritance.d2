@@ -1,0 +1,39 @@
+vars: {
+  d2-config: {
+    layout-engine: elk
+    pad: 24
+  }
+}
+classes: {
+  planned: {
+    style.stroke-dash: 3
+  }
+  gap: {
+    style.opacity: 0
+    style.stroke: transparent
+    style.fill: transparent
+  }
+}
+grid-columns: 3
+grid-gap: 80
+*.style.font-size: 20
+*.width: 200
+*.height: 60
+
+root: "Root group\n context"
+parent: "Parent groups\n (nearest first)"
+own: "Own parent group"
+defaults: "App defaults \n(Context)"
+resolved: "Resolved context"
+command: "Command"
+globals: "Global settings\n (kill, log, interaction)" {class: planned}
+child: "Start process" {class: planned}
+g1: "" {class: gap}
+
+root -> parent
+parent -> own
+own -> command
+command -> resolved
+defaults -> resolved
+resolved -> child
+globals -> child

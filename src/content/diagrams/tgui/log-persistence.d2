@@ -1,0 +1,40 @@
+vars: {
+  d2-config: {
+    layout-engine: elk
+    pad: 24
+  }
+}
+classes: {
+  planned: {
+    style.stroke-dash: 3
+  }
+  gap: {
+    style.opacity: 0
+    style.stroke: transparent
+    style.fill: transparent
+  }
+}
+*.style.font-size: 20
+*.width: 200
+*.height: 60
+
+direction: down
+*.class: planned
+lines: "Finalized lines"
+triggers: "Flush triggers"
+setting: "Persist setting\n (hierarchical)"
+writer: "Log writer"
+file: "Log file"
+cap: "Size cap (50MB)"
+retention: "Retention sweep\n(7days default)"
+reader: "File reader"
+os: "Open in OS"
+
+lines -> writer
+triggers -> writer
+setting -> writer
+writer -> file
+file -> cap
+file -> retention
+file -> reader
+reader -> os

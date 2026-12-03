@@ -1,0 +1,44 @@
+vars: {
+  d2-config: {
+    layout-engine: elk
+    pad: 24
+  }
+}
+classes: {
+  planned: {
+    style.stroke-dash: 3
+  }
+  decision: {
+    shape: diamond
+    style.stroke-dash: 3
+  }
+  gap: {
+    style.opacity: 0
+    style.stroke: transparent
+    style.fill: transparent
+  }
+}
+grid-columns: 3
+grid-gap: 80
+*.style.font-size: 20
+*.width: 220
+*.height: 80
+
+reader: "PTY reader" {class: planned}
+detector: "Prompt detector" {class: planned}
+status: "Awaiting input" {class: planned}
+write: "Answer to PTY" {class: planned}
+dialog: "Prompt dialog\n type" {class: decision}
+queue: "Prompt queue" {class: planned}
+resolved: "Back to running" {class: planned}
+confirm: "Confirm in pane" {class: planned}
+g1: "" {class: gap}
+
+reader -> detector: idle
+detector -> status: match
+status -> queue
+queue -> dialog
+dialog -> write: secret
+dialog -> confirm: confirm
+write -> resolved
+confirm -> resolved

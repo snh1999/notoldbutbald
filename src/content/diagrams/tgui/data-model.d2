@@ -1,0 +1,41 @@
+vars: {
+  d2-config: {
+    layout-engine: elk
+    pad: 12
+  }
+}
+classes: {
+  t: { style: { border-radius: 6; font-size: 13 } }
+  plan: { style: { stroke-dash: 4; border-radius: 6; font-size: 13 } }
+  gap: { label: ""; style: { opacity: 0 } }
+}
+grid-rows: 4
+grid-columns: 3
+grid-gap: 40
+
+groups: { class: t; shape: sql_table; id: pk; parent_id: fk; category_id: fk }
+categories: { class: t; shape: sql_table; id: pk; name: text }
+schema_version: { class: plan; shape: sql_table; version: pk }
+
+commands: { class: t; shape: sql_table; id: pk; group_id: fk; category_id: fk }
+workflow_steps: { class: t; shape: sql_table; id: pk; workflow_id: fk; command_id: fk }
+workflows: { class: t; shape: sql_table; id: pk; category_id: fk }
+
+g4: { class: gap }
+execution_history: { class: t; shape: sql_table; id: pk; command_id: fk; workflow_id: fk; step_id: fk }
+g5: { class: gap }
+
+templates: { class: t; shape: sql_table; id: pk }
+settings: { class: t; shape: sql_table; key: pk; value: text }
+tldr_commands: { class: t; shape: sql_table; id: pk }
+
+
+groups -> categories
+commands -> groups
+commands -> categories
+workflows -> categories
+workflow_steps -> workflows
+workflow_steps -> commands
+execution_history -> commands
+execution_history -> workflows
+execution_history -> workflow_steps
