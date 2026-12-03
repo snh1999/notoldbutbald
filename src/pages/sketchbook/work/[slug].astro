@@ -1,6 +1,8 @@
 ---
 import BookLayout from '@sketchbook/BookLayout.astro';
 import Flow from '@sketchbook/components/Flow.astro';
+import StickyNote from '@sketchbook/components/StickyNote.astro';
+import ProjectLinks from '@sketchbook/work/ProjectLinks.astro';
 import { profile } from '@/data/profile';
 import { projectPage, projectPages } from '@/lib/projects';
 import { BOOK_PROJECTS_PAGE, bookProjectPageHref } from '@/data/sections.ts';
@@ -17,10 +19,17 @@ const previous = pages[(position - 1 + pages.length) % pages.length].project;
 const next = pages[(position + 1) % pages.length].project;
 
 const links = [
-  ...(project.links.demo ? [{ label: 'Live demo', href: project.links.demo }] : []),
-  ...(project.links.youtube ? [{ label: 'Watch', href: project.links.youtube }] : []),
-  ...(project.links.repos ?? []).map((repo) => ({ label: repo.label, href: repo.url })),
+  ...(project.links.demo ? [{ label: 'Live demo', href: project.links.demo, kind: 'demo' as const }] : []),
+  ...(project.links.youtube ? [{ label: 'Watch', href: project.links.youtube, kind: 'watch' as const }] : []),
+  ...(project.links.repos ?? []).map((repo) => ({ label: repo.label, href: repo.url, kind: 'repo' as const })),
 ];
+
+const tones = ['yellow', 'mint', 'lilac', 'pink'];
+const stack = project.stack.map((name) => ({
+  name,
+  tone: tones[Math.floor(Math.random() * tones.length)],
+  rotate: (Math.random() * 3 - 1.5).toFixed(1),
+}));
 ---
 
 <BookLayout
@@ -37,19 +46,19 @@ const links = [
     <p class="text-body">{project.summary}</p>
 
     {links.length > 0 && (
-      <ul>
-        {links.map((link) => (
-          <li>
-            <a class="marker" href={link.href} target="_blank" rel="noreferrer">
-              {link.label} ↗
-            </a>
-          </li>
-        ))}
-      </ul>
+      <div class="case-links">
+        <StickyNote tone="blue" rotate={-2}>
+          <ProjectLinks links={links} />
+        </StickyNote>
+      </div>
     )}
 
     <h3 class="flow-h">Stack</h3>
-    <p class="case-stack">{project.stack.join(' · ')}</p>
+    <ul class="stack">
+      {stack.map((s) => (
+        <li class={`strip strip--${s.tone}`} style={`--rotate:${s.rotate}deg`}>{s.name}</li>
+      ))}
+    </ul>
 
     <h3 class="flow-h">Notes</h3>
     <Content />
@@ -83,36 +92,170 @@ const links = [
     padding-top: 10px;
   }
 
-  :global(.case-notes .flow-body) {
-    font-size: 12.5px;
-    line-height: 1.4;
+  .case-links { margin: 10px 0 14px; }
+
+  :global(.case-notes) {
+    --tape-clip: polygon(0 0, 3% 20%, 0 40%, 3% 60%, 0 80%, 0 100%, 100% 100%, 97% 80%, 100% 60%, 97% 40%, 100% 20%, 100% 0);
   }
 
-  :global(.case-notes .flow-body p) {
-    margin: 4px 0;
+  /* stack tape */
+  :global(.case-notes .stack) { display: flex; flex-wrap: wrap; gap: 8px 6px; margin: 8px 0 12px; padding: 0; }
+  :global(.case-notes .strip) {
+    padding: 4px 14px;
+    font: 700 18px/1.1 var(--font-hand);
+    background: var(--color-tape);
+    clip-path: var(--tape-clip);
+    rotate: var(--rotate, 0deg);
   }
+  :global(.case-notes .strip--mint) { background: var(--color-tape-mint); }
+  :global(.case-notes .strip--lilac) { background: var(--color-tape-lilac); }
+  :global(.case-notes .strip--pink) { background: var(--color-tape-pink); }
 
+  /* headings */
   :global(.case-notes .flow-body h2) {
-    margin: 10px 0 6px;
-    padding: 2px 8px;
-    border: 2px solid var(--color-ink);
-    background: var(--color-yellow);
-    font: 700 var(--text-hand) / 1.15 var(--font-hand);
-  }
-
-  :global(.case-notes .flow-body h3) {
-    margin: 10px 0 4px;
-    border-bottom: 2px dashed var(--color-rule);
-    font: 700 21px / 1.2 var(--font-hand);
-  }
-
-  :global(.case-notes .flow-body ul),
-  :global(.case-notes .flow-body ol) {
-    margin: 6px 0;
-    padding-left: 20px;
-  }
-
-  :global(.case-notes .flow-body img) {
+    width: max-content;
     max-width: 100%;
+    margin: 16px 0 8px;
+    padding: 4px 18px;
+    background: var(--color-tape-mint);
+    clip-path: var(--tape-clip);
+    rotate: -1deg;
+    font: 700 22px/1.15 var(--font-hand);
+  }
+  :global(.case-notes .flow-body h3) {
+    margin: 12px 0 4px;
+    border-bottom: 0;
+    font: 700 21px/1.2 var(--font-hand);
+    text-decoration: underline wavy var(--color-coral);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
+
+  /* list markers (Flow strips native bullets, so draw our own) */
+  :global(.case-notes .flow-list:not(.stack)),
+  :global(.case-notes .decision ul) { margin: 6px 0; padding: 0; }
+  :global(.case-notes .flow-list:not(.stack) > li),
+  :global(.case-notes .decision ul > li) { position: relative; padding-left: 22px; margin: 3px 0; }
+  :global(.case-notes .flow-list:not(.stack) > li::before),
+  :global(.case-notes .decision ul > li::before) {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 0.3em;
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--color-ink);
+    border-radius: 3px;
+    rotate: -4deg;
+  }
+
+  /* images */
+  :global(.case-notes .flow-body figure) {
+    position: relative;
+    isolation: isolate;
+    margin: 22px 0 18px;
+    padding: 16px 12px 8px;
+    background: var(--color-paper);
+    border: 2px solid var(--color-rule);
+    box-shadow: var(--shadow-offset);
+  }
+  :global(.case-notes .flow-body figure img) {
+    display: block;
+    width: 100%;
+    max-height: 340px;
+    object-fit: contain;
+    mix-blend-mode: multiply; /* white bg melts into paper */
+  }
+  :global(.case-notes .flow-body figure::before) {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 92px;
+    height: 24px;
+    margin-left: -46px;
+    background: var(--color-tape);
+    clip-path: var(--tape-clip);
+    z-index: 2;
+  }
+  :global(.case-notes .flow-body figure[data-tone='mint']::before) { background: var(--color-tape-mint); }
+  :global(.case-notes .flow-body figure[data-tone='lilac']::before) { background: var(--color-tape-lilac); }
+  :global(.case-notes .flow-body figure[data-tone='pink']::before) { background: var(--color-tape-pink); }
+  :global(.case-notes .flow-body figcaption) {
+    margin: 8px 0 6px;
+    text-align: center;
+    font: 700 19px/1.2 var(--font-hand);
+  }
+
+  /* decision card */
+  :global(.case-notes .decision) {
+    position: relative;
+    margin: 26px 0 16px;
+    padding: 18px 14px 10px;
+    background: var(--color-note);
+    box-shadow: var(--shadow-offset);
+    rotate: -0.4deg;
+  }
+  :global(.case-notes .decision::before) {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 28px;
+    width: 92px;
+    height: 24px;
+    background: var(--color-tape-pink);
+    clip-path: var(--tape-clip);
+  }
+  :global(.case-notes .decision [data-field='title']) {
+    display: block;
+    margin: 0 0 6px;
+    font: 700 24px/1.1 var(--font-hand);
+  }
+  :global(.case-notes .decision [data-field='status']) {
+    position: absolute;
+    top: -10px;
+    right: 14px;
+    margin: 0;
+    padding: 2px 10px;
+    border: 2px solid var(--color-ink);
+    border-radius: 6px;
+    background: var(--color-mint);
+    font: 700 10px/1.4 var(--font-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    rotate: 3deg;
+  }
+  :global(.case-notes .decision [data-field='decision']) {
+    display: block;
+    margin: 0 0 8px;
+    font: 500 18px/1.35 var(--font-hand);
+  }
+  :global(.case-notes .decision .decision-body) { margin-top: 10px; }
+  :global(.case-notes .decision .decision-field + .decision-field) { margin-top: 8px; }
+  :global(.case-notes .decision [data-field]:not([data-field='title'], [data-field='status']) > strong:first-child) {
+    display: block;
+    font: 700 19px/1.2 var(--font-hand);
+    text-decoration: underline wavy var(--color-coral);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+  :global(.case-notes .decision details > [data-field]) { margin-top: 8px; }
+  :global(.case-notes .decision summary) {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    list-style: none;
+    cursor: default;
+  }
+  :global(.case-notes .decision summary::-webkit-details-marker) { display: none; }
+  /* The summary keeps the title/status/decision values, not their labels. */
+  :global(.case-notes .decision summary [data-field] > strong:first-child) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 </style>

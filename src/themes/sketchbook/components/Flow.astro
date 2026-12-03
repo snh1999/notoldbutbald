@@ -49,6 +49,22 @@ const { label, note, class: className } = Astro.props;
     const label = root.dataset.label ?? '';
     const wide = window.matchMedia('(min-width: 861px)');
 
+    // Sketch layout needs decisions open; the summary is hidden in CSS.
+    source.querySelectorAll('details').forEach((d) => (d.open = true));
+
+    // Sketchbook has no float layout: side-hinted figures follow their paragraph.
+    source.querySelectorAll<HTMLElement>('figure[data-side="right"]').forEach((figure) => {
+      const next = figure.nextElementSibling;
+      if (next instanceof HTMLElement && next.matches('p')) next.after(figure);
+    });
+
+    // Measure images right away, and give each figure a random tape colour once.
+    source.querySelectorAll('img').forEach((img) => (img.loading = 'eager'));
+    const TAPES = ['yellow', 'mint', 'lilac', 'pink'];
+    source.querySelectorAll<HTMLElement>('figure').forEach((fig) => {
+      fig.dataset.tone = TAPES[Math.floor(Math.random() * TAPES.length)];
+    });
+
     // Snapshot the authored flow once. Lists break between items; everything
     // else moves as one block.
     const units: Unit[] = [];
@@ -134,6 +150,16 @@ const { label, note, class: className } = Astro.props;
         el.append(head, body, foot);
         return { el, body, headPage, foot };
       };
+
+      // Images change page height once loaded, so repaginate.
+      let imgFrame = 0;
+      const settle = () => {
+        cancelAnimationFrame(imgFrame);
+        imgFrame = requestAnimationFrame(build);
+      };
+      host.querySelectorAll('img').forEach((img) => {
+        if (!img.complete) img.addEventListener('load', settle, { once: true });
+      });
 
       let pages: Page[] = [];
       let slot = 0;
